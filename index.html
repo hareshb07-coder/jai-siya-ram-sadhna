@@ -662,11 +662,11 @@
           </div>
         </div>
 
-        <!-- Dhyana Music Control (Shree Ram Dhun Lofi) -->
+        <!-- Dhyana Music Control (Shuffled Playlist) -->
         <div class="mt-4 pt-3 border-t border-white/10 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="inline-flex items-center gap-1.5 text-sandalwood-300">
             <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400"></i>
-            <span>Dhyana Music: <strong class="text-gold-300">Shree Ram Dhun (Lofi)</strong></span>
+            <span>Dhyana Music: <strong class="text-gold-300">Shri Ram Bhajan (Shuffle)</strong></span>
           </span>
           <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/40 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
             <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
@@ -747,15 +747,16 @@
         </button>
       </div>
 
-      <!-- Shree Ram Dhun Audio-Only Bar (Shown when Music is ON) -->
+      <!-- Shuffled Shri Ram Bhajan Audio-Only Bar (Shown when Music is ON) -->
       <div id="yt-music-bar" class="hidden mt-3 px-3.5 py-2.5 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-tulsi-400 animate-pulse flex-shrink-0"></span>
-          <i data-lucide="music" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
-          <span class="text-xs font-bold text-gold-300 truncate">Shree Ram Dhun ~ Lofi Audio</span>
+          <i data-lucide="shuffle" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
+          <span id="yt-track-title" class="text-xs font-bold text-gold-300 truncate">Shri Ram Playlist (Shuffle)</span>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
           <button type="button" onclick="retryYtAudioPlay()" class="px-2 py-1 rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-[10px] font-bold text-saffron-300 transition" title="Play / Resume Audio">Play</button>
+          <button type="button" onclick="playNextShuffledTrack()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition" title="Next Shuffled Track">Next</button>
           <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
         </div>
       </div>
@@ -1166,11 +1167,11 @@
 
         <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-gold-300">Shree Ram Dhun Music (YouTube / MP3)</span>
-            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">YouTube: Shree Ram Dhun (Lofi)</span>
+            <span class="text-xs font-bold text-gold-300">Sacred Playlist Music (YouTube / MP3)</span>
+            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">YouTube: Shuffled Bhajan Playlist</span>
           </div>
           <p class="text-[11px] text-sandalwood-300 leading-relaxed">
-            Plays <strong>Shree Ram Dhun ~ Lofi Bhajan</strong> via YouTube by default, or pick an MP3/M4A file saved on your phone.
+            Plays your <strong>Shri Ram Bhajan Playlist</strong> in random shuffle order by default, or pick an MP3/M4A file saved on your phone.
           </p>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-xs font-bold text-gold-300 cursor-pointer transition">
@@ -1179,7 +1180,7 @@
               <input type="file" accept="audio/*" onchange="handleCustomJaapAudioUpload(event)" class="hidden" />
             </label>
             <button id="btn-clear-custom-audio" type="button" onclick="clearCustomJaapAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
-              <span>Use Shree Ram Dhun</span>
+              <span>Use Shuffled Playlist</span>
             </button>
           </div>
         </div>
@@ -1381,8 +1382,8 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Shree Ram Dhun (YouTube) & Custom Audio Engine State
-    const YT_RAM_DHUN_ID = 'tQ9-1cxLw9Y';
+    // Shuffled YouTube Playlist & Custom Audio Engine State
+    const YT_RAM_PLAYLIST_ID = 'PL_sBFuYoKn-A-fQIJnzGfG8iRNIQYpoNm';
     let ytPlayer = null;
     let ytPlayerReady = false;
     let ytEmbedFailed = false;
@@ -2450,7 +2451,7 @@
         musicBtn.className = settings.musicEnabled
           ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
           : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
-        musicBtn.title = settings.musicEnabled ? 'Shree Ram Dhun (YouTube): ON' : 'Shree Ram Dhun (YouTube): OFF';
+        musicBtn.title = settings.musicEnabled ? 'Shri Ram Bhajan Playlist (Shuffle): ON' : 'Shri Ram Bhajan Playlist (Shuffle): OFF';
       }
 
       const ytBar = document.getElementById('yt-music-bar');
@@ -2516,7 +2517,7 @@
       const originParam = window.location.protocol.startsWith('http')
         ? `&origin=${encodeURIComponent(window.location.origin)}`
         : '';
-      iframe.src = `https://www.youtube.com/embed/${YT_RAM_DHUN_ID}?enablejsapi=1&playsinline=1&loop=1&playlist=${YT_RAM_DHUN_ID}&rel=0${originParam}`;
+      iframe.src = `https://www.youtube.com/embed/videoseries?list=${YT_RAM_PLAYLIST_ID}&enablejsapi=1&playsinline=1&loop=1&rel=0${originParam}`;
 
       if (!window.YT || !window.YT.Player) {
         const tag = document.createElement('script');
@@ -2531,6 +2532,35 @@
       createYTPlayerInstance();
     };
 
+    function playRandomShuffledTrack(startPlayback = true) {
+      if (!ytPlayerReady || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
+        if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
+        const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
+        if (startPlayback && Array.isArray(list) && list.length > 1 && typeof ytPlayer.playVideoAt === 'function') {
+          const randIdx = Math.floor(Math.random() * list.length);
+          ytPlayer.playVideoAt(randIdx);
+          return;
+        }
+        if (startPlayback && typeof ytPlayer.playVideo === 'function') {
+          ytPlayer.playVideo();
+        }
+      } catch (e) {}
+    }
+
+    function updateNowPlayingTitleFromYT() {
+      try {
+        if (!ytPlayer || typeof ytPlayer.getVideoData !== 'function') return;
+        const data = ytPlayer.getVideoData();
+        if (data && data.title) {
+          setText('yt-track-title', data.title);
+        }
+      } catch (e) {}
+    }
+
     function createYTPlayerInstance() {
       if (ytPlayer || !window.YT || !window.YT.Player) return;
       try {
@@ -2538,25 +2568,31 @@
           events: {
             onReady: () => {
               ytPlayerReady = true;
+              try {
+                if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
+                if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
+              } catch (e) {}
               const wantsPlay = isRunning ? shouldPlayMusicNow() : settings.musicEnabled;
               if (pendingYtPlay && wantsPlay && !customJaapAudioUrl) {
                 pendingYtPlay = false;
-                try {
-                  ytPlayer.unMute();
-                  ytPlayer.setVolume(100);
-                  ytPlayer.playVideo();
-                } catch (e) {}
+                playRandomShuffledTrack(true);
               }
             },
             onStateChange: (e) => {
-              if (e && e.data === 0 && isAmbientPlaying && !customJaapAudioUrl) {
-                try { ytPlayer.playVideo(); } catch (err) {}
+              if (!e) return;
+              if (e.data === 1) {
+                updateNowPlayingTitleFromYT();
+              } else if (e.data === 0 && isAmbientPlaying && !customJaapAudioUrl) {
+                try {
+                  if (typeof ytPlayer.nextVideo === 'function') ytPlayer.nextVideo();
+                  else ytPlayer.playVideo();
+                } catch (err) {}
               }
             },
             onError: () => {
               ytEmbedFailed = true;
               if (isAmbientPlaying && !customJaapAudioUrl) {
-                showToast('YouTube embed blocked by video owner — using voice chant.', 'info');
+                showToast('YouTube playlist embed blocked — using voice chant.', 'info');
                 speakRamChantCycle();
               }
             }
@@ -2571,16 +2607,31 @@
         return;
       }
       if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
-        try {
-          ytPlayer.unMute();
-          ytPlayer.setVolume(100);
-          ytPlayer.playVideo();
-          showToast('Playing Shree Ram Dhun audio...', 'success');
-        } catch (e) {}
+        playRandomShuffledTrack(true);
+        showToast('Playing shuffled Shri Ram track...', 'success');
       } else {
         pendingYtPlay = true;
-        showToast('Loading Shree Ram Dhun audio...', 'info');
+        showToast('Loading shuffled playlist audio...', 'info');
       }
+    }
+
+    function playNextShuffledTrack() {
+      if (customJaapAudioUrl || !ytPlayerReady || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
+        const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
+        if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.playVideoAt === 'function') {
+          const currentIdx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
+          let nextIdx = Math.floor(Math.random() * list.length);
+          if (nextIdx === currentIdx) nextIdx = (currentIdx + 1) % list.length;
+          ytPlayer.playVideoAt(nextIdx);
+        } else if (typeof ytPlayer.nextVideo === 'function') {
+          ytPlayer.nextVideo();
+        }
+        showToast('Playing next random bhajan...', 'info');
+      } catch (e) {}
     }
 
     function toggleSacredMusic() {
@@ -2589,10 +2640,10 @@
       syncAudioVibeHeaderUI();
       if (settings.musicEnabled) {
         startSacredMusicEngine();
-        showToast(customJaapAudioUrl ? `Shree Ram Audio: ON (${customJaapAudioName})` : 'Shree Ram Dhun (Lofi) Music: ON', 'success');
+        showToast(customJaapAudioUrl ? `Shree Ram Audio: ON (${customJaapAudioName})` : 'Shuffled Shri Ram Playlist: ON', 'success');
       } else {
         stopSacredMusicEngine();
-        showToast('Shree Ram Dhun Music: OFF', 'info');
+        showToast('Playlist Music: OFF', 'info');
       }
     }
 
@@ -2609,7 +2660,7 @@
           stopSacredMusicEngine();
         }
       }
-      showToast(next ? 'Dhyana Shree Ram Dhun: ON' : 'Dhyana Music: OFF', next ? 'success' : 'info');
+      showToast(next ? 'Dhyana Shuffled Playlist: ON' : 'Dhyana Music: OFF', next ? 'success' : 'info');
     }
 
     function turnOffActiveMusicBar() {
@@ -2623,14 +2674,14 @@
       stopSacredMusicEngine();
       syncAudioVibeHeaderUI();
       lucide.createIcons();
-      showToast('Shree Ram Dhun Music: OFF', 'info');
+      showToast('Playlist Music: OFF', 'info');
     }
 
     function updateCustomAudioSettingsUI() {
       const statusEl = document.getElementById('custom-audio-status');
       const clearBtn = document.getElementById('btn-clear-custom-audio');
       if (statusEl) {
-        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'YouTube: Shree Ram Dhun (Lofi)';
+        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'YouTube: Shuffled Bhajan Playlist';
       }
       if (clearBtn) {
         if (customJaapAudioUrl) clearBtn.classList.remove('hidden');
@@ -2682,7 +2733,7 @@
       if (settings.musicEnabled) {
         startSacredMusicEngine();
       }
-      showToast('Switched back to Shree Ram Dhun (YouTube).', 'info');
+      showToast('Switched back to Shuffled Bhajan Playlist (YouTube).', 'info');
     }
 
     function pickDevotionalVoice() {
@@ -2751,11 +2802,7 @@
       if (!ytEmbedFailed) {
         if (ytBar) ytBar.classList.remove('hidden');
         if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
-          try {
-            ytPlayer.unMute();
-            ytPlayer.setVolume(100);
-            ytPlayer.playVideo();
-          } catch (e) {}
+          playRandomShuffledTrack(true);
         } else {
           pendingYtPlay = true;
         }
