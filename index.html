@@ -174,6 +174,15 @@
       color: #3D180B !important;
     }
 
+    html:not(.dark) #auto-jaap-sanctuary .text-gold-300,
+    html:not(.dark) #auto-jaap-sanctuary .text-gold-400 {
+      color: #FDE68A !important;
+    }
+
+    html:not(.dark) #auto-jaap-sanctuary .text-sandalwood-300 {
+      color: #D6C5B3 !important;
+    }
+
     /* Clean Print & PDF Output */
     @media print {
       body {
@@ -504,69 +513,117 @@
         </div>
       </div>
 
-      <!-- Ayodhya Divya Jyoti & Sacred Mantra Chakra Sanctuary (Visible in Auto Jaap Mode) -->
-      <div id="auto-jaap-sanctuary" class="my-4 p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-[#2b1005] via-[#1c0904] to-[#120603] border border-gold-400/35 relative z-10 text-center overflow-hidden shadow-2xl">
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-saffron-500/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-gold-400/12 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-amber-600/15 blur-3xl pointer-events-none"></div>
+      <!-- 108 SitaRam Naam Jaap & Bajrangbali Mandala Sanctuary (Visible in Auto Jaap Mode) -->
+      <div id="auto-jaap-sanctuary" class="my-4 p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-[#130f0a] via-[#0c0906] to-[#080604] border border-gold-400/40 relative z-10 text-center overflow-hidden shadow-2xl">
+        <!-- Warm Antique-Gold Radial Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 rounded-full bg-gold-400/15 blur-2xl pointer-events-none"></div>
 
-        <!-- Floating Temple Diya Sparks -->
-        <span class="prana-spark absolute top-10 left-10 w-1.5 h-1.5 rounded-full bg-gold-300/80 pointer-events-none" style="animation-delay: 0s;"></span>
-        <span class="prana-spark absolute top-16 right-12 w-2 h-2 rounded-full bg-saffron-400/80 pointer-events-none" style="animation-delay: 1.4s;"></span>
-        <span class="prana-spark absolute bottom-16 left-14 w-1.5 h-1.5 rounded-full bg-amber-300/80 pointer-events-none" style="animation-delay: 2.7s;"></span>
-        <span class="prana-spark absolute bottom-12 right-12 w-1.5 h-1.5 rounded-full bg-gold-300/80 pointer-events-none" style="animation-delay: 4s;"></span>
+        <!-- Antique-Gold Corner Frame Brackets -->
+        <span class="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t border-l border-gold-400/45 rounded-tl-md"></span>
+        <span class="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t border-r border-gold-400/45 rounded-tr-md"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b border-l border-gold-400/45 rounded-bl-md"></span>
+        <span class="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b border-r border-gold-400/45 rounded-br-md"></span>
+
+        <!-- Floating Temple Sparks -->
+        <span class="prana-spark absolute top-14 left-8 w-1 h-1 rounded-full bg-gold-300/80 pointer-events-none" style="animation-delay: 0s;"></span>
+        <span class="prana-spark absolute top-20 right-10 w-1.5 h-1.5 rounded-full bg-amber-400/75 pointer-events-none" style="animation-delay: 1.5s;"></span>
+        <span class="prana-spark absolute bottom-20 left-10 w-1 h-1 rounded-full bg-amber-300/75 pointer-events-none" style="animation-delay: 2.8s;"></span>
+        <span class="prana-spark absolute bottom-14 right-10 w-1.5 h-1.5 rounded-full bg-gold-300/80 pointer-events-none" style="animation-delay: 4s;"></span>
 
         <!-- Top Sanctuary Badges -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2 relative z-10">
-          <span class="px-3 py-1 rounded-full bg-saffron-500/20 border border-saffron-400/35 text-saffron-300 font-bold tracking-wide flex items-center gap-1.5">
-            <i data-lucide="flame" class="w-3.5 h-3.5 text-gold-300 fill-saffron-400"></i>
-            <span>Ayodhya Divya Jyoti</span>
+          <span class="px-3 py-1 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-300 font-semibold tracking-wide flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+            <span>108 SitaRam Jaap</span>
           </span>
           <span id="auto-jaap-mala-pill" class="font-mono px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 font-bold">
             Mala #1 • 0 / 108
           </span>
         </div>
 
-        <!-- Sacred Mantra Chakra & Glowing Ram Naam Core -->
-        <div class="relative w-56 h-56 mx-auto my-3 flex items-center justify-center">
-          <svg class="dhyana-mandala-reverse absolute inset-0 w-56 h-56 text-gold-300/30 pointer-events-none" viewBox="0 0 224 224" fill="none">
-            <circle cx="112" cy="112" r="106" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-            <circle cx="112" cy="112" r="95" stroke="#FB923C" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="10 5" />
+        <!-- Devotional Heading (Inspired by 108 SitaRam Naam Jaap) -->
+        <div class="relative z-10 mt-1">
+          <h3 class="font-sacred text-2xl sm:text-3xl font-extrabold text-gold-300 tracking-wide drop-shadow-[0_2px_10px_rgba(250,204,21,0.28)]">
+            श्री सीताराम
+          </h3>
+          <p class="text-[11px] italic text-sandalwood-300 mt-0.5 tracking-wide">
+            Chant with every breath • 108 Naam Jaap
+          </p>
+        </div>
+
+        <!-- 108 Radiating SITARAM Spokes Mandala + Bajrangbali on Lotus -->
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto my-2 flex items-center justify-center">
+          <svg id="auto-jaap-sitaram-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 360">
+            <circle cx="180" cy="180" r="168" fill="none" stroke="rgba(250, 204, 21, 0.14)" stroke-width="1" />
+            <circle cx="180" cy="180" r="102" fill="none" stroke="rgba(250, 204, 21, 0.22)" stroke-width="1" stroke-dasharray="3 4" />
+            <g id="auto-jaap-sitaram-spokes"></g>
           </svg>
 
-          <svg class="dhyana-mandala-ring absolute inset-2 w-52 h-52 text-gold-400/45 pointer-events-none" viewBox="0 0 200 200" fill="none">
-            <g stroke="currentColor" stroke-width="1.15" fill="rgba(249, 115, 22, 0.08)">
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(22.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(45 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(67.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(90 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(112.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(135 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(157.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(180 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(202.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(225 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(247.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(270 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(292.5 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(315 100 100)" />
-              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(337.5 100 100)" />
-            </g>
-          </svg>
+          <!-- Central Bajrangbali (Hanuman Ji) on Lotus Core -->
+          <div id="auto-jaap-core-orb" class="relative z-10 w-36 h-36 rounded-full bg-gradient-to-b from-amber-500/15 via-[#181009]/95 to-[#0b0805]/95 border border-gold-400/45 shadow-[0_0_36px_rgba(234,179,8,0.25)] flex items-center justify-center">
+            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none" aria-label="Shri Hanuman Ji on Lotus">
+              <!-- Soft Golden Aura -->
+              <circle cx="60" cy="52" r="34" fill="rgba(250, 204, 21, 0.10)" />
+              <circle cx="60" cy="52" r="24" stroke="rgba(253, 230, 138, 0.35)" stroke-width="0.9" stroke-dasharray="2 3" />
 
-          <!-- Central Luminous Shri Ram Mantra Core -->
-          <div id="auto-jaap-core-orb" class="relative w-36 h-36 rounded-full bg-gradient-to-b from-amber-500/35 via-temple-900/90 to-temple-950 border-2 border-gold-300/85 shadow-[0_0_38px_rgba(249,115,22,0.35)] flex flex-col items-center justify-center px-2">
-            <span class="font-sacred text-[11px] font-extrabold text-saffron-300 tracking-[0.2em]">॥ श्री सीताराम ॥</span>
-            <span class="font-sacred text-lg font-extrabold text-gold-300 mt-0.5 tracking-wide drop-shadow">JAI SIYA RAM</span>
-            <span id="auto-jaap-live-status-pill" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-saffron-500/20 border border-gold-400/30 font-mono text-[10px] font-bold text-gold-300">
-              Tap Start Below
-            </span>
+              <!-- Sacred Tail Arch -->
+              <path d="M51 74 C32 68 27 42 40 28 C44 24 49 25 48 30" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+              <!-- Golden Gada (Mace) in Left Hand (Viewer Right) -->
+              <line x1="83" y1="38" x2="78" y2="62" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="84.5" cy="34" r="6" fill="#FACC15" stroke="#FEF3C7" stroke-width="1" />
+              <circle cx="84.5" cy="34" r="2.2" fill="#CA8A04" />
+
+              <!-- Crown (Mukut) -->
+              <path d="M52 25 L56 15 L60 19 L64 15 L68 25 Z" fill="#FACC15" stroke="#FEF3C7" stroke-width="0.8" />
+              <circle cx="60" cy="14" r="1.6" fill="#F97316" />
+
+              <!-- Head & Tilak -->
+              <circle cx="60" cy="32" r="8.5" fill="#F97316" />
+              <path d="M58.5 27.5 V31.5 M61.5 27.5 V31.5" stroke="#FEF3C7" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M60 28 V31.5" stroke="#DC2626" stroke-width="1.1" stroke-linecap="round" />
+              <!-- Kundal Earrings -->
+              <circle cx="51" cy="33" r="1.8" fill="#FACC15" />
+              <circle cx="69" cy="33" r="1.8" fill="#FACC15" />
+
+              <!-- Torso & Arms -->
+              <path d="M49 42 C49 39 71 39 71 42 L68 62 L52 62 Z" fill="#F97316" />
+              <!-- Sacred Mala & Yagnopavita -->
+              <path d="M53 41 Q60 52 67 41" stroke="#FACC15" stroke-width="1.4" fill="none" />
+              <path d="M54 41 L66 60" stroke="#FEF3C7" stroke-width="1.1" stroke-opacity="0.85" />
+              <!-- Arms -->
+              <path d="M50 43 L41 56 L47 59" stroke="#F97316" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M70 43 L79 52" stroke="#F97316" stroke-width="4.2" stroke-linecap="round" fill="none" />
+
+              <!-- Crimson-Red Dhoti & Legs -->
+              <path d="M51 61 H69 L72 80 H62 L60 71 L58 80 H48 Z" fill="#B91C1C" stroke="#FACC15" stroke-width="0.9" />
+              <!-- Feet -->
+              <ellipse cx="54" cy="83" rx="4" ry="2.2" fill="#F97316" />
+              <ellipse cx="66" cy="83" rx="4" ry="2.2" fill="#F97316" />
+
+              <!-- Pink Lotus Pedestal -->
+              <path d="M36 90 Q48 80 60 88 Q72 80 84 90 Q72 97 60 95 Q48 97 36 90 Z" fill="#EC4899" fill-opacity="0.85" stroke="#FBCFE8" stroke-width="0.8" />
+              <path d="M44 88 Q52 78 60 86 Q68 78 76 88 Q68 94 60 92 Q52 94 44 88 Z" fill="#F472B6" stroke="#FDF2F8" stroke-width="0.8" />
+              <path d="M51 87 Q60 79 69 87 Q60 93 51 87 Z" fill="#F9A8D4" />
+            </svg>
           </div>
         </div>
 
+        <!-- Bottom 108 Counter Pill (Reel Style: JAAP + 00 / 108) -->
+        <div class="relative z-10 flex flex-col items-center">
+          <span class="font-sacred text-[10px] tracking-[0.42em] text-gold-300/85 font-bold uppercase mb-1.5">J A A P</span>
+          <div class="inline-flex items-baseline gap-1.5 px-6 py-2 rounded-2xl bg-black/80 border border-gold-400/55 shadow-[0_0_24px_rgba(234,179,8,0.18)]">
+            <span id="auto-jaap-pill-count" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</span>
+            <span class="font-mono text-sm font-semibold text-sandalwood-300">/ 108</span>
+          </div>
+          <span id="auto-jaap-live-status-pill" class="mt-2 px-3 py-0.5 rounded-full bg-gold-500/10 border border-gold-400/25 font-mono text-[10px] font-bold text-gold-300">
+            Tap Start Below
+          </span>
+        </div>
+
         <!-- Live 108-Bead Mala Progress Bar -->
-        <div class="mt-2 relative z-10 max-w-xs mx-auto">
+        <div class="mt-3 relative z-10 max-w-xs mx-auto">
           <div class="flex justify-between text-[10px] font-mono text-sandalwood-300 mb-1">
             <span id="auto-jaap-mala-round-lbl">Mala Round: #1</span>
             <span id="auto-jaap-bell-rem-lbl">108 Jaap to temple bell</span>
@@ -1120,6 +1177,26 @@
           <input id="setting-med-goal-slider" type="range" min="10" max="480" step="5" value="360" oninput="document.getElementById('setting-med-goal-val').textContent = this.value" class="w-full" />
         </div>
 
+        <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-gold-300">108 SitaRam Chant Audio (Optional MP3)</span>
+            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">Built-in SitaRam Voice</span>
+          </div>
+          <p class="text-[11px] text-sandalwood-300 leading-relaxed">
+            Use the built-in <strong>SitaRam</strong> voice chant, or pick an MP3/M4A file saved on your phone to loop when Music is ON.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-xs font-bold text-gold-300 cursor-pointer transition">
+              <i data-lucide="music" class="w-3.5 h-3.5"></i>
+              <span>Choose Audio File</span>
+              <input type="file" accept="audio/*" onchange="handleCustomJaapAudioUpload(event)" class="hidden" />
+            </label>
+            <button id="btn-clear-custom-audio" type="button" onclick="clearCustomJaapAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
+              <span>Use Built-in Voice</span>
+            </button>
+          </div>
+        </div>
+
         <button type="button" onclick="saveSettings()" class="w-full py-3 rounded-2xl text-xs font-bold bg-gradient-to-r from-saffron-400 to-amber-600 text-temple-950 shadow-lg shadow-saffron-500/20 transition mt-2">
           Save Niyama &amp; Sankalpa
         </button>
@@ -1316,9 +1393,12 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Jai Siya Ram Voice Chant Engine State
+    // 108 SitaRam Voice & Custom Audio Engine State
     let ramChantTimer = null;
     let isAmbientPlaying = false;
+    let customJaapAudioPlayer = null;
+    let customJaapAudioUrl = null;
+    let customJaapAudioName = '';
 
     // Dhyana Pranayama (9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram" x 11) + 11 Min Deep Meditation
     const DHYANA_INHALE_SEC = 9;
@@ -1337,8 +1417,10 @@
     document.addEventListener('DOMContentLoaded', async () => {
       generateDynamicAppleTouchIcon();
       initDailyRamQuote();
+      renderAutoJaapSitaramSpokes();
       renderMalaRingBeads();
       await loadState();
+      await loadCustomJaapAudioFromIDB();
       applyReadingFontAndTheme();
       renderSacredDevotionalTexts();
       syncAudioVibeHeaderUI();
@@ -1904,6 +1986,37 @@
       }
     }
 
+    function renderAutoJaapSitaramSpokes() {
+      const group = document.getElementById('auto-jaap-sitaram-spokes');
+      if (!group) return;
+      const cx = 180;
+      const cy = 180;
+      const radius = 134;
+      let html = '';
+      for (let i = 0; i < 108; i++) {
+        const angleDeg = (i / 108) * 360 - 90;
+        html += `<text id="sitaram-spoke-${i}" x="${cx + radius}" y="${cy}" transform="rotate(${angleDeg.toFixed(2)} ${cx} ${cy})" fill="#A17E3A" fill-opacity="0.28" font-size="6.1" font-family="Cinzel, serif" font-weight="600" letter-spacing="0.4" dominant-baseline="middle" text-anchor="middle">SITARAM</text>`;
+      }
+      group.innerHTML = html;
+    }
+
+    function updateAutoJaapSpokesRing(inMala) {
+      for (let i = 0; i < 108; i++) {
+        const el = document.getElementById(`sitaram-spoke-${i}`);
+        if (!el) continue;
+        if (i < inMala) {
+          const isCurrent = i === inMala - 1;
+          el.setAttribute('fill', isCurrent ? '#FACC15' : '#FDE68A');
+          el.setAttribute('fill-opacity', isCurrent ? '1' : '0.82');
+          el.setAttribute('font-weight', isCurrent ? '800' : '700');
+        } else {
+          el.setAttribute('fill', '#A17E3A');
+          el.setAttribute('fill-opacity', '0.26');
+          el.setAttribute('font-weight', '600');
+        }
+      }
+    }
+
     function renderMalaRingBeads() {
       const group = document.getElementById('mala-beads-group');
       if (!group) return;
@@ -2203,8 +2316,10 @@
         const inMala = jaapCount % 108;
         const roundNum = Math.floor(jaapCount / 108) + 1;
         setText('auto-jaap-mala-pill', `Mala #${roundNum} • ${inMala} / 108`);
+        setText('auto-jaap-pill-count', padZero(inMala));
         setText('auto-jaap-mala-round-lbl', `Mala Round: #${roundNum}`);
         setText('auto-jaap-bell-rem-lbl', `${rem} Jaap to temple bell`);
+        updateAutoJaapSpokesRing(inMala);
         const autoBar = document.getElementById('auto-jaap-mala-bar');
         if (autoBar) autoBar.style.width = `${((inMala / 108) * 100).toFixed(1)}%`;
 
@@ -2374,11 +2489,70 @@
       syncAudioVibeHeaderUI();
       if (settings.musicEnabled) {
         startSacredMusicEngine();
-        showToast('Jai Siya Ram Voice Chant: ON', 'success');
+        showToast(customJaapAudioUrl ? `108 SitaRam Audio: ON (${customJaapAudioName})` : '108 SitaRam Voice Chant: ON', 'success');
       } else {
         stopSacredMusicEngine();
-        showToast('Jai Siya Ram Voice Chant: OFF', 'info');
+        showToast('SitaRam Audio: OFF', 'info');
       }
+    }
+
+    function updateCustomAudioSettingsUI() {
+      const statusEl = document.getElementById('custom-audio-status');
+      const clearBtn = document.getElementById('btn-clear-custom-audio');
+      if (statusEl) {
+        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'Built-in SitaRam Voice';
+      }
+      if (clearBtn) {
+        if (customJaapAudioUrl) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+    }
+
+    async function loadCustomJaapAudioFromIDB() {
+      try {
+        const stored = await readKVFromIDB('custom_jaap_audio');
+        if (stored && stored.blob) {
+          if (customJaapAudioUrl) URL.revokeObjectURL(customJaapAudioUrl);
+          customJaapAudioUrl = URL.createObjectURL(stored.blob);
+          customJaapAudioName = stored.name || 'Custom Audio';
+        }
+      } catch (e) {}
+      updateCustomAudioSettingsUI();
+    }
+
+    async function handleCustomJaapAudioUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        if (customJaapAudioUrl) URL.revokeObjectURL(customJaapAudioUrl);
+        customJaapAudioUrl = URL.createObjectURL(file);
+        customJaapAudioName = file.name;
+        await writeKVToIDB('custom_jaap_audio', { name: file.name, blob: file });
+        updateCustomAudioSettingsUI();
+        if (settings.musicEnabled) {
+          stopSacredMusicEngine();
+          startSacredMusicEngine();
+        }
+        showToast(`Saved custom audio: ${file.name}`, 'success');
+      } catch (e) {
+        showToast('Could not load audio file.', 'error');
+      }
+      event.target.value = '';
+    }
+
+    async function clearCustomJaapAudio() {
+      stopSacredMusicEngine();
+      if (customJaapAudioUrl) {
+        URL.revokeObjectURL(customJaapAudioUrl);
+        customJaapAudioUrl = null;
+      }
+      customJaapAudioName = '';
+      await deleteKVFromIDB('custom_jaap_audio');
+      updateCustomAudioSettingsUI();
+      if (settings.musicEnabled) {
+        startSacredMusicEngine();
+      }
+      showToast('Switched back to built-in SitaRam voice chant.', 'info');
     }
 
     function pickDevotionalVoice() {
@@ -2394,30 +2568,30 @@
     }
 
     function speakRamChantCycle() {
-      if (!isAmbientPlaying || !('speechSynthesis' in window)) return;
+      if (!isAmbientPlaying || customJaapAudioUrl || !('speechSynthesis' in window)) return;
       try {
         const voice = pickDevotionalVoice();
         const isHindi = voice && /^hi/i.test(voice.lang);
-        const utter = new SpeechSynthesisUtterance(isHindi ? 'जय सिया राम' : 'Jai Siya Ram');
+        const utter = new SpeechSynthesisUtterance(isHindi ? 'सीताराम' : 'SitaRam');
         if (voice) {
           utter.voice = voice;
           utter.lang = voice.lang;
         } else {
           utter.lang = 'hi-IN';
         }
-        utter.rate = 0.78;
-        utter.pitch = 0.94;
+        utter.rate = 0.80;
+        utter.pitch = 0.95;
         utter.volume = 0.9;
 
         utter.onend = () => {
-          if (!isAmbientPlaying) return;
+          if (!isAmbientPlaying || customJaapAudioUrl) return;
           if (ramChantTimer) clearTimeout(ramChantTimer);
-          ramChantTimer = setTimeout(speakRamChantCycle, 950);
+          ramChantTimer = setTimeout(speakRamChantCycle, 750);
         };
         utter.onerror = () => {
-          if (!isAmbientPlaying) return;
+          if (!isAmbientPlaying || customJaapAudioUrl) return;
           if (ramChantTimer) clearTimeout(ramChantTimer);
-          ramChantTimer = setTimeout(speakRamChantCycle, 1600);
+          ramChantTimer = setTimeout(speakRamChantCycle, 1400);
         };
 
         window.speechSynthesis.speak(utter);
@@ -2426,6 +2600,20 @@
 
     function startSacredMusicEngine() {
       if (isAmbientPlaying) return;
+      if (customJaapAudioUrl) {
+        try {
+          if (!customJaapAudioPlayer) {
+            customJaapAudioPlayer = new Audio();
+            customJaapAudioPlayer.loop = true;
+          }
+          if (customJaapAudioPlayer.src !== customJaapAudioUrl) {
+            customJaapAudioPlayer.src = customJaapAudioUrl;
+          }
+          isAmbientPlaying = true;
+          customJaapAudioPlayer.play().catch(() => {});
+          return;
+        } catch (e) {}
+      }
       if (!('speechSynthesis' in window)) {
         showToast('Voice chanting is not supported in this browser.', 'info');
         return;
@@ -2446,6 +2634,9 @@
       if (ramChantTimer) {
         clearTimeout(ramChantTimer);
         ramChantTimer = null;
+      }
+      if (customJaapAudioPlayer) {
+        try { customJaapAudioPlayer.pause(); } catch (e) {}
       }
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
