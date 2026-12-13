@@ -411,10 +411,6 @@
       <div class="flex items-center gap-1.5">
         <button type="button" onclick="adjustReadingFont(-1)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-bold text-sandalwood-200 transition" title="Decrease Font Size">A-</button>
         <button type="button" onclick="adjustReadingFont(1)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-bold text-sandalwood-200 transition" title="Increase Font Size">A+</button>
-        <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-gold-300 transition" title="Print / Save PDF">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Print / PDF</span>
-        </button>
       </div>
     </nav>
 
@@ -960,7 +956,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 7. DEVOTIONAL READING TOOLBAR (FONT, THEME, PRINT & PDF)  -->
+    <!-- 7. DEVOTIONAL READING TOOLBAR (FONT & THEME)              -->
     <!-- ========================================================= -->
     <section id="sacred-texts-toolbar" class="no-print temple-card rounded-3xl p-4 sm:p-5 border border-gold-500/30">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -969,7 +965,7 @@
             ॥ श्री राम दरबार पाठ ॥ Sacred Texts &amp; Controls
           </p>
           <p class="text-[11px] text-sandalwood-300 mt-0.5">
-            Adjust Hinglish font size, switch Royal Cream / Dark Mode, Print or Save PDF
+            Adjust Hinglish font size or switch Royal Cream / Dark Mode
           </p>
         </div>
 
@@ -985,12 +981,6 @@
           <button id="toolbar-theme-btn" type="button" onclick="toggleDarkMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-xs font-semibold text-gold-300 transition active:scale-95">
             <i id="toolbar-theme-icon" data-lucide="sun" class="w-3.5 h-3.5"></i>
             <span id="toolbar-theme-label">Royal Cream Mode</span>
-          </button>
-
-          <!-- Print & Save PDF -->
-          <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-saffron-400 to-amber-500 text-temple-950 text-xs font-bold shadow transition active:scale-95">
-            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-            <span>Print / PDF</span>
           </button>
         </div>
       </div>
@@ -1021,48 +1011,6 @@
         <p class="text-xs text-sandalwood-300 mt-1">
           Composed by Goswami Tulsidas Ji • Complete Traditional Stuti (Hinglish)
         </p>
-
-        <!-- Action Buttons: Copy, WhatsApp, Print/PDF -->
-        <div class="no-print flex flex-wrap items-center justify-center gap-2 mt-4">
-          <button type="button" onclick="copySacredText('ram_stuti')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-xs font-semibold text-gold-300 transition active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy Stuti</span>
-          </button>
-          <button type="button" onclick="shareSacredWhatsApp('ram_stuti')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tulsi-500/15 hover:bg-tulsi-500/25 border border-tulsi-500/40 text-xs font-semibold text-tulsi-400 transition active:scale-95">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-            <span>Share on WhatsApp</span>
-          </button>
-          <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-xs font-semibold text-saffron-300 transition active:scale-95">
-            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-            <span>Print / PDF</span>
-          </button>
-        </div>
-
-        <!-- Optional Audio Playback Bar -->
-        <div class="no-print mt-4 p-3 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-left">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="volume-2" class="w-4 h-4 text-saffron-400"></i>
-              <span class="text-xs font-bold text-gold-300">Shri Ram Stuti Audio</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btn-speak-ram_stuti" type="button" onclick="toggleSacredRecitation('ram_stuti')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-[11px] font-bold text-gold-300 transition">
-                <i data-lucide="play" class="w-3 h-3"></i>
-                <span>Voice Recite</span>
-              </button>
-              <button type="button" onclick="stopSacredRecitation()" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
-                <i data-lucide="square" class="w-3 h-3"></i>
-                <span>Stop</span>
-              </button>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 cursor-pointer transition" title="Load optional local MP3/Audio file">
-                <i data-lucide="music" class="w-3 h-3"></i>
-                <span>Load Audio</span>
-                <input type="file" accept="audio/*" onchange="loadLocalSacredAudio(event, 'audio-ram-stuti')" class="hidden" />
-              </label>
-            </div>
-          </div>
-          <audio id="audio-ram-stuti" controls preload="none" src="./audio/shri-ram-stuti.mp3" onerror="handleMissingAudioFallback(this)" class="w-full h-8 mt-2.5 rounded-lg"></audio>
-        </div>
       </div>
 
       <!-- Rendered Complete Shri Ram Stuti Verses -->
@@ -1087,48 +1035,6 @@
         <p class="text-xs text-sandalwood-300 mt-1">
           Opening Doha • All 40 Chaupais • Closing Doha (Hinglish)
         </p>
-
-        <!-- Action Buttons: Copy, WhatsApp, Print/PDF -->
-        <div class="no-print flex flex-wrap items-center justify-center gap-2 mt-4">
-          <button type="button" onclick="copySacredText('hanuman_chalisa')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-xs font-semibold text-gold-300 transition active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copy Chalisa</span>
-          </button>
-          <button type="button" onclick="shareSacredWhatsApp('hanuman_chalisa')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tulsi-500/15 hover:bg-tulsi-500/25 border border-tulsi-500/40 text-xs font-semibold text-tulsi-400 transition active:scale-95">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-            <span>Share on WhatsApp</span>
-          </button>
-          <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-xs font-semibold text-saffron-300 transition active:scale-95">
-            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-            <span>Print / PDF</span>
-          </button>
-        </div>
-
-        <!-- Optional Audio Playback Bar -->
-        <div class="no-print mt-4 p-3 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-left">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i data-lucide="volume-2" class="w-4 h-4 text-saffron-400"></i>
-              <span class="text-xs font-bold text-gold-300">Hanuman Chalisa Audio</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btn-speak-hanuman_chalisa" type="button" onclick="toggleSacredRecitation('hanuman_chalisa')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-[11px] font-bold text-gold-300 transition">
-                <i data-lucide="play" class="w-3 h-3"></i>
-                <span>Voice Recite</span>
-              </button>
-              <button type="button" onclick="stopSacredRecitation()" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
-                <i data-lucide="square" class="w-3 h-3"></i>
-                <span>Stop</span>
-              </button>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 cursor-pointer transition" title="Load optional local MP3/Audio file">
-                <i data-lucide="music" class="w-3 h-3"></i>
-                <span>Load Audio</span>
-                <input type="file" accept="audio/*" onchange="loadLocalSacredAudio(event, 'audio-hanuman-chalisa')" class="hidden" />
-              </label>
-            </div>
-          </div>
-          <audio id="audio-hanuman-chalisa" controls preload="none" src="./audio/hanuman-chalisa.mp3" onerror="handleMissingAudioFallback(this)" class="w-full h-8 mt-2.5 rounded-lg"></audio>
-        </div>
       </div>
 
       <!-- Rendered Complete Shri Hanuman Chalisa Verses -->
@@ -3373,8 +3279,6 @@
       ]
     };
 
-    let activeSpeechSection = null;
-
     function renderSacredDevotionalTexts() {
       const ramEl = document.getElementById('ram-stuti-verses');
       if (ramEl) {
@@ -3496,131 +3400,6 @@
       persistSettings();
       applyReadingFontAndTheme();
       showToast(settings.darkMode ? 'Dark Temple Mode enabled' : 'Royal Saffron & Cream Mode enabled', 'info');
-    }
-
-    function getFormattedSacredText(key) {
-      if (key === 'ram_stuti') {
-        const body = SHRI_RAM_STUTI_DATA.map(v => `${v.label}:\n${v.lines.join('\n')}`).join('\n\n');
-        return `॥ Shri Ram Stuti ॥\n\n${body}\n\n॥ Jai Siya Ram ॥`;
-      }
-      const open = `॥ Doha (Opening) ॥\n${HANUMAN_CHALISA_DATA.openingDoha.join('\n')}`;
-      const body = HANUMAN_CHALISA_DATA.chaupais.map((p, i) => `${i + 1}. ${p[0]}\n${p[1]}`).join('\n\n');
-      const close = `॥ Doha (Closing) ॥\n${HANUMAN_CHALISA_DATA.closingDoha.join('\n')}`;
-      return `॥ Shri Hanuman Chalisa ॥\n\n${open}\n\n॥ Chaupai (1 to 40) ॥\n\n${body}\n\n${close}\n\n॥ Jai Shri Ram • Jai Hanuman ॥`;
-    }
-
-    async function copySacredText(key) {
-      const text = getFormattedSacredText(key);
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        }
-        showToast(key === 'ram_stuti' ? 'Shri Ram Stuti copied!' : 'Shri Hanuman Chalisa copied!', 'success');
-      } catch (e) {
-        showToast('Could not copy text in this browser.', 'error');
-      }
-    }
-
-    function shareSacredWhatsApp(key) {
-      const text = getFormattedSacredText(key);
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function printSacredTexts() {
-      showToast('Opening Print / Save as PDF dialog...', 'info');
-      setTimeout(() => {
-        try { window.print(); } catch (e) {}
-      }, 150);
-    }
-
-    function toggleSacredRecitation(key) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Voice recitation not supported in this browser. You can load an audio file.', 'info');
-        return;
-      }
-
-      if (activeSpeechSection === key && window.speechSynthesis.speaking) {
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-          updateSpeechButtonsUI(key, 'playing');
-        } else {
-          window.speechSynthesis.pause();
-          updateSpeechButtonsUI(key, 'paused');
-        }
-        return;
-      }
-
-      stopSacredRecitation();
-      const text = getFormattedSacredText(key).replace(/॥/g, '');
-      const utter = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices() || [];
-      const preferred = voices.find(v => /hi-IN|en-IN/i.test(v.lang)) || voices[0];
-      if (preferred) utter.voice = preferred;
-      utter.lang = preferred ? preferred.lang : 'en-IN';
-      utter.rate = 0.88;
-      utter.pitch = 0.96;
-
-      utter.onend = () => {
-        activeSpeechSection = null;
-        updateSpeechButtonsUI(key, 'stopped');
-      };
-      utter.onerror = () => {
-        activeSpeechSection = null;
-        updateSpeechButtonsUI(key, 'stopped');
-      };
-
-      activeSpeechSection = key;
-      updateSpeechButtonsUI(key, 'playing');
-      window.speechSynthesis.speak(utter);
-    }
-
-    function stopSacredRecitation() {
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-      activeSpeechSection = null;
-      updateSpeechButtonsUI('ram_stuti', 'stopped');
-      updateSpeechButtonsUI('hanuman_chalisa', 'stopped');
-    }
-
-    function updateSpeechButtonsUI(key, state) {
-      const btn = document.getElementById(`btn-speak-${key}`);
-      if (!btn) return;
-      if (state === 'playing') {
-        btn.innerHTML = '<i data-lucide="pause" class="w-3 h-3"></i><span>Pause Voice</span>';
-      } else if (state === 'paused') {
-        btn.innerHTML = '<i data-lucide="play" class="w-3 h-3"></i><span>Resume Voice</span>';
-      } else {
-        btn.innerHTML = '<i data-lucide="play" class="w-3 h-3"></i><span>Voice Recite</span>';
-      }
-      lucide.createIcons();
-    }
-
-    function loadLocalSacredAudio(event, audioId) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const audioEl = document.getElementById(audioId);
-      if (!audioEl) return;
-      const url = URL.createObjectURL(file);
-      audioEl.dataset.localLoaded = '1';
-      audioEl.src = url;
-      audioEl.play().catch(() => {});
-      showToast(`Loaded audio: ${file.name}`, 'success');
-    }
-
-    function handleMissingAudioFallback(audioEl) {
-      if (audioEl && audioEl.dataset.localLoaded === '1') return;
-      showToast('Use "Voice Recite" or tap "Load Audio" to select an MP3 file.', 'info');
     }
   </script>
 </body>
