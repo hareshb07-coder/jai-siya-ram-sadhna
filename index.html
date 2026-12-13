@@ -365,8 +365,8 @@
           <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
 
-        <!-- Ambient Sacred Music On/Off Toggle -->
-        <button id="btn-music-toggle" type="button" onclick="toggleSacredMusic()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95" title="Sacred Music: OFF">
+        <!-- Shri Ram Sacred Music On/Off Toggle -->
+        <button id="btn-music-toggle" type="button" onclick="toggleSacredMusic()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95" title="Shri Ram Sacred Music: OFF">
           <i id="music-icon" data-lucide="music" class="w-4 h-4"></i>
         </button>
 
@@ -1316,10 +1316,11 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Web Audio Sacred Tanpura / Om Ambient Drone State
+    // Web Audio Shri Ram Dhun & Ayodhya Tanpura State
     let ambientAudioCtx = null;
     let ambientMasterGain = null;
     let ambientOscillators = [];
+    let ramDhunTimer = null;
     let isAmbientPlaying = false;
 
     // Dhyana Pranayama (9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram" x 11) + 11 Min Deep Meditation
@@ -2336,7 +2337,7 @@
         musicBtn.className = settings.musicEnabled
           ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
           : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
-        musicBtn.title = settings.musicEnabled ? 'Sacred Music: ON' : 'Sacred Music: OFF';
+        musicBtn.title = settings.musicEnabled ? 'Shri Ram Sacred Music: ON' : 'Shri Ram Sacred Music: OFF';
       }
 
       if (vibeBtn) {
@@ -2376,11 +2377,57 @@
       syncAudioVibeHeaderUI();
       if (settings.musicEnabled) {
         startSacredMusicEngine();
-        showToast('Sacred Tanpura & Om Music: ON', 'success');
+        showToast('Shri Ram Dhun & Sacred Music: ON', 'success');
       } else {
         stopSacredMusicEngine();
-        showToast('Sacred Music: OFF', 'info');
+        showToast('Shri Ram Sacred Music: OFF', 'info');
       }
+    }
+
+    function playShriRamDhunPhrase() {
+      if (!isAmbientPlaying || !ambientAudioCtx || !ambientMasterGain) return;
+      try {
+        const ctx = ambientAudioCtx;
+        const base = ctx.currentTime + 0.05;
+        // Raga Bhupali devotional cadence ("Shri Ram Jai Ram Jai Jai Ram")
+        const phrase = [
+          { freq: 329.63, t: 0.00, d: 0.70 }, // Ga  (Shri)
+          { freq: 392.00, t: 0.75, d: 0.95 }, // Pa  (Ram)
+          { freq: 329.63, t: 1.85, d: 0.55 }, // Ga  (Jai)
+          { freq: 293.66, t: 2.45, d: 0.85 }, // Re  (Ram)
+          { freq: 261.63, t: 3.45, d: 0.50 }, // Sa  (Jai)
+          { freq: 293.66, t: 4.00, d: 0.50 }, // Re  (Jai)
+          { freq: 329.63, t: 4.55, d: 0.65 }, // Ga  (Siya)
+          { freq: 261.63, t: 5.25, d: 1.45 }  // Sa  (Ram)
+        ];
+
+        for (const n of phrase) {
+          const osc = ctx.createOscillator();
+          const overtone = ctx.createOscillator();
+          const noteGain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.freq, base + n.t);
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(n.freq * 2, base + n.t);
+
+          const overGain = ctx.createGain();
+          overGain.gain.setValueAtTime(0.14, base + n.t);
+
+          noteGain.gain.setValueAtTime(0.0001, base + n.t);
+          noteGain.gain.exponentialRampToValueAtTime(0.42, base + n.t + 0.14);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, base + n.t + n.d);
+
+          osc.connect(noteGain);
+          overtone.connect(overGain);
+          overGain.connect(noteGain);
+          noteGain.connect(ambientMasterGain);
+
+          osc.start(base + n.t);
+          overtone.start(base + n.t);
+          osc.stop(base + n.t + n.d + 0.05);
+          overtone.stop(base + n.t + n.d + 0.05);
+        }
+      } catch (e) {}
     }
 
     function startSacredMusicEngine() {
@@ -2398,15 +2445,14 @@
         const now = ambientAudioCtx.currentTime;
         ambientMasterGain = ambientAudioCtx.createGain();
         ambientMasterGain.gain.setValueAtTime(0.0001, now);
-        ambientMasterGain.gain.exponentialRampToValueAtTime(0.09, now + 1.8);
+        ambientMasterGain.gain.exponentialRampToValueAtTime(0.08, now + 1.4);
         ambientMasterGain.connect(ambientAudioCtx.destination);
 
-        // Sacred Tanpura & Om Harmonic Frequencies (Sa - Pa - Sa' - Ga)
+        // Warm Ayodhya Tanpura Base (Sa - Pa - Sa')
         const droneNotes = [
-          { freq: 130.81, type: 'sine', vol: 0.45 },
-          { freq: 196.00, type: 'triangle', vol: 0.22 },
-          { freq: 261.63, type: 'sine', vol: 0.28 },
-          { freq: 329.63, type: 'sine', vol: 0.12 }
+          { freq: 130.81, type: 'sine', vol: 0.32 },
+          { freq: 196.00, type: 'sine', vol: 0.18 },
+          { freq: 261.63, type: 'sine', vol: 0.16 }
         ];
 
         ambientOscillators = droneNotes.map(note => {
@@ -2422,10 +2468,17 @@
         });
 
         isAmbientPlaying = true;
+        playShriRamDhunPhrase();
+        if (ramDhunTimer) clearInterval(ramDhunTimer);
+        ramDhunTimer = setInterval(playShriRamDhunPhrase, 7600);
       } catch (e) {}
     }
 
     function stopSacredMusicEngine() {
+      if (ramDhunTimer) {
+        clearInterval(ramDhunTimer);
+        ramDhunTimer = null;
+      }
       if (!isAmbientPlaying) return;
       try {
         if (ambientAudioCtx && ambientMasterGain) {
