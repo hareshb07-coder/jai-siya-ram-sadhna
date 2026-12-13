@@ -735,6 +735,23 @@
         </button>
       </div>
 
+      <!-- Shree Ram Dhun (YouTube Lofi Bhajan) Mini Player (Shown when Music is ON) -->
+      <div id="yt-music-bar" class="hidden mt-3 p-3 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
+            <span class="text-xs font-bold text-gold-300 truncate">Shree Ram Dhun ~ Lofi Bhajan</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <a href="https://youtu.be/tQ9-1cxLw9Y" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[10px] font-semibold text-sandalwood-300 transition">YouTube</a>
+            <button type="button" onclick="toggleSacredMusic()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
+          </div>
+        </div>
+        <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden bg-black border border-gold-500/20">
+          <iframe id="yt-sacred-music-iframe" class="w-full h-full" title="Shree Ram Dhun ~ Lofi ~ Peaceful Ram Bhajan" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+
       <!-- Compact Setup & Files Backup Bar -->
       <div class="mt-3 pt-3 border-t border-gold-500/15 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-2">
         <button type="button" onclick="openModal('backup-modal')" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-tulsi-500/15 hover:bg-tulsi-500/25 border border-tulsi-500/35 text-[11px] font-semibold text-tulsi-400 transition active:scale-95">
@@ -1136,11 +1153,11 @@
 
         <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-gold-300">108 Jai Siya Ram Audio (Optional MP3)</span>
-            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">Built-in Jai Siya Ram Voice</span>
+            <span class="text-xs font-bold text-gold-300">Shree Ram Dhun Music (YouTube / MP3)</span>
+            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">YouTube: Shree Ram Dhun (Lofi)</span>
           </div>
           <p class="text-[11px] text-sandalwood-300 leading-relaxed">
-            Uses the built-in <strong>Jai Siya Ram</strong> voice chant, or pick an MP3/M4A file saved on your phone to loop when Music is ON.
+            Plays <strong>Shree Ram Dhun ~ Lofi Bhajan</strong> via YouTube by default, or pick an MP3/M4A file saved on your phone.
           </p>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-xs font-bold text-gold-300 cursor-pointer transition">
@@ -1149,7 +1166,7 @@
               <input type="file" accept="audio/*" onchange="handleCustomJaapAudioUpload(event)" class="hidden" />
             </label>
             <button id="btn-clear-custom-audio" type="button" onclick="clearCustomJaapAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
-              <span>Use Built-in Voice</span>
+              <span>Use Shree Ram Dhun</span>
             </button>
           </div>
         </div>
@@ -1350,7 +1367,12 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // 108 SitaRam Voice & Custom Audio Engine State
+    // Shree Ram Dhun (YouTube) & Custom Audio Engine State
+    const YT_RAM_DHUN_ID = 'tQ9-1cxLw9Y';
+    let ytPlayer = null;
+    let ytPlayerReady = false;
+    let ytEmbedFailed = false;
+    let pendingYtPlay = false;
     let ramChantTimer = null;
     let isAmbientPlaying = false;
     let customJaapAudioPlayer = null;
@@ -1376,6 +1398,7 @@
       initDailyRamQuote();
       renderAutoJaapSitaramSpokes();
       renderMalaRingBeads();
+      initYouTubeMusicPlayer();
       await loadState();
       await loadCustomJaapAudioFromIDB();
       applyReadingFontAndTheme();
@@ -2406,7 +2429,16 @@
         musicBtn.className = settings.musicEnabled
           ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
           : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
-        musicBtn.title = settings.musicEnabled ? 'Jai Siya Ram Voice Chant: ON' : 'Jai Siya Ram Voice Chant: OFF';
+        musicBtn.title = settings.musicEnabled ? 'Shree Ram Dhun (YouTube): ON' : 'Shree Ram Dhun (YouTube): OFF';
+      }
+
+      const ytBar = document.getElementById('yt-music-bar');
+      if (ytBar) {
+        if (settings.musicEnabled && !customJaapAudioUrl && !ytEmbedFailed) {
+          ytBar.classList.remove('hidden');
+        } else if (!settings.musicEnabled) {
+          ytBar.classList.add('hidden');
+        }
       }
 
       if (vibeBtn) {
@@ -2440,16 +2472,66 @@
       }
     }
 
+    function initYouTubeMusicPlayer() {
+      const iframe = document.getElementById('yt-sacred-music-iframe');
+      if (!iframe) return;
+      const originParam = window.location.protocol.startsWith('http')
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
+      iframe.src = `https://www.youtube.com/embed/${YT_RAM_DHUN_ID}?enablejsapi=1&playsinline=1&loop=1&playlist=${YT_RAM_DHUN_ID}&rel=0${originParam}`;
+
+      if (!window.YT || !window.YT.Player) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      } else {
+        createYTPlayerInstance();
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      createYTPlayerInstance();
+    };
+
+    function createYTPlayerInstance() {
+      if (ytPlayer || !window.YT || !window.YT.Player) return;
+      try {
+        ytPlayer = new window.YT.Player('yt-sacred-music-iframe', {
+          events: {
+            onReady: () => {
+              ytPlayerReady = true;
+              if (pendingYtPlay && settings.musicEnabled && !customJaapAudioUrl) {
+                pendingYtPlay = false;
+                try { ytPlayer.playVideo(); } catch (e) {}
+              }
+            },
+            onStateChange: (e) => {
+              if (e && e.data === 0 && isAmbientPlaying && !customJaapAudioUrl) {
+                try { ytPlayer.playVideo(); } catch (err) {}
+              }
+            },
+            onError: () => {
+              ytEmbedFailed = true;
+              if (isAmbientPlaying && !customJaapAudioUrl) {
+                showToast('YouTube embed blocked by video owner — using voice chant.', 'info');
+                speakRamChantCycle();
+              }
+            }
+          }
+        });
+      } catch (e) {}
+    }
+
     function toggleSacredMusic() {
       settings.musicEnabled = !settings.musicEnabled;
       persistSettings();
       syncAudioVibeHeaderUI();
       if (settings.musicEnabled) {
         startSacredMusicEngine();
-        showToast(customJaapAudioUrl ? `Jai Siya Ram Audio: ON (${customJaapAudioName})` : 'Jai Siya Ram Voice Chant: ON', 'success');
+        showToast(customJaapAudioUrl ? `Shree Ram Audio: ON (${customJaapAudioName})` : 'Shree Ram Dhun (Lofi) Music: ON', 'success');
       } else {
         stopSacredMusicEngine();
-        showToast('Jai Siya Ram Voice Chant: OFF', 'info');
+        showToast('Shree Ram Dhun Music: OFF', 'info');
       }
     }
 
@@ -2457,7 +2539,7 @@
       const statusEl = document.getElementById('custom-audio-status');
       const clearBtn = document.getElementById('btn-clear-custom-audio');
       if (statusEl) {
-        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'Built-in Jai Siya Ram Voice';
+        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'YouTube: Shree Ram Dhun (Lofi)';
       }
       if (clearBtn) {
         if (customJaapAudioUrl) clearBtn.classList.remove('hidden');
@@ -2509,7 +2591,7 @@
       if (settings.musicEnabled) {
         startSacredMusicEngine();
       }
-      showToast('Switched back to built-in Jai Siya Ram voice chant.', 'info');
+      showToast('Switched back to Shree Ram Dhun (YouTube).', 'info');
     }
 
     function pickDevotionalVoice() {
@@ -2557,7 +2639,9 @@
 
     function startSacredMusicEngine() {
       if (isAmbientPlaying) return;
+      const ytBar = document.getElementById('yt-music-bar');
       if (customJaapAudioUrl) {
+        if (ytBar) ytBar.classList.add('hidden');
         try {
           if (!customJaapAudioPlayer) {
             customJaapAudioPlayer = new Audio();
@@ -2571,26 +2655,42 @@
           return;
         } catch (e) {}
       }
-      if (!('speechSynthesis' in window)) {
-        showToast('Voice chanting is not supported in this browser.', 'info');
+
+      isAmbientPlaying = true;
+      if (!ytEmbedFailed) {
+        if (ytBar) ytBar.classList.remove('hidden');
+        if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
+          try { ytPlayer.playVideo(); } catch (e) {}
+        } else {
+          pendingYtPlay = true;
+        }
         return;
       }
+
+      if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         if (ramChantTimer) {
           clearTimeout(ramChantTimer);
           ramChantTimer = null;
         }
-        isAmbientPlaying = true;
         speakRamChantCycle();
       } catch (e) {}
     }
 
     function stopSacredMusicEngine() {
       isAmbientPlaying = false;
+      pendingYtPlay = false;
       if (ramChantTimer) {
         clearTimeout(ramChantTimer);
         ramChantTimer = null;
+      }
+      const ytBar = document.getElementById('yt-music-bar');
+      if (ytBar && !settings.musicEnabled) {
+        ytBar.classList.add('hidden');
+      }
+      if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
       }
       if (customJaapAudioPlayer) {
         try { customJaapAudioPlayer.pause(); } catch (e) {}
