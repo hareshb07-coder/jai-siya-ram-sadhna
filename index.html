@@ -179,8 +179,14 @@
       color: #FDE68A !important;
     }
 
-    html:not(.dark) #auto-jaap-sanctuary .text-sandalwood-300 {
+    html:not(.dark) #auto-jaap-sanctuary .text-sandalwood-300,
+    html:not(.dark) #dhyana-guided-panel .text-sandalwood-200,
+    html:not(.dark) #dhyana-guided-panel .text-sandalwood-300 {
       color: #D6C5B3 !important;
+    }
+
+    html:not(.dark) #dhyana-guided-panel .text-gold-300 {
+      color: #FDE68A !important;
     }
 
     /* Clean Print & PDF Output */
@@ -591,82 +597,91 @@
         </div>
       </div>
 
-      <!-- Guided Dhyana Pranayama & 11-Min Deep Meditation Sanctuary (Visible in Dhyana Mode) -->
-      <div id="dhyana-guided-panel" class="hidden my-4 p-5 sm:p-7 rounded-3xl bg-gradient-to-b from-[#040d1a] via-[#0c1428] to-[#1a0c14] border border-gold-400/35 relative z-10 text-center overflow-hidden shadow-2xl">
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-dhyana-500/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-gold-400/10 blur-2xl pointer-events-none"></div>
+      <!-- Guided 30-Min Dhyana: 11m Pranayama + 19m Deep Meditation Sanctuary (Visible in Dhyana Mode) -->
+      <div id="dhyana-guided-panel" class="hidden my-4 p-5 sm:p-7 rounded-3xl bg-gradient-to-b from-[#0b1510] via-[#0d1320] to-[#1a0d08] border border-gold-400/40 relative z-10 text-center overflow-hidden shadow-2xl">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-gold-400/15 blur-2xl pointer-events-none"></div>
         <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-saffron-500/15 blur-3xl pointer-events-none"></div>
 
-        <span class="prana-spark absolute top-12 left-8 w-1.5 h-1.5 rounded-full bg-gold-300/70 pointer-events-none" style="animation-delay: 0s;"></span>
-        <span class="prana-spark absolute top-20 right-10 w-2 h-2 rounded-full bg-dhyana-400/70 pointer-events-none" style="animation-delay: 1.5s;"></span>
-        <span class="prana-spark absolute bottom-20 left-12 w-1.5 h-1.5 rounded-full bg-saffron-300/70 pointer-events-none" style="animation-delay: 3s;"></span>
-        <span class="prana-spark absolute bottom-16 right-14 w-1.5 h-1.5 rounded-full bg-gold-300/70 pointer-events-none" style="animation-delay: 4.2s;"></span>
+        <span class="prana-spark absolute top-12 left-8 w-1.5 h-1.5 rounded-full bg-gold-300/75 pointer-events-none" style="animation-delay: 0s;"></span>
+        <span class="prana-spark absolute top-20 right-10 w-2 h-2 rounded-full bg-tulsi-400/70 pointer-events-none" style="animation-delay: 1.5s;"></span>
+        <span class="prana-spark absolute bottom-20 left-12 w-1.5 h-1.5 rounded-full bg-saffron-300/75 pointer-events-none" style="animation-delay: 3s;"></span>
+        <span class="prana-spark absolute bottom-16 right-14 w-1.5 h-1.5 rounded-full bg-gold-300/75 pointer-events-none" style="animation-delay: 4.2s;"></span>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2 relative z-10">
           <span id="dhyana-stage-badge" class="px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/35 text-dhyana-400 font-bold tracking-wide">
-            Stage 1 of 2 • Pranayama (11 Cycles)
+            Stage 1 of 2 • Pranayama (11 Mins)
           </span>
           <span id="dhyana-cycle-counter" class="font-mono px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 font-bold">
-            Cycle 1 / 11
+            11:00 Left • Cycle 1
           </span>
         </div>
 
-        <div class="relative w-60 h-60 mx-auto my-4 flex items-center justify-center">
-          <div id="dhyana-outer-aura" class="dhyana-idle-breathe absolute inset-2 rounded-full bg-gradient-to-tr from-dhyana-500/30 via-indigo-500/20 to-gold-400/30 blur-xl"></div>
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto my-3 flex items-center justify-center">
+          <div id="dhyana-outer-aura" class="dhyana-idle-breathe absolute inset-2 rounded-full bg-gradient-to-tr from-emerald-500/20 via-dhyana-500/20 to-gold-400/30 blur-xl"></div>
 
-          <svg class="dhyana-mandala-reverse absolute inset-0 w-60 h-60 text-gold-300/25 pointer-events-none" viewBox="0 0 240 240" fill="none">
-            <circle cx="120" cy="120" r="114" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" />
-            <circle cx="120" cy="120" r="102" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="12 6" />
+          <svg class="dhyana-mandala-reverse absolute inset-0 w-full h-full text-gold-300/30 pointer-events-none" viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" />
+            <circle cx="120" cy="120" r="105" stroke="#FACC15" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="10 5" />
           </svg>
 
-          <svg id="dhyana-lotus-svg" class="dhyana-mandala-ring absolute inset-3 w-54 h-54 text-gold-300/45 pointer-events-none transition-transform duration-150" viewBox="0 0 200 200" fill="none">
-            <g stroke="currentColor" stroke-width="1.15" fill="rgba(250, 204, 21, 0.05)">
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(30 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(60 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(90 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(120 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(150 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(180 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(210 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(240 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(270 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(300 100 100)" />
-              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(330 100 100)" />
+          <svg id="dhyana-lotus-svg" class="dhyana-mandala-ring absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] text-gold-300/45 pointer-events-none transition-transform duration-150" viewBox="0 0 200 200" fill="none">
+            <g stroke="currentColor" stroke-width="1.15" fill="rgba(250, 204, 21, 0.06)">
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(30 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(60 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(90 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(120 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(150 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(180 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(210 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(240 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(270 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(300 100 100)" />
+              <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(330 100 100)" />
             </g>
           </svg>
 
-          <div id="dhyana-breath-orb" class="dhyana-idle-breathe relative w-36 h-36 rounded-full bg-gradient-to-b from-sky-400/35 via-indigo-950/75 to-temple-950/95 border-2 border-gold-300/80 shadow-2xl flex flex-col items-center justify-center">
-            <span class="font-sacred text-xs font-extrabold text-gold-300 tracking-widest mb-0.5">॥ ॐ ॥</span>
-            <span id="dhyana-phase-seconds" class="font-mono text-3xl font-extrabold text-white tabular-nums leading-none">9s</span>
-            <span id="dhyana-phase-label" class="text-[10px] uppercase tracking-[0.22em] text-dhyana-400 font-extrabold mt-1">BREATH IN</span>
+          <!-- Golden Meditating Shri Hanuman Ji Breathing Orb -->
+          <div id="dhyana-breath-orb" class="dhyana-idle-breathe relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border-2 border-gold-300/85 shadow-[0_0_40px_rgba(250,204,21,0.3)] overflow-hidden bg-[#0c120d]">
+            <img src="./hanuman-dhyana.jpg" alt="Meditating Shri Hanuman Ji" class="w-full h-full object-cover object-center select-none pointer-events-none" />
+            <div class="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-gold-200/40 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
           </div>
         </div>
 
-        <div class="mt-2 relative z-10">
+        <!-- Clean Breath Phase Timer Pill (Below Hanuman Ji so image stays clear) -->
+        <div class="relative z-10 flex items-center justify-center mb-2">
+          <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-2xl bg-black/70 border border-gold-400/45 shadow-lg">
+            <span id="dhyana-phase-seconds" class="font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums leading-none">9s</span>
+            <span class="text-gold-400/40">•</span>
+            <span id="dhyana-phase-label" class="text-xs uppercase tracking-[0.22em] text-dhyana-400 font-extrabold">BREATH IN</span>
+          </div>
+        </div>
+
+        <div class="mt-1 relative z-10">
           <p id="dhyana-mantra-prompt" class="font-sacred text-lg sm:text-xl font-extrabold text-gold-300 tracking-wide drop-shadow">
             Breath In (9s): Soul Jaap “RAM”
           </p>
           <p id="dhyana-sub-instruction" class="text-xs text-sandalwood-200 mt-1 max-w-md mx-auto leading-relaxed">
-            9s Breath In (“RAM”) &rarr; 9s Breath Out (“Jai Siya Ram”) &times; 11 times, followed by 11 min Deep Meditation
+            11m Breath Pattern (9s In “RAM” &rarr; 9s Out “Jai Siya Ram”) followed by 19m Deep Meditation (30m Total)
           </p>
         </div>
 
         <div class="mt-4 relative z-10">
           <div class="flex justify-between text-[10px] font-mono text-sandalwood-300 mb-1">
             <span id="dhyana-elapsed-label">Elapsed: 00:00</span>
-            <span id="dhyana-total-target-label">Total: 14m 18s (11x + 11m)</span>
+            <span id="dhyana-total-target-label">Total: 30m 00s (11m + 19m)</span>
           </div>
           <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-white/10">
             <div id="dhyana-progress-bar" class="h-full rounded-full bg-gradient-to-r from-dhyana-400 via-indigo-400 to-gold-400 transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
 
-        <!-- Dhyana Music Control (Shuffled Playlist) -->
+        <!-- Dhyana Music Control (Shree Ram Dhun Lofi) -->
         <div class="mt-4 pt-3 border-t border-white/10 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="inline-flex items-center gap-1.5 text-sandalwood-300">
             <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400"></i>
-            <span>Dhyana Music: <strong class="text-gold-300">Shri Ram Bhajan (Shuffle)</strong></span>
+            <span>Dhyana Music: <strong class="text-gold-300">Shree Ram Dhun (Lofi)</strong></span>
           </span>
           <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/40 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
             <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
@@ -747,16 +762,15 @@
         </button>
       </div>
 
-      <!-- Shuffled Shri Ram Bhajan Audio-Only Bar (Shown when Music is ON) -->
+      <!-- Shree Ram Dhun Audio-Only Bar (Shown when Music is ON) -->
       <div id="yt-music-bar" class="hidden mt-3 px-3.5 py-2.5 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-tulsi-400 animate-pulse flex-shrink-0"></span>
-          <i data-lucide="shuffle" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
-          <span id="yt-track-title" class="text-xs font-bold text-gold-300 truncate">Shri Ram Playlist (Shuffle)</span>
+          <i data-lucide="music" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
+          <span class="text-xs font-bold text-gold-300 truncate">Shree Ram Dhun ~ Lofi Audio</span>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
           <button type="button" onclick="retryYtAudioPlay()" class="px-2 py-1 rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-[10px] font-bold text-saffron-300 transition" title="Play / Resume Audio">Play</button>
-          <button type="button" onclick="playNextShuffledTrack()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition" title="Next Shuffled Track">Next</button>
           <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
         </div>
       </div>
@@ -1167,11 +1181,11 @@
 
         <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-gold-300">Sacred Playlist Music (YouTube / MP3)</span>
-            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">YouTube: Shuffled Bhajan Playlist</span>
+            <span class="text-xs font-bold text-gold-300">Shree Ram Dhun Music (YouTube / MP3)</span>
+            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">YouTube: Shree Ram Dhun (Lofi)</span>
           </div>
           <p class="text-[11px] text-sandalwood-300 leading-relaxed">
-            Plays your <strong>Shri Ram Bhajan Playlist</strong> in random shuffle order by default, or pick an MP3/M4A file saved on your phone.
+            Plays <strong>Shree Ram Dhun ~ Lofi Bhajan</strong> via YouTube by default, or pick an MP3/M4A file saved on your phone.
           </p>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-xs font-bold text-gold-300 cursor-pointer transition">
@@ -1180,7 +1194,7 @@
               <input type="file" accept="audio/*" onchange="handleCustomJaapAudioUpload(event)" class="hidden" />
             </label>
             <button id="btn-clear-custom-audio" type="button" onclick="clearCustomJaapAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
-              <span>Use Shuffled Playlist</span>
+              <span>Use Shree Ram Dhun</span>
             </button>
           </div>
         </div>
@@ -1382,8 +1396,8 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Shuffled YouTube Playlist & Custom Audio Engine State
-    const YT_RAM_PLAYLIST_ID = 'PL_sBFuYoKn-A-fQIJnzGfG8iRNIQYpoNm';
+    // Shree Ram Dhun (YouTube) & Custom Audio Engine State
+    const YT_RAM_DHUN_ID = 'tQ9-1cxLw9Y';
     let ytPlayer = null;
     let ytPlayerReady = false;
     let ytEmbedFailed = false;
@@ -1394,14 +1408,13 @@
     let customJaapAudioUrl = null;
     let customJaapAudioName = '';
 
-    // Dhyana Pranayama (9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram" x 11) + 11 Min Deep Meditation
+    // Dhyana Pranayama (11m: 9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram") + 19m Deep Meditation = 30m Total
     const DHYANA_INHALE_SEC = 9;
     const DHYANA_EXHALE_SEC = 9;
     const DHYANA_CYCLE_SEC = 18;
-    const DHYANA_TOTAL_CYCLES = 11;
-    const DHYANA_PRANAYAMA_TOTAL_SEC = DHYANA_CYCLE_SEC * DHYANA_TOTAL_CYCLES; // 198s
-    const DHYANA_DEEP_MED_SEC = 11 * 60; // 660s
-    const DHYANA_FULL_GUIDED_SEC = DHYANA_PRANAYAMA_TOTAL_SEC + DHYANA_DEEP_MED_SEC; // 858s
+    const DHYANA_PRANAYAMA_TOTAL_SEC = 11 * 60; // 660s (11 mins)
+    const DHYANA_DEEP_MED_SEC = 19 * 60; // 1140s (19 mins)
+    const DHYANA_FULL_GUIDED_SEC = DHYANA_PRANAYAMA_TOTAL_SEC + DHYANA_DEEP_MED_SEC; // 1800s (30 mins)
     let dhyanaAnimFrame = null;
     let dhyanaLastPhaseKey = '';
 
@@ -1958,7 +1971,7 @@
         if (autoJaapPanel) autoJaapPanel.classList.add('hidden');
         if (dhyanaPanel) dhyanaPanel.classList.remove('hidden');
         if (malaPad) malaPad.classList.add('hidden');
-        if (paceText) paceText.textContent = '11x Pranayama + 11m Dhyana';
+        if (paceText) paceText.textContent = '11m Breath + 19m Dhyana (30m)';
         updateDhyanaGuidedVisuals(getElapsedSeconds());
       }
 
@@ -2149,11 +2162,11 @@
         if (secEl) secEl.textContent = '9s';
         if (phaseLbl) {
           phaseLbl.textContent = 'BREATH IN';
-          phaseLbl.className = 'text-[10px] uppercase tracking-[0.22em] text-dhyana-400 font-extrabold mt-1';
+          phaseLbl.className = 'text-xs uppercase tracking-[0.22em] text-dhyana-400 font-extrabold';
         }
         if (promptEl) promptEl.textContent = 'Breath In (9s): Soul Jaap “RAM”';
-        if (stageBadge) stageBadge.textContent = 'Stage 1 of 2 • Pranayama (11 Cycles)';
-        if (cycleCounter) cycleCounter.textContent = 'Cycle 1 / 11';
+        if (stageBadge) stageBadge.textContent = 'Stage 1 of 2 • Pranayama (11 Mins)';
+        if (cycleCounter) cycleCounter.textContent = '11:00 Left • Cycle 1';
         return;
       }
 
@@ -2166,14 +2179,17 @@
         const isInhale = withinCycle < DHYANA_INHALE_SEC;
         const phaseElapsed = isInhale ? withinCycle : (withinCycle - DHYANA_INHALE_SEC);
         const phaseRemaining = Math.ceil(9 - phaseElapsed);
+        const stage1Remaining = Math.max(0, DHYANA_PRANAYAMA_TOTAL_SEC - elapsedSec);
+        const s1Mins = Math.floor(stage1Remaining / 60);
+        const s1Secs = Math.floor(stage1Remaining % 60);
 
         const progress = phaseElapsed / 9;
         const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
-        const scale = isInhale ? (0.82 + 0.30 * eased) : (1.12 - 0.30 * eased);
+        const scale = isInhale ? (0.84 + 0.26 * eased) : (1.10 - 0.26 * eased);
 
         orb.style.transform = `scale(${scale.toFixed(3)})`;
         if (aura) aura.style.transform = `scale(${(scale * 1.06).toFixed(3)})`;
-        if (lotus) lotus.style.transform = `scale(${(0.88 + 0.18 * (isInhale ? eased : 1 - eased)).toFixed(3)})`;
+        if (lotus) lotus.style.transform = `scale(${(0.88 + 0.16 * (isInhale ? eased : 1 - eased)).toFixed(3)})`;
 
         const phaseKey = `${cycleIdx}-${isInhale ? 'in' : 'out'}`;
         if (dhyanaLastPhaseKey && dhyanaLastPhaseKey !== phaseKey) {
@@ -2182,20 +2198,20 @@
         }
         dhyanaLastPhaseKey = phaseKey;
 
-        if (stageBadge) stageBadge.textContent = 'Stage 1 of 2 • Pranayama (11 Cycles)';
-        if (cycleCounter) cycleCounter.textContent = `Cycle ${cycleIdx} / 11`;
+        if (stageBadge) stageBadge.textContent = 'Stage 1 of 2 • Pranayama (11 Mins)';
+        if (cycleCounter) cycleCounter.textContent = `${padZero(s1Mins)}:${padZero(s1Secs)} • Cycle ${cycleIdx}`;
         if (secEl) secEl.textContent = `${phaseRemaining}s`;
 
         if (isInhale) {
           if (phaseLbl) {
             phaseLbl.textContent = 'BREATH IN';
-            phaseLbl.className = 'text-[10px] uppercase tracking-[0.22em] text-dhyana-400 font-extrabold mt-1';
+            phaseLbl.className = 'text-xs uppercase tracking-[0.22em] text-dhyana-400 font-extrabold';
           }
           if (promptEl) promptEl.textContent = 'Breath In (9s): Soul Jaap “RAM”';
         } else {
           if (phaseLbl) {
             phaseLbl.textContent = 'BREATH OUT';
-            phaseLbl.className = 'text-[10px] uppercase tracking-[0.22em] text-saffron-300 font-extrabold mt-1';
+            phaseLbl.className = 'text-xs uppercase tracking-[0.22em] text-saffron-300 font-extrabold';
           }
           if (promptEl) promptEl.textContent = 'Breath Out (9s): “JAI SIYA RAM”';
         }
@@ -2205,30 +2221,30 @@
         const dMins = Math.floor(deepRemaining / 60);
         const dSecs = Math.floor(deepRemaining % 60);
 
-        const gentleWave = 0.96 + 0.05 * Math.sin(deepElapsed * 0.9);
+        const gentleWave = 0.96 + 0.04 * Math.sin(deepElapsed * 0.7);
         orb.style.transform = `scale(${gentleWave.toFixed(3)})`;
         if (aura) aura.style.transform = `scale(${(gentleWave * 1.05).toFixed(3)})`;
 
-        if (dhyanaLastPhaseKey !== 'deep_med') {
+        if (dhyanaLastPhaseKey !== 'deep_med' && dhyanaLastPhaseKey !== 'deep_done') {
           dhyanaLastPhaseKey = 'deep_med';
           playTempleBellChime(false);
           triggerHapticPulse([80, 60, 80, 60, 120]);
-          showToast('11 Pranayama cycles complete! Entering 11-min Deep Meditation...', 'info');
+          showToast('11-Min Pranayama complete! Entering 19-min Deep Meditation...', 'info');
         }
 
         if (deepRemaining === 0 && dhyanaLastPhaseKey !== 'deep_done') {
           dhyanaLastPhaseKey = 'deep_done';
           playTempleBellChime(false);
           triggerHapticPulse([120, 80, 120]);
-          showToast('11-Minute Deep Dhyana Complete! ॥ श्री सीताराम ॥', 'success');
+          showToast('30-Minute Deep Dhyana Complete! ॥ श्री सीताराम ॥', 'success');
         }
 
-        if (stageBadge) stageBadge.textContent = 'Stage 2 of 2 • Deep Meditation (11 Mins)';
-        if (cycleCounter) cycleCounter.textContent = '11 / 11 Cycles Done';
+        if (stageBadge) stageBadge.textContent = 'Stage 2 of 2 • Deep Meditation (19 Mins)';
+        if (cycleCounter) cycleCounter.textContent = '11m Breath Done';
         if (secEl) secEl.textContent = `${padZero(dMins)}:${padZero(dSecs)}`;
         if (phaseLbl) {
           phaseLbl.textContent = 'DEEP DHYANA';
-          phaseLbl.className = 'text-[10px] uppercase tracking-[0.2em] text-gold-300 font-extrabold mt-1';
+          phaseLbl.className = 'text-xs uppercase tracking-[0.2em] text-gold-300 font-extrabold';
         }
         if (promptEl) promptEl.textContent = 'Rest in Stillness & Inner Ram Naam Silence';
       }
@@ -2451,7 +2467,7 @@
         musicBtn.className = settings.musicEnabled
           ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
           : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
-        musicBtn.title = settings.musicEnabled ? 'Shri Ram Bhajan Playlist (Shuffle): ON' : 'Shri Ram Bhajan Playlist (Shuffle): OFF';
+        musicBtn.title = settings.musicEnabled ? 'Shree Ram Dhun (YouTube): ON' : 'Shree Ram Dhun (YouTube): OFF';
       }
 
       const ytBar = document.getElementById('yt-music-bar');
@@ -2517,7 +2533,7 @@
       const originParam = window.location.protocol.startsWith('http')
         ? `&origin=${encodeURIComponent(window.location.origin)}`
         : '';
-      iframe.src = `https://www.youtube.com/embed/videoseries?list=${YT_RAM_PLAYLIST_ID}&enablejsapi=1&playsinline=1&loop=1&rel=0${originParam}`;
+      iframe.src = `https://www.youtube.com/embed/${YT_RAM_DHUN_ID}?enablejsapi=1&playsinline=1&loop=1&playlist=${YT_RAM_DHUN_ID}&rel=0${originParam}`;
 
       if (!window.YT || !window.YT.Player) {
         const tag = document.createElement('script');
@@ -2532,35 +2548,6 @@
       createYTPlayerInstance();
     };
 
-    function playRandomShuffledTrack(startPlayback = true) {
-      if (!ytPlayerReady || !ytPlayer) return;
-      try {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
-        if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
-        const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
-        if (startPlayback && Array.isArray(list) && list.length > 1 && typeof ytPlayer.playVideoAt === 'function') {
-          const randIdx = Math.floor(Math.random() * list.length);
-          ytPlayer.playVideoAt(randIdx);
-          return;
-        }
-        if (startPlayback && typeof ytPlayer.playVideo === 'function') {
-          ytPlayer.playVideo();
-        }
-      } catch (e) {}
-    }
-
-    function updateNowPlayingTitleFromYT() {
-      try {
-        if (!ytPlayer || typeof ytPlayer.getVideoData !== 'function') return;
-        const data = ytPlayer.getVideoData();
-        if (data && data.title) {
-          setText('yt-track-title', data.title);
-        }
-      } catch (e) {}
-    }
-
     function createYTPlayerInstance() {
       if (ytPlayer || !window.YT || !window.YT.Player) return;
       try {
@@ -2568,31 +2555,25 @@
           events: {
             onReady: () => {
               ytPlayerReady = true;
-              try {
-                if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
-                if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
-              } catch (e) {}
               const wantsPlay = isRunning ? shouldPlayMusicNow() : settings.musicEnabled;
               if (pendingYtPlay && wantsPlay && !customJaapAudioUrl) {
                 pendingYtPlay = false;
-                playRandomShuffledTrack(true);
+                try {
+                  ytPlayer.unMute();
+                  ytPlayer.setVolume(100);
+                  ytPlayer.playVideo();
+                } catch (e) {}
               }
             },
             onStateChange: (e) => {
-              if (!e) return;
-              if (e.data === 1) {
-                updateNowPlayingTitleFromYT();
-              } else if (e.data === 0 && isAmbientPlaying && !customJaapAudioUrl) {
-                try {
-                  if (typeof ytPlayer.nextVideo === 'function') ytPlayer.nextVideo();
-                  else ytPlayer.playVideo();
-                } catch (err) {}
+              if (e && e.data === 0 && isAmbientPlaying && !customJaapAudioUrl) {
+                try { ytPlayer.playVideo(); } catch (err) {}
               }
             },
             onError: () => {
               ytEmbedFailed = true;
               if (isAmbientPlaying && !customJaapAudioUrl) {
-                showToast('YouTube playlist embed blocked — using voice chant.', 'info');
+                showToast('YouTube embed blocked by video owner — using voice chant.', 'info');
                 speakRamChantCycle();
               }
             }
@@ -2607,31 +2588,16 @@
         return;
       }
       if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
-        playRandomShuffledTrack(true);
-        showToast('Playing shuffled Shri Ram track...', 'success');
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(100);
+          ytPlayer.playVideo();
+          showToast('Playing Shree Ram Dhun audio...', 'success');
+        } catch (e) {}
       } else {
         pendingYtPlay = true;
-        showToast('Loading shuffled playlist audio...', 'info');
+        showToast('Loading Shree Ram Dhun audio...', 'info');
       }
-    }
-
-    function playNextShuffledTrack() {
-      if (customJaapAudioUrl || !ytPlayerReady || !ytPlayer) return;
-      try {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
-        const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
-        if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.playVideoAt === 'function') {
-          const currentIdx = typeof ytPlayer.getPlaylistIndex === 'function' ? ytPlayer.getPlaylistIndex() : -1;
-          let nextIdx = Math.floor(Math.random() * list.length);
-          if (nextIdx === currentIdx) nextIdx = (currentIdx + 1) % list.length;
-          ytPlayer.playVideoAt(nextIdx);
-        } else if (typeof ytPlayer.nextVideo === 'function') {
-          ytPlayer.nextVideo();
-        }
-        showToast('Playing next random bhajan...', 'info');
-      } catch (e) {}
     }
 
     function toggleSacredMusic() {
@@ -2640,10 +2606,10 @@
       syncAudioVibeHeaderUI();
       if (settings.musicEnabled) {
         startSacredMusicEngine();
-        showToast(customJaapAudioUrl ? `Shree Ram Audio: ON (${customJaapAudioName})` : 'Shuffled Shri Ram Playlist: ON', 'success');
+        showToast(customJaapAudioUrl ? `Shree Ram Audio: ON (${customJaapAudioName})` : 'Shree Ram Dhun (Lofi) Music: ON', 'success');
       } else {
         stopSacredMusicEngine();
-        showToast('Playlist Music: OFF', 'info');
+        showToast('Shree Ram Dhun Music: OFF', 'info');
       }
     }
 
@@ -2660,7 +2626,7 @@
           stopSacredMusicEngine();
         }
       }
-      showToast(next ? 'Dhyana Shuffled Playlist: ON' : 'Dhyana Music: OFF', next ? 'success' : 'info');
+      showToast(next ? 'Dhyana Shree Ram Dhun: ON' : 'Dhyana Music: OFF', next ? 'success' : 'info');
     }
 
     function turnOffActiveMusicBar() {
@@ -2674,14 +2640,14 @@
       stopSacredMusicEngine();
       syncAudioVibeHeaderUI();
       lucide.createIcons();
-      showToast('Playlist Music: OFF', 'info');
+      showToast('Shree Ram Dhun Music: OFF', 'info');
     }
 
     function updateCustomAudioSettingsUI() {
       const statusEl = document.getElementById('custom-audio-status');
       const clearBtn = document.getElementById('btn-clear-custom-audio');
       if (statusEl) {
-        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'YouTube: Shuffled Bhajan Playlist';
+        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'YouTube: Shree Ram Dhun (Lofi)';
       }
       if (clearBtn) {
         if (customJaapAudioUrl) clearBtn.classList.remove('hidden');
@@ -2733,7 +2699,7 @@
       if (settings.musicEnabled) {
         startSacredMusicEngine();
       }
-      showToast('Switched back to Shuffled Bhajan Playlist (YouTube).', 'info');
+      showToast('Switched back to Shree Ram Dhun (YouTube).', 'info');
     }
 
     function pickDevotionalVoice() {
@@ -2802,7 +2768,11 @@
       if (!ytEmbedFailed) {
         if (ytBar) ytBar.classList.remove('hidden');
         if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
-          playRandomShuffledTrack(true);
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
+            ytPlayer.playVideo();
+          } catch (e) {}
         } else {
           pendingYtPlay = true;
         }
