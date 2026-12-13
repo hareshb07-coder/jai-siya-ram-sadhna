@@ -927,6 +927,24 @@
             <input id="manual-minutes" type="number" min="1" max="1440" value="30" required oninput="updateManualPreview()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3 py-2 text-xs font-mono text-sandalwood-100" />
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Timing (Morning / Night)</label>
+            <select id="manual-period" onchange="syncManualPeriodToTime()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3 py-2 text-xs font-semibold text-gold-300">
+              <option value="now">Current Time</option>
+              <option value="05:00">Morning (5:00 AM)</option>
+              <option value="07:00">Morning (7:00 AM)</option>
+              <option value="13:00">Afternoon (1:00 PM)</option>
+              <option value="18:30">Evening (6:30 PM)</option>
+              <option value="21:30">Night (9:30 PM)</option>
+              <option value="custom">Custom Time</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Exact Time</label>
+            <input id="manual-time" type="time" required oninput="document.getElementById('manual-period').value='custom'" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3 py-2 text-xs font-mono text-sandalwood-100" />
+          </div>
+        </div>
         <div id="manual-exact-jaap-wrapper" class="hidden">
           <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Exact Jai Siya Ram Jaap Count</label>
           <input id="manual-exact-jaap" type="number" min="1" value="108" oninput="updateManualPreview()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3.5 py-2 text-xs font-mono text-gold-300" />
@@ -1004,6 +1022,7 @@
     const BASE_ACTIVE_TIMER_KEY = 'jai_siya_ram_active_timer_v1';
     const IDB_NAME = 'JaiSiyaRamLockedVaultDB';
     const IDB_STORE = 'locked_sessions';
+    const IDB_SETTINGS_STORE = 'vault_settings';
 
     const DEFAULT_SETTINGS = {
       jaapPerHour: 5000,
@@ -1084,7 +1103,7 @@
       renderMalaRingBeads();
       await loadState();
       syncAudioVibeHeaderUI();
-      restoreActiveTimerIfAny();
+      await restoreActiveTimerIfAny();
       setDefaultManualDate();
       updateAllUI();
       lucide.createIcons();
@@ -1178,11 +1197,14 @@
     function openVaultDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject('No IDB');
-        const req = indexedDB.open(IDB_NAME, 1);
+        const req = indexedDB.open(IDB_NAME, 2);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains(IDB_STORE)) {
             db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(IDB_SETTINGS_STORE)) {
+            db.createObjectStore(IDB_SETTINGS_STORE, { keyPath: 'key' });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -1191,8 +1213,9 @@
     }
 
     async function readAllFromIDB() {
+      let db;
       try {
-        const db = await openVaultDB();
+        db = await openVaultDB();
         return await new Promise((resolve) => {
           const tx = db.transaction(IDB_STORE, 'readonly');
           const store = tx.objectStore(IDB_STORE);
@@ -1202,18 +1225,83 @@
         });
       } catch (e) {
         return [];
+      } finally {
+        if (db) { try { db.close(); } catch (e) {} }
       }
     }
 
     async function writeAllToIDB(list) {
+      let db;
       try {
-        const db = await openVaultDB();
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        const store = tx.objectStore(IDB_STORE);
-        for (const item of list) {
-          if (item && item.id) store.put(item);
-        }
-      } catch (e) {}
+        db = await openVaultDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          for (const item of list) {
+            if (item && item.id) store.put(item);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+          tx.onabort = () => resolve();
+        });
+      } catch (e) {
+      } finally {
+        if (db) { try { db.close(); } catch (e) {} }
+      }
+    }
+
+    async function readKVFromIDB(key) {
+      let db;
+      try {
+        db = await openVaultDB();
+        return await new Promise((resolve) => {
+          if (!db.objectStoreNames.contains(IDB_SETTINGS_STORE)) return resolve(null);
+          const tx = db.transaction(IDB_SETTINGS_STORE, 'readonly');
+          const req = tx.objectStore(IDB_SETTINGS_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      } finally {
+        if (db) { try { db.close(); } catch (e) {} }
+      }
+    }
+
+    async function writeKVToIDB(key, value) {
+      let db;
+      try {
+        db = await openVaultDB();
+        await new Promise((resolve) => {
+          if (!db.objectStoreNames.contains(IDB_SETTINGS_STORE)) return resolve();
+          const tx = db.transaction(IDB_SETTINGS_STORE, 'readwrite');
+          tx.objectStore(IDB_SETTINGS_STORE).put({ key, value });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+          tx.onabort = () => resolve();
+        });
+      } catch (e) {
+      } finally {
+        if (db) { try { db.close(); } catch (e) {} }
+      }
+    }
+
+    async function deleteKVFromIDB(key) {
+      let db;
+      try {
+        db = await openVaultDB();
+        await new Promise((resolve) => {
+          if (!db.objectStoreNames.contains(IDB_SETTINGS_STORE)) return resolve();
+          const tx = db.transaction(IDB_SETTINGS_STORE, 'readwrite');
+          tx.objectStore(IDB_SETTINGS_STORE).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+          tx.onabort = () => resolve();
+        });
+      } catch (e) {
+      } finally {
+        if (db) { try { db.close(); } catch (e) {} }
+      }
     }
 
     function readWindowNameVault() {
@@ -1309,12 +1397,17 @@
 
       const wn = readWindowNameVault();
 
+      const idbSettings = await readKVFromIDB('settings');
       try {
         const rawSettings = localStorage.getItem(BASE_SETTINGS_KEY);
         if (rawSettings) {
           settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) };
+        } else if (idbSettings) {
+          settings = { ...DEFAULT_SETTINGS, ...idbSettings };
+          persistSettings();
         } else if (wn && wn.settings) {
           settings = { ...DEFAULT_SETTINGS, ...wn.settings };
+          persistSettings();
         }
       } catch (e) {}
 
@@ -1354,6 +1447,7 @@
     function persistSettings() {
       try { localStorage.setItem(BASE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
       writeWindowNameVault({ settings, sessions });
+      writeKVToIDB('settings', settings);
     }
 
     function updateVaultStatusBadge() {
@@ -1374,17 +1468,23 @@
         activeLiveSessionId
       };
       try { localStorage.setItem(BASE_ACTIVE_TIMER_KEY, JSON.stringify(snap)); } catch (e) {}
+      writeKVToIDB('active_timer', snap);
     }
 
     function clearActiveTimerSnapshot() {
       try { localStorage.removeItem(BASE_ACTIVE_TIMER_KEY); } catch (e) {}
+      deleteKVFromIDB('active_timer');
     }
 
-    function restoreActiveTimerIfAny() {
+    async function restoreActiveTimerIfAny() {
       try {
+        let snap = null;
         const raw = localStorage.getItem(BASE_ACTIVE_TIMER_KEY);
-        if (!raw) return;
-        const snap = JSON.parse(raw);
+        if (raw) {
+          snap = JSON.parse(raw);
+        } else {
+          snap = await readKVFromIDB('active_timer');
+        }
         if (!snap) return;
 
         currentMode = snap.mode || 'auto_jaap';
@@ -1417,7 +1517,8 @@
       const jaapCount = calculateCurrentJaap(elapsedSec);
       const durationMins = Number((elapsedSec / 60).toFixed(2));
 
-      if (elapsedSec < 2 && jaapCount < 1) return;
+      const minSec = force ? 1 : 2;
+      if (elapsedSec < minSec && jaapCount < 1) return false;
 
       lastAutoCommitTimeMs = now;
       if (!activeLiveSessionId) {
@@ -1445,6 +1546,7 @@
 
       persistSessions();
       updateAllUI();
+      return true;
     }
 
     // ---------------------------------------------------------
@@ -1898,9 +2000,13 @@
     }
 
     function completeAndSaveSession() {
-      autoCommitLiveSession(true);
+      const saved = autoCommitLiveSession(true);
       resetTimer(true);
-      showToast('॥ श्री सीताराम ॥ Sadhana session locked into your vault!', 'success');
+      if (saved) {
+        showToast('॥ श्री सीताराम ॥ Sadhana session locked into your vault!', 'success');
+      } else {
+        showToast('Chant or meditate at least 1 second before logging.', 'info');
+      }
     }
 
     function resetTimer(silent = false) {
@@ -2366,6 +2472,7 @@
         const jaap = Math.round(Number(s.jaapCount) || 0);
         const malas = (jaap / 108).toFixed(1);
         const safeId = String(s.id).replace(/'/g, "\\'");
+        const timing = getSessionTimingInfo(s);
 
         return `
           <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-temple-950/80 border border-gold-500/15">
@@ -2375,9 +2482,10 @@
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${badgeColor}">
                   ${isDhyana ? `${mins} mins` : `${jaap.toLocaleString()} Jaap (${malas} Malas)`}
                 </span>
+                ${timing.period ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${timing.badgeClass}">${timing.period}</span>` : ''}
               </div>
               <p class="text-[11px] text-sandalwood-400 mt-1 font-mono">
-                ${s.date} • ${mins} mins
+                ${s.date}${timing.timeLabel ? ` • ${timing.timeLabel}` : ''} • ${mins} mins
               </p>
             </div>
             <div id="del-wrap-${safeId}" class="flex items-center gap-1.5 flex-shrink-0">
@@ -2411,11 +2519,20 @@
         activeLiveSessionId = null;
       }
       sessions = sessions.filter(s => String(s.id) !== String(sessionId));
+      let db;
       try {
-        const db = await openVaultDB();
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).delete(sessionId);
-      } catch (e) {}
+        db = await openVaultDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(sessionId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+          tx.onabort = () => resolve();
+        });
+      } catch (e) {
+      } finally {
+        if (db) { try { db.close(); } catch (e) {} }
+      }
       await persistSessions(true);
       updateAllUI();
       showToast('Session entry deleted.', 'info');
@@ -2440,6 +2557,7 @@
         recalculateYearlyGoalPreview();
       } else if (id === 'manual-modal') {
         setDefaultManualDate();
+        setDefaultManualTiming();
         updateManualPreview();
       }
 
@@ -2489,6 +2607,28 @@
       }
     }
 
+    function setDefaultManualTiming() {
+      const periodEl = document.getElementById('manual-period');
+      const timeEl = document.getElementById('manual-time');
+      if (periodEl) periodEl.value = 'now';
+      if (timeEl) {
+        const now = new Date();
+        timeEl.value = `${padZero(now.getHours())}:${padZero(now.getMinutes())}`;
+      }
+    }
+
+    function syncManualPeriodToTime() {
+      const periodEl = document.getElementById('manual-period');
+      const timeEl = document.getElementById('manual-time');
+      if (!periodEl || !timeEl) return;
+      if (periodEl.value === 'now') {
+        const now = new Date();
+        timeEl.value = `${padZero(now.getHours())}:${padZero(now.getMinutes())}`;
+      } else if (periodEl.value !== 'custom') {
+        timeEl.value = periodEl.value;
+      }
+    }
+
     function updateManualPreview() {
       const mode = document.getElementById('manual-mode').value;
       const mins = Math.max(1, Number(document.getElementById('manual-minutes').value) || 1);
@@ -2516,8 +2656,12 @@
       e.preventDefault();
       const mode = document.getElementById('manual-mode').value;
       const date = document.getElementById('manual-date').value || getTodayDateStr();
+      const timeVal = (document.getElementById('manual-time') && document.getElementById('manual-time').value) || '06:00';
       const mins = Math.max(1, Number(document.getElementById('manual-minutes').value) || 1);
       const exactJaap = Math.max(1, Number(document.getElementById('manual-exact-jaap').value) || 108);
+
+      const localDt = new Date(`${date}T${timeVal}:00`);
+      const timestampIso = Number.isNaN(localDt.getTime()) ? new Date().toISOString() : localDt.toISOString();
 
       const jaap = mode === 'auto_jaap'
         ? Math.round((mins / 60) * settings.jaapPerHour)
@@ -2530,7 +2674,7 @@
         durationMinutes: mins,
         jaapCount: jaap,
         mantra: 'Jai Siya Ram',
-        timestamp: new Date().toISOString()
+        timestamp: timestampIso
       };
 
       sessions.unshift(entry);
@@ -2606,16 +2750,21 @@
     }
 
     function exportSessionsCSV() {
-      const header = ['Date', 'Mode', 'Duration_Minutes', 'Jaap_Count', 'Malas_108', 'Mantra', 'Timestamp'];
-      const rows = sessions.map(s => [
-        s.date,
-        s.mode,
-        s.durationMinutes,
-        s.jaapCount,
-        ((Number(s.jaapCount) || 0) / 108).toFixed(2),
-        `"${s.mantra || 'Jai Siya Ram'}"`,
-        s.timestamp || ''
-      ].join(','));
+      const header = ['Date', 'Time', 'Timing_Period', 'Mode', 'Duration_Minutes', 'Jaap_Count', 'Malas_108', 'Mantra', 'Timestamp'];
+      const rows = sessions.map(s => {
+        const timing = getSessionTimingInfo(s);
+        return [
+          s.date,
+          `"${timing.timeLabel || ''}"`,
+          `"${timing.period || ''}"`,
+          s.mode,
+          s.durationMinutes,
+          s.jaapCount,
+          ((Number(s.jaapCount) || 0) / 108).toFixed(2),
+          `"${s.mantra || 'Jai Siya Ram'}"`,
+          s.timestamp || ''
+        ].join(',');
+      });
 
       const csv = [header.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2633,6 +2782,57 @@
     // ---------------------------------------------------------
     // UTILITY HELPERS
     // ---------------------------------------------------------
+    function getSessionTimingInfo(session) {
+      let d = session && session.timestamp ? new Date(session.timestamp) : null;
+      if (!d || Number.isNaN(d.getTime())) {
+        if (session && session.date) {
+          d = new Date(`${session.date}T06:00:00`);
+        } else {
+          return { timeLabel: '', period: '', badgeClass: '' };
+        }
+      }
+      const hr = d.getHours();
+      const timeLabel = d.toLocaleTimeString('en-IN', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+
+      if (hr >= 3 && hr < 6) {
+        return {
+          timeLabel,
+          period: 'Morning • Brahma Muhurta',
+          badgeClass: 'text-gold-300 bg-gold-500/15 border-gold-400/35'
+        };
+      }
+      if (hr >= 6 && hr < 12) {
+        return {
+          timeLabel,
+          period: 'Morning',
+          badgeClass: 'text-saffron-300 bg-saffron-500/15 border-saffron-400/30'
+        };
+      }
+      if (hr >= 12 && hr < 17) {
+        return {
+          timeLabel,
+          period: 'Afternoon',
+          badgeClass: 'text-amber-300 bg-amber-500/15 border-amber-400/30'
+        };
+      }
+      if (hr >= 17 && hr < 20) {
+        return {
+          timeLabel,
+          period: 'Evening',
+          badgeClass: 'text-orange-300 bg-orange-500/15 border-orange-400/30'
+        };
+      }
+      return {
+        timeLabel,
+        period: 'Night',
+        badgeClass: 'text-dhyana-400 bg-dhyana-400/15 border-dhyana-400/30'
+      };
+    }
+
     function padZero(n) {
       return String(Math.floor(n)).padStart(2, '0');
     }
