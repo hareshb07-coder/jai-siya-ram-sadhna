@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>॥ श्री सीताराम ॥ Jai Siya Ram — Sadhana & Jaap Tracker</title>
+
+  <!-- iOS Safari & Home Screen Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jai Siya Ram" />
+  <meta name="theme-color" content="#120705" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+
+  <!-- Google Fonts: Cinzel, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Devotional Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            sacred: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            temple: {
+              950: '#120705',
+              900: '#1D0C08',
+              800: '#2B130D',
+              700: '#3D1B12',
+            },
+            saffron: {
+              300: '#FDBA74',
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            },
+            sandalwood: {
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#D6C5B3',
+              400: '#A89481',
+            },
+            tulsi: {
+              400: '#34D399',
+              500: '#10B981',
+            },
+            dhyana: {
+              400: '#38BDF8',
+              500: '#0284C7',
+            }
+          },
+          animation: {
+            'sacred-glow': 'sacredGlow 5s ease-in-out infinite',
+          },
+          keyframes: {
+            sacredGlow: {
+              '0%, 100%': { transform: 'scale(1)', opacity: '0.28' },
+              '50%': { transform: 'scale(1.08)', opacity: '0.55' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #120705;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(234, 179, 8, 0.08) 0%, transparent 45%);
+      color: #FEF3C7;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    .ring-progress {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .temple-card {
+      background: linear-gradient(155deg, rgba(33, 14, 9, 0.96) 0%, rgba(20, 8, 5, 0.98) 100%);
+      border: 1px solid rgba(251, 146, 60, 0.16);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    @keyframes dhyanaIdleBreathe {
+      0%, 100% {
+        transform: scale(0.84);
+        box-shadow: 0 0 28px rgba(56, 189, 248, 0.25), inset 0 0 22px rgba(250, 204, 21, 0.18);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 52px rgba(250, 204, 21, 0.42), inset 0 0 34px rgba(56, 189, 248, 0.35);
+      }
+    }
+
+    @keyframes dhyanaMandalaSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .dhyana-idle-breathe {
+      animation: dhyanaIdleBreathe 8s ease-in-out infinite;
+    }
+
+    .dhyana-mandala-ring {
+      animation: dhyanaMandalaSpin 36s linear infinite;
+    }
+
+    .dhyana-mandala-reverse {
+      animation: dhyanaMandalaSpin 52s linear infinite reverse;
+    }
+
+    @keyframes pranaFloat {
+      0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-14px) scale(1.25); opacity: 0.85; }
+    }
+
+    .prana-spark {
+      animation: pranaFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes malaTapRipple {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+
+    @keyframes malaOrbBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.88); }
+      75% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .mala-tap-ripple-ring {
+      animation: malaTapRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .mala-orb-bounce {
+      animation: malaOrbBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes autoJaapMantraPulse {
+      0%, 100% {
+        transform: scale(0.97);
+        box-shadow: 0 0 28px rgba(249, 115, 22, 0.28), inset 0 0 22px rgba(250, 204, 21, 0.16);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 54px rgba(250, 204, 21, 0.48), inset 0 0 34px rgba(249, 115, 22, 0.32);
+      }
+    }
+
+    .auto-jaap-live-pulse {
+      animation: autoJaapMantraPulse 1.44s ease-in-out infinite;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: rgba(254, 243, 199, 0.12);
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F97316;
+      border: 2px solid #FDE68A;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-saffron-500/30 selection:text-gold-300">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-11/12 max-w-sm"></div>
+
+  <!-- Top Sacred Invocation Strip -->
+  <div class="bg-gradient-to-r from-temple-950 via-temple-800 to-temple-950 border-b border-gold-500/20 py-1.5 px-4 text-center">
+    <p class="font-sacred text-xs sm:text-sm tracking-[0.22em] text-gold-300 font-bold uppercase">
+      ॥ श्री सीताराम ॥ &nbsp;•&nbsp; JAI SIYA RAM
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-temple-950/90 border-b border-saffron-500/15">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand + Vaishnava Tilak Emblem -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-saffron-400 via-saffron-500 to-amber-700 flex items-center justify-center shadow-lg shadow-saffron-500/25 border border-gold-300/40 flex-shrink-0">
+          <svg class="w-6 h-6 text-temple-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3v11a4 4 0 0 0 8 0V3"/>
+            <path d="M12 6v9" stroke="#991B1B" stroke-width="2.4"/>
+            <path d="M6 19c2.5-1 9.5-1 12 0"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-sacred text-sm sm:text-base font-extrabold tracking-wide text-gold-300 leading-tight truncate">
+            ॥ श्री सीताराम ॥ Jai Siya Ram Sadhana Tracker
+          </h1>
+          <p class="text-[11px] text-sandalwood-300 font-medium mt-0.5 truncate">Sacred Mantra &amp; Dhyana Vault • Auto-Saved</p>
+        </div>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+        <!-- Streak Pill -->
+        <div class="flex items-center gap-1 px-2 py-1.5 rounded-full bg-saffron-500/15 border border-saffron-500/30 text-saffron-300 text-xs font-bold" title="Current Daily Streak">
+          <i data-lucide="flame" class="w-3.5 h-3.5 fill-saffron-500 text-saffron-400"></i>
+          <span id="header-streak-count">0</span><span>d</span>
+        </div>
+
+        <!-- Ambient Sacred Music On/Off Toggle -->
+        <button id="btn-music-toggle" type="button" onclick="toggleSacredMusic()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95" title="Sacred Music: OFF">
+          <i id="music-icon" data-lucide="music" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Haptic Vibration On/Off Toggle -->
+        <button id="btn-vibe-toggle" type="button" onclick="toggleVibration()" class="p-2 rounded-xl bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-saffron-300 transition active:scale-95" title="Haptic Vibration: ON">
+          <i id="vibe-icon" data-lucide="smartphone" class="w-4 h-4"></i>
+        </button>
+
+        <!-- 108 Mala Chime Mute/Unmute Toggle -->
+        <button id="btn-bell-toggle" type="button" onclick="toggleBellSound()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-gold-300 transition active:scale-95" title="108-Mala Temple Bell Chime">
+          <i id="bell-icon" data-lucide="bell-ring" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Backup & Restore Modal Trigger -->
+        <button type="button" onclick="openModal('backup-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-tulsi-400 transition active:scale-95" title="Backup &amp; Restore Vault">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Settings Modal Trigger -->
+        <button type="button" onclick="openModal('settings-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-300 transition active:scale-95" title="Goals, Sankalpa & Pace">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- ========================================================= -->
+    <!-- 0. DAILY SHRI RAM PRERNA (RAMCHARITMANAS QUOTE BANNER)    -->
+    <!-- ========================================================= -->
+    <section class="temple-card rounded-3xl p-4 sm:p-5 border border-gold-500/25 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-sacred font-bold uppercase tracking-wider text-gold-300">
+          <i data-lucide="sun" class="w-3.5 h-3.5 text-saffron-400"></i>
+          Daily Shri Ram Prerna
+        </span>
+        <button type="button" onclick="cycleRamQuote()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 transition active:scale-95">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+          <span>Next Quote</span>
+        </button>
+      </div>
+      <blockquote id="daily-ram-quote-hindi" class="font-sacred text-sm sm:text-base font-bold text-gold-300 leading-snug">
+        “कलिजुग केवल नाम अधारा। सुमिरि सुमिरि नर उतरहिं पारा॥”
+      </blockquote>
+      <p id="daily-ram-quote-meaning" class="text-xs text-sandalwood-200 mt-1.5 leading-relaxed">
+        In this age, the sacred Name “Jai Siya Ram” alone is the supreme refuge; chanting it with devotion carries the soul across every obstacle.
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 1. LIVE JAI SIYA RAM JAAP & DHYANA SANCTUARY CARD         -->
+    <!-- ========================================================= -->
+    <section id="live-tracker-section" class="temple-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+      <!-- Sacred Aura Halo -->
+      <div id="timer-halo" class="hidden absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-saffron-500/20 blur-3xl pointer-events-none animate-sacred-glow"></div>
+
+      <!-- Mode Switcher & Pace Status -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 relative z-10">
+        <div class="grid grid-cols-3 p-1 rounded-2xl bg-temple-950/95 border border-gold-500/20 w-full sm:w-auto">
+          <button id="mode-auto-btn" type="button" onclick="setSessionMode('auto_jaap')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-saffron-500 to-amber-600 text-temple-950 shadow">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Auto Jaap</span>
+          </button>
+          <button id="mode-mala-btn" type="button" onclick="setSessionMode('manual_mala')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-sandalwood-300 hover:text-gold-300">
+            <i data-lucide="circle-dot" class="w-3.5 h-3.5"></i>
+            <span>Mala Tap</span>
+          </button>
+          <button id="mode-meditation-btn" type="button" onclick="setSessionMode('meditation_only')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-sandalwood-300 hover:text-gold-300">
+            <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+            <span>Dhyana</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2 text-xs bg-temple-950/80 px-3 py-1.5 rounded-xl border border-gold-500/15">
+          <span class="flex items-center gap-1.5">
+            <span id="live-dot" class="w-2 h-2 rounded-full bg-sandalwood-400/50"></span>
+            <span id="status-label" class="font-semibold text-sandalwood-200">Ready</span>
+          </span>
+          <span class="text-gold-500/40">•</span>
+          <span id="pace-text" class="font-mono text-[11px] text-gold-300 font-semibold">5,000 Jaap / 1 hr</span>
+        </div>
+      </div>
+
+      <!-- Center Telemetry Readout (Auto Jaap / Mala Tap) -->
+      <div id="standard-telemetry-grid" class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center my-4 relative z-10">
+        <!-- Timer Box -->
+        <div class="sm:col-span-6 flex flex-col items-center sm:items-start justify-center p-4 rounded-2xl bg-temple-950/85 border border-gold-500/15">
+          <span class="text-[11px] uppercase tracking-widest text-sandalwood-300 font-semibold mb-1">Sadhana Duration</span>
+          <div id="timer-display" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-sandalwood-100 tabular-nums">
+            00:00:00
+          </div>
+          <div class="mt-2 flex items-center gap-2 text-xs text-sandalwood-300">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-dhyana-400"></i>
+            <span><strong id="live-minutes-decimal" class="text-sandalwood-100 font-mono">0.0</strong> mins elapsed</span>
+          </div>
+        </div>
+
+        <!-- Jaap & Mala Counter Box -->
+        <div id="jaap-telemetry-box" class="sm:col-span-6 flex flex-col items-center sm:items-start justify-center p-4 rounded-2xl bg-gradient-to-br from-saffron-500/15 via-amber-900/20 to-temple-950 border border-gold-500/25 transition-all">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span id="jaap-box-title" class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Auto Jaap Count</span>
+            <span id="jaap-rate-pill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300">1.39 / sec</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="live-jaap-count" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-gold-300 tabular-nums">0</span>
+            <span class="text-xs font-bold text-saffron-400 uppercase">Jaap</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between w-full text-xs text-sandalwood-200">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="circle-dot" class="w-3.5 h-3.5 text-saffron-400"></i>
+              <strong id="live-mala-count" class="font-mono text-gold-300">0.00</strong> Malas <span class="text-sandalwood-400">(108)</span>
+            </span>
+            <span id="next-mala-in" class="font-mono text-[10px] text-saffron-300">108 to next bell</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ayodhya Divya Jyoti & Sacred Mantra Chakra Sanctuary (Visible in Auto Jaap Mode) -->
+      <div id="auto-jaap-sanctuary" class="my-4 p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-[#2b1005] via-[#1c0904] to-[#120603] border border-gold-400/35 relative z-10 text-center overflow-hidden shadow-2xl">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-saffron-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-gold-400/12 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-amber-600/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Floating Temple Diya Sparks -->
+        <span class="prana-spark absolute top-10 left-10 w-1.5 h-1.5 rounded-full bg-gold-300/80 pointer-events-none" style="animation-delay: 0s;"></span>
+        <span class="prana-spark absolute top-16 right-12 w-2 h-2 rounded-full bg-saffron-400/80 pointer-events-none" style="animation-delay: 1.4s;"></span>
+        <span class="prana-spark absolute bottom-16 left-14 w-1.5 h-1.5 rounded-full bg-amber-300/80 pointer-events-none" style="animation-delay: 2.7s;"></span>
+        <span class="prana-spark absolute bottom-12 right-12 w-1.5 h-1.5 rounded-full bg-gold-300/80 pointer-events-none" style="animation-delay: 4s;"></span>
+
+        <!-- Top Sanctuary Badges -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2 relative z-10">
+          <span class="px-3 py-1 rounded-full bg-saffron-500/20 border border-saffron-400/35 text-saffron-300 font-bold tracking-wide flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-gold-300 fill-saffron-400"></i>
+            <span>Ayodhya Divya Jyoti</span>
+          </span>
+          <span id="auto-jaap-mala-pill" class="font-mono px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 font-bold">
+            Mala #1 • 0 / 108
+          </span>
+        </div>
+
+        <!-- Sacred Mantra Chakra & Glowing Ram Naam Core -->
+        <div class="relative w-56 h-56 mx-auto my-3 flex items-center justify-center">
+          <svg class="dhyana-mandala-reverse absolute inset-0 w-56 h-56 text-gold-300/30 pointer-events-none" viewBox="0 0 224 224" fill="none">
+            <circle cx="112" cy="112" r="106" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="112" cy="112" r="95" stroke="#FB923C" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="10 5" />
+          </svg>
+
+          <svg class="dhyana-mandala-ring absolute inset-2 w-52 h-52 text-gold-400/45 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <g stroke="currentColor" stroke-width="1.15" fill="rgba(249, 115, 22, 0.08)">
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(22.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(45 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(67.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(90 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(112.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(135 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(157.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(180 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(202.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(225 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(247.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(270 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(292.5 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(315 100 100)" />
+              <path d="M100 10 C112 42 112 72 100 92 C88 72 88 42 100 10 Z" transform="rotate(337.5 100 100)" />
+            </g>
+          </svg>
+
+          <!-- Central Luminous Shri Ram Mantra Core -->
+          <div id="auto-jaap-core-orb" class="relative w-36 h-36 rounded-full bg-gradient-to-b from-amber-500/35 via-temple-900/90 to-temple-950 border-2 border-gold-300/85 shadow-[0_0_38px_rgba(249,115,22,0.35)] flex flex-col items-center justify-center px-2">
+            <span class="font-sacred text-[11px] font-extrabold text-saffron-300 tracking-[0.2em]">॥ श्री सीताराम ॥</span>
+            <span class="font-sacred text-lg font-extrabold text-gold-300 mt-0.5 tracking-wide drop-shadow">JAI SIYA RAM</span>
+            <span id="auto-jaap-live-status-pill" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-saffron-500/20 border border-gold-400/30 font-mono text-[10px] font-bold text-gold-300">
+              Tap Start Below
+            </span>
+          </div>
+        </div>
+
+        <!-- Live 108-Bead Mala Progress Bar -->
+        <div class="mt-2 relative z-10 max-w-xs mx-auto">
+          <div class="flex justify-between text-[10px] font-mono text-sandalwood-300 mb-1">
+            <span id="auto-jaap-mala-round-lbl">Mala Round: #1</span>
+            <span id="auto-jaap-bell-rem-lbl">108 Jaap to temple bell</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-gold-500/20">
+            <div id="auto-jaap-mala-bar" class="h-full rounded-full bg-gradient-to-r from-saffron-500 via-gold-400 to-tulsi-400 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Dhyana Pranayama & 11-Min Deep Meditation Sanctuary (Visible in Dhyana Mode) -->
+      <div id="dhyana-guided-panel" class="hidden my-4 p-5 sm:p-7 rounded-3xl bg-gradient-to-b from-[#040d1a] via-[#0c1428] to-[#1a0c14] border border-gold-400/35 relative z-10 text-center overflow-hidden shadow-2xl">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-dhyana-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-gold-400/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-saffron-500/15 blur-3xl pointer-events-none"></div>
+
+        <span class="prana-spark absolute top-12 left-8 w-1.5 h-1.5 rounded-full bg-gold-300/70 pointer-events-none" style="animation-delay: 0s;"></span>
+        <span class="prana-spark absolute top-20 right-10 w-2 h-2 rounded-full bg-dhyana-400/70 pointer-events-none" style="animation-delay: 1.5s;"></span>
+        <span class="prana-spark absolute bottom-20 left-12 w-1.5 h-1.5 rounded-full bg-saffron-300/70 pointer-events-none" style="animation-delay: 3s;"></span>
+        <span class="prana-spark absolute bottom-16 right-14 w-1.5 h-1.5 rounded-full bg-gold-300/70 pointer-events-none" style="animation-delay: 4.2s;"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2 relative z-10">
+          <span id="dhyana-stage-badge" class="px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/35 text-dhyana-400 font-bold tracking-wide">
+            Stage 1 of 2 • Pranayama (11 Cycles)
+          </span>
+          <span id="dhyana-cycle-counter" class="font-mono px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 font-bold">
+            Cycle 1 / 11
+          </span>
+        </div>
+
+        <div class="relative w-60 h-60 mx-auto my-4 flex items-center justify-center">
+          <div id="dhyana-outer-aura" class="dhyana-idle-breathe absolute inset-2 rounded-full bg-gradient-to-tr from-dhyana-500/30 via-indigo-500/20 to-gold-400/30 blur-xl"></div>
+
+          <svg class="dhyana-mandala-reverse absolute inset-0 w-60 h-60 text-gold-300/25 pointer-events-none" viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="114" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" />
+            <circle cx="120" cy="120" r="102" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="12 6" />
+          </svg>
+
+          <svg id="dhyana-lotus-svg" class="dhyana-mandala-ring absolute inset-3 w-54 h-54 text-gold-300/45 pointer-events-none transition-transform duration-150" viewBox="0 0 200 200" fill="none">
+            <g stroke="currentColor" stroke-width="1.15" fill="rgba(250, 204, 21, 0.05)">
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(30 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(60 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(90 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(120 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(150 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(180 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(210 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(240 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(270 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(300 100 100)" />
+              <path d="M100 12 C114 45 114 75 100 95 C86 75 86 45 100 12 Z" transform="rotate(330 100 100)" />
+            </g>
+          </svg>
+
+          <div id="dhyana-breath-orb" class="dhyana-idle-breathe relative w-36 h-36 rounded-full bg-gradient-to-b from-sky-400/35 via-indigo-950/75 to-temple-950/95 border-2 border-gold-300/80 shadow-2xl flex flex-col items-center justify-center">
+            <span class="font-sacred text-xs font-extrabold text-gold-300 tracking-widest mb-0.5">॥ ॐ ॥</span>
+            <span id="dhyana-phase-seconds" class="font-mono text-3xl font-extrabold text-white tabular-nums leading-none">9s</span>
+            <span id="dhyana-phase-label" class="text-[10px] uppercase tracking-[0.22em] text-dhyana-400 font-extrabold mt-1">BREATH IN</span>
+          </div>
+        </div>
+
+        <div class="mt-2 relative z-10">
+          <p id="dhyana-mantra-prompt" class="font-sacred text-lg sm:text-xl font-extrabold text-gold-300 tracking-wide drop-shadow">
+            Breath In (9s): Soul Jaap “RAM”
+          </p>
+          <p id="dhyana-sub-instruction" class="text-xs text-sandalwood-200 mt-1 max-w-md mx-auto leading-relaxed">
+            9s Breath In (“RAM”) &rarr; 9s Breath Out (“Jai Siya Ram”) &times; 11 times, followed by 11 min Deep Meditation
+          </p>
+        </div>
+
+        <div class="mt-4 relative z-10">
+          <div class="flex justify-between text-[10px] font-mono text-sandalwood-300 mb-1">
+            <span id="dhyana-elapsed-label">Elapsed: 00:00</span>
+            <span id="dhyana-total-target-label">Total: 14m 18s (11x + 11m)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-white/10">
+            <div id="dhyana-progress-bar" class="h-full rounded-full bg-gradient-to-r from-dhyana-400 via-indigo-400 to-gold-400 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 27-Bead Tulsi & Gold Mala Tap Sanctuary (Visible in Mala Tap Mode) -->
+      <div id="manual-mala-pad" class="hidden my-4 relative z-10">
+        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-[#2a1006] via-[#1c0904] to-[#120603] border border-gold-400/35 relative overflow-hidden shadow-2xl text-center">
+          <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-saffron-500/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-gold-500/15 blur-3xl pointer-events-none"></div>
+
+          <div class="flex items-center justify-between gap-2 text-xs mb-3 relative z-10">
+            <span class="px-3 py-1 rounded-full bg-saffron-500/20 border border-saffron-400/35 text-saffron-300 font-bold tracking-wide flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-300"></i>
+              <span>Tulsi Mala Japa</span>
+            </span>
+            <span id="mala-bead-cycle-pill" class="font-mono px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 font-bold">
+              Bead 0 / 108
+            </span>
+          </div>
+
+          <div class="relative w-60 h-60 mx-auto my-2 flex items-center justify-center">
+            <div class="dhyana-mandala-ring absolute inset-1 rounded-full border border-dashed border-gold-400/25 pointer-events-none"></div>
+            <div id="mala-ripple-container" class="absolute inset-0 flex items-center justify-center pointer-events-none"></div>
+
+            <svg id="mala-ring-svg" class="absolute inset-0 w-60 h-60 pointer-events-none" viewBox="0 0 240 240">
+              <circle cx="120" cy="120" r="98" fill="none" stroke="rgba(250, 204, 21, 0.16)" stroke-width="2" />
+              <polygon points="120,6 126,18 114,18" fill="#FACC15" stroke="#FEF3C7" stroke-width="1" />
+              <g id="mala-beads-group"></g>
+            </svg>
+
+            <button id="btn-mala-tap-orb" type="button" onclick="incrementManualBead()" class="relative z-20 w-36 h-36 rounded-full bg-gradient-to-b from-amber-500 via-saffron-600 to-amber-900 border-2 border-gold-200/90 shadow-[0_0_40px_rgba(249,115,22,0.45)] hover:brightness-110 transition-all duration-150 flex flex-col items-center justify-center group select-none cursor-pointer touch-manipulation">
+              <span class="font-sacred text-xs font-extrabold text-temple-950/90 tracking-widest pointer-events-none">॥ श्री राम ॥</span>
+              <span class="font-sacred text-xl font-extrabold text-temple-950 mt-0.5 drop-shadow-sm pointer-events-none">सीताराम</span>
+              <span id="mala-tap-badge" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-temple-950/85 text-gold-300 font-mono text-[10px] font-bold tracking-wider uppercase border border-gold-400/30 pointer-events-none">
+                Tap +1 Bead
+              </span>
+            </button>
+          </div>
+
+          <div class="mt-3 relative z-10 max-w-xs mx-auto">
+            <div class="flex justify-between text-[10px] font-mono text-sandalwood-300 mb-1">
+              <span id="mala-round-label">Current Mala: #1</span>
+              <span id="mala-remaining-label">108 beads to Sumeru bell</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-gold-500/20">
+              <div id="mala-round-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-saffron-400 to-gold-300 transition-all duration-200" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Mantra Banner -->
+      <div class="mb-4 relative z-10 flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl bg-temple-950/80 border border-gold-500/20">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-saffron-400"></i>
+        <span class="text-[11px] uppercase tracking-widest text-sandalwood-300 font-semibold">Mantra:</span>
+        <span class="font-sacred text-sm font-extrabold text-gold-300 tracking-wide">Jai Siya Ram</span>
+      </div>
+
+      <!-- Primary Timer Action Buttons -->
+      <div class="grid grid-cols-12 gap-2.5 relative z-10">
+        <button id="btn-start-pause" type="button" onclick="toggleTimer()" class="col-span-7 sm:col-span-6 flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-bold text-sm bg-gradient-to-r from-saffron-400 via-saffron-500 to-amber-600 hover:from-saffron-300 hover:to-amber-500 text-temple-950 shadow-lg shadow-saffron-500/25 transition active:scale-[0.98]">
+          <i id="start-pause-icon" data-lucide="play" class="w-4 h-4 fill-temple-950"></i>
+          <span id="start-pause-text">Start Jaap Session</span>
+        </button>
+
+        <button id="btn-save-session" type="button" onclick="completeAndSaveSession()" disabled class="col-span-5 sm:col-span-4 flex items-center justify-center gap-1.5 py-3.5 px-3 rounded-2xl font-bold text-sm bg-tulsi-500/15 text-tulsi-400 border border-tulsi-500/35 hover:bg-tulsi-500/25 disabled:opacity-35 disabled:pointer-events-none transition active:scale-[0.98]">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Finish &amp; Log</span>
+        </button>
+
+        <button id="btn-reset-timer" type="button" onclick="resetTimer()" disabled class="col-span-12 sm:col-span-2 flex items-center justify-center gap-1.5 py-3 sm:py-3.5 px-3 rounded-2xl font-semibold text-xs bg-white/5 text-sandalwood-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition active:scale-[0.98]" title="New Session">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span class="sm:hidden">New Session</span>
+        </button>
+      </div>
+
+      <!-- Compact Setup & Files Backup Bar -->
+      <div class="mt-3 pt-3 border-t border-gold-500/15 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <button type="button" onclick="openModal('backup-modal')" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-tulsi-500/15 hover:bg-tulsi-500/25 border border-tulsi-500/35 text-[11px] font-semibold text-tulsi-400 transition active:scale-95">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span id="ios-vault-status-text">Backup &amp; Restore Vault (0 logs)</span>
+        </button>
+        <span class="text-[10px] text-sandalwood-400 font-mono text-center">
+          Auto-Saved &amp; Protected every 10s
+        </span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. TODAY'S SADHANA RINGS & 1 CRORE MAHASANKALPA           -->
+    <!-- ========================================================= -->
+    <section class="temple-card rounded-3xl p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-sacred text-sm font-bold text-gold-300 tracking-wide">Today’s Sadhana Rings</h2>
+          <p id="today-date-label" class="text-xs text-sandalwood-300 mt-0.5">Daily Niyama Progress</p>
+        </div>
+        <span id="daily-goal-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-saffron-500/15 text-saffron-300 border border-saffron-500/30 font-semibold">
+          0% Complete
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Ring 1: Daily Jai Siya Ram Jaap -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-temple-950/75 border border-gold-500/15">
+          <div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+            <svg class="w-24 h-24" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" stroke="rgba(251, 146, 60, 0.14)" stroke-width="9" fill="none" />
+              <circle id="ring-jaap-circle" class="ring-progress" cx="50" cy="50" r="40" stroke="#F97316" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="ring-jaap-pct" class="font-mono text-sm font-bold text-gold-300">0%</span>
+              <span class="text-[9px] text-sandalwood-400 uppercase">Jaap</span>
+            </div>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 text-saffron-400 text-xs font-bold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Daily Ram Naam</span>
+            </div>
+            <div class="mt-1 font-mono text-xl font-bold text-sandalwood-100 truncate">
+              <span id="today-jaap-val">0</span>
+              <span class="text-xs font-normal text-sandalwood-400">/ <span id="goal-jaap-val">30,000</span></span>
+            </div>
+            <p class="text-xs text-sandalwood-300 mt-1">
+              <strong id="today-malas-val" class="text-gold-300 font-mono">0.0</strong> Malas completed today
+            </p>
+          </div>
+        </div>
+
+        <!-- Ring 2: Daily Dhyana & Chanting Hours -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-temple-950/75 border border-gold-500/15">
+          <div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+            <svg class="w-24 h-24" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" stroke="rgba(56, 189, 248, 0.14)" stroke-width="9" fill="none" />
+              <circle id="ring-med-circle" class="ring-progress" cx="50" cy="50" r="40" stroke="#38BDF8" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="ring-med-pct" class="font-mono text-sm font-bold text-dhyana-400">0%</span>
+              <span class="text-[9px] text-sandalwood-400 uppercase">Time</span>
+            </div>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 text-dhyana-400 text-xs font-bold">
+              <i data-lucide="hourglass" class="w-3.5 h-3.5"></i>
+              <span>Sadhana Duration</span>
+            </div>
+            <div class="mt-1 font-mono text-xl font-bold text-sandalwood-100 truncate">
+              <span id="today-med-mins">0m</span>
+              <span class="text-xs font-normal text-sandalwood-400">/ <span id="goal-med-mins">360m</span></span>
+            </div>
+            <p class="text-xs text-sandalwood-300 mt-1">
+              <strong id="today-med-hours" class="text-dhyana-400 font-mono">0.00 hrs</strong> devoted today
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lifetime 1 Crore Mahasankalpa Milestone Bar -->
+      <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-temple-950 via-temple-800/80 to-temple-950 border border-gold-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-gold-400"></i>
+            <span id="sankalpa-title" class="font-sacred text-xs font-bold text-gold-300 uppercase tracking-wider">1 Crore Mahasankalpa</span>
+            <span id="sankalpa-horizon-pill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-saffron-500/20 text-saffron-300 border border-saffron-500/30 font-bold">
+              1 Year Plan
+            </span>
+          </div>
+          <span class="font-mono text-xs text-gold-300 font-bold">
+            <span id="lifetime-jaap-val">0</span> / <span id="sankalpa-target-val">1,00,00,000</span> Jaap (<span id="sankalpa-pct-val">0.0%</span>)
+          </span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-black/50 overflow-hidden p-0.5 border border-gold-500/15">
+          <div id="sankalpa-progress-bar" class="h-full rounded-full bg-gradient-to-r from-saffron-500 via-gold-400 to-tulsi-400 transition-all duration-700" style="width: 0%;"></div>
+        </div>
+        <div class="flex flex-wrap justify-between items-center gap-2 mt-2 text-[11px] text-sandalwood-300">
+          <span>Total Malas: <strong id="lifetime-malas-val" class="font-mono text-gold-300">0</strong></span>
+          <span>Yearly Pace: <strong id="yearly-goal-target-label" class="font-mono text-saffron-300">1,00,00,000 / yr</strong></span>
+          <span>Total Time: <strong id="lifetime-hours-val" class="font-mono text-dhyana-400">0.0 hrs</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. SPIRITUAL CONSISTENCY & BRAHMA MUHURTA INSIGHTS        -->
+    <!-- ========================================================= -->
+    <section class="grid grid-cols-3 gap-2.5 sm:gap-4">
+      <div class="temple-card rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-sandalwood-400 font-semibold">Best Streak</p>
+        <p class="font-mono text-lg sm:text-xl font-bold text-gold-300 mt-1"><span id="best-streak-val">0</span> <span class="text-xs font-normal">days</span></p>
+      </div>
+      <div class="temple-card rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-sandalwood-400 font-semibold">Brahma Muhurta</p>
+        <p class="font-mono text-lg sm:text-xl font-bold text-saffron-400 mt-1"><span id="brahma-muhurta-count">0</span> <span class="text-xs font-normal">sessions</span></p>
+      </div>
+      <div class="temple-card rounded-2xl p-3.5 text-center">
+        <p class="text-[10px] uppercase tracking-wider text-sandalwood-400 font-semibold">Total Sessions</p>
+        <p class="font-mono text-lg sm:text-xl font-bold text-tulsi-400 mt-1" id="lifetime-sessions">0</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. WEEKLY 7-DAY SADHANA PROGRESS CHART (MON - SUN)        -->
+    <!-- ========================================================= -->
+    <section class="temple-card rounded-3xl p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-sacred text-sm font-bold text-gold-300 tracking-wide">Weekly Sadhana Progress</h2>
+          <p class="text-xs text-sandalwood-300 mt-0.5">
+            This Week: <span id="week-total-time" class="font-mono text-dhyana-400 font-bold">0h 0m</span> • <span id="week-total-jaap" class="font-mono text-gold-300 font-bold">0</span> Jaap
+          </p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-temple-950/90 border border-gold-500/20 self-start">
+          <button id="chart-toggle-jaap" type="button" onclick="setWeeklyChartMetric('jaap')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-saffron-500 text-temple-950">
+            Jaap Count
+          </button>
+          <button id="chart-toggle-med" type="button" onclick="setWeeklyChartMetric('meditation')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-sandalwood-300 hover:text-white">
+            Dhyana (Mins)
+          </button>
+        </div>
+      </div>
+
+      <div class="relative pt-3 pb-1">
+        <div class="flex items-center justify-between text-[10px] font-mono text-sandalwood-300 mb-2">
+          <span id="chart-goal-label" class="flex items-center gap-1.5">
+            <span class="w-3 border-t border-dashed border-gold-400"></span>
+            Daily Niyama: 30,000 Jaap
+          </span>
+          <span class="text-sandalwood-400">Mon – Sun</span>
+        </div>
+
+        <div id="weekly-bars-container" class="grid grid-cols-7 gap-2 sm:gap-3 items-end h-44 pt-4 pb-2 px-1 border-b border-gold-500/15 relative">
+          <div id="chart-goal-line" class="absolute left-0 right-0 border-t border-dashed border-gold-400/50 pointer-events-none transition-all duration-500" style="bottom: 70%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. SADHANA HISTORY                                        -->
+    <!-- ========================================================= -->
+    <section class="temple-card rounded-3xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-sacred text-sm font-bold text-gold-300 tracking-wide flex items-center gap-1.5">
+            <span>Sadhana History</span>
+            <span class="text-[10px] font-sans font-semibold px-2 py-0.5 rounded-full bg-tulsi-500/15 text-tulsi-400 border border-tulsi-500/30">Auto-Saved</span>
+          </h2>
+          <p class="text-[11px] text-sandalwood-300 mt-0.5">Record of your Jaap &amp; Dhyana sessions</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openModal('backup-modal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-xs font-semibold text-tulsi-400 transition active:scale-95">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Backup / CSV</span>
+          </button>
+          <button type="button" onclick="openModal('manual-modal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/35 text-xs font-bold text-gold-300 transition active:scale-95">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add Offline Log</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="session-history-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. SACRED PRAYER (PRARTHANA) & SADHNA START SECTION       -->
+    <!-- ========================================================= -->
+    <section id="prayer-section" class="temple-card rounded-3xl p-5 sm:p-6 border border-gold-500/30 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-saffron-500/20 border border-gold-400/30 flex items-center justify-center text-gold-300 flex-shrink-0">
+            <i data-lucide="flame" class="w-4 h-4 fill-saffron-500 text-saffron-400"></i>
+          </div>
+          <div>
+            <h2 class="font-sacred text-sm sm:text-base font-bold text-gold-300 tracking-wide">॥ श्री सीताराम प्रार्थना ॥</h2>
+            <p class="text-[11px] text-sandalwood-300">Sacred Prayer Before Starting Jaap Sadhana</p>
+          </div>
+        </div>
+        <span class="font-sacred text-xs font-bold text-saffron-300 bg-saffron-500/10 border border-saffron-500/25 px-2.5 py-1 rounded-full">
+          Jai Siya Ram
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl bg-temple-950/85 border border-gold-500/20 space-y-3 text-left">
+        <p class="text-xs sm:text-sm text-sandalwood-100 leading-relaxed font-medium">
+          Jai Siya Ram. We will pray for the offering of the lamp. As directed by Gurudev, light the lamp, bow to Mother Earth, take water in your hand, and pray. O Lord Hanuman, taking Parikshit Bhaiya of Ashaeiynn as witness, I offer this complete lamp at Your holy feet. Please accept it. I pray that You accept my chanting of the <strong class="text-gold-300">Jai Siya Ram</strong> mantra. O Lord, accept the chanting and lamp I have offered and grant me refuge.
+        </p>
+        <p class="text-xs sm:text-sm text-sandalwood-100 leading-relaxed font-medium">
+          Bind every kind of negative energy brought upon me through tantra, mantra, or yantra, together with its mal, mail, mool, and sthal, and send it to Kalyan Lok. Lord, distance me from every Pitr and ancestral tattva that has come upon me or entered my aura, and awaken the energy of Your holy feet so that I may feel Your tattva.
+        </p>
+        <p class="text-xs sm:text-sm text-sandalwood-100 leading-relaxed font-medium">
+          O Gurudev, please bless me. I am in Your refuge. May You always be victorious. Remove every obstacle from my home and workplace. In an awakened form, burn the bonds of the home, family tattvas, and problems, and grant Your energy to this servant. <strong class="text-gold-300">Jai Siya Ram.</strong>
+        </p>
+      </div>
+
+      <div class="mt-5">
+        <button type="button" onclick="startSadhnaFromPrayer()" class="w-full py-4 px-6 rounded-2xl font-sacred font-extrabold text-sm sm:text-base tracking-wider uppercase bg-gradient-to-r from-saffron-400 via-gold-400 to-saffron-500 hover:from-saffron-300 hover:to-amber-400 text-temple-950 shadow-xl shadow-saffron-500/30 border border-gold-200/60 flex items-center justify-center gap-2.5 transition active:scale-[0.98]">
+          <i data-lucide="play" class="w-5 h-5 fill-temple-950"></i>
+          <span>Sadhna Start</span>
+        </button>
+        <p class="text-center text-[11px] text-sandalwood-300 mt-2">
+          Starts automatic <strong class="text-gold-300">Jai Siya Ram</strong> Jaap counter (5,000 Jaap / 1 hr)
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: GOALS, SANKALPA & JAAP PACE SETTINGS             -->
+  <!-- ========================================================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="temple-card w-full max-w-md rounded-3xl p-6 border border-gold-500/25 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-sacred text-base font-bold text-gold-300 flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4 text-saffron-400"></i>
+          Sadhana Niyama &amp; Sankalpa
+        </h3>
+        <button type="button" onclick="closeModal('settings-modal')" class="p-1.5 rounded-lg bg-white/5 text-sandalwood-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Long-Term Sankalpa Milestone</label>
+          <select id="setting-sankalpa-select" onchange="recalculateYearlyGoalPreview()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-gold-300 focus:outline-none focus:border-saffron-400">
+            <option value="10000000">1 Crore Mahasankalpa (1,00,00,000 Jaap)</option>
+            <option value="2400000">24 Lakh Mahapurashcharan (24,00,000 Jaap)</option>
+            <option value="1000000">10 Lakh Mahamantra Sankalpa (10,00,000 Jaap)</option>
+            <option value="500000">5 Lakh Ram Naam Sankalpa (5,00,000 Jaap)</option>
+            <option value="125000">1.25 Lakh Purashcharan (1,25,000 Jaap)</option>
+            <option value="108000">1,000 Malas Sankalpa (1,08,000 Jaap)</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-gold-300">Yearly Goal Plan (Completion Horizon)</label>
+            <span id="setting-yearly-pace-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full bg-saffron-500/20 text-saffron-300 font-bold">1,00,00,000 / yr</span>
+          </div>
+          <select id="setting-sankalpa-years" onchange="recalculateYearlyGoalPreview()" class="w-full bg-black/40 border border-gold-500/20 rounded-xl px-3 py-2 text-xs font-semibold text-sandalwood-100 focus:outline-none focus:border-saffron-400">
+            <option value="1">Complete in 1 Year (365 Days)</option>
+            <option value="2">Complete in 2 Years (50,00,000 / yr)</option>
+            <option value="3">Complete in 3 Years (33,33,334 / yr)</option>
+            <option value="5">Complete in 5 Years (20,00,000 / yr)</option>
+            <option value="7">Complete in 7 Years (14,28,572 / yr)</option>
+            <option value="10">Complete in 10 Years (10,00,000 / yr)</option>
+          </select>
+          <div class="flex items-center justify-between text-[11px] text-sandalwood-300 pt-0.5">
+            <span>Auto-Adjusted Daily Target:</span>
+            <span id="setting-auto-daily-preview" class="font-mono font-bold text-tulsi-400">30,000 Jaap/day • 360m</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="font-semibold text-sandalwood-200">Auto Jaap Pace (per 1 Hour)</span>
+            <span class="font-mono font-bold text-saffron-400"><span id="setting-pace-val">5,000</span> Jaap/hr</span>
+          </div>
+          <input id="setting-pace-slider" type="range" min="1000" max="12000" step="250" value="5000" oninput="document.getElementById('setting-pace-val').textContent = Number(this.value).toLocaleString(); recalculateYearlyGoalPreview()" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="font-semibold text-sandalwood-200">Daily Jaap Niyama</span>
+            <span class="font-mono font-bold text-saffron-400"><span id="setting-jaap-goal-val">30,000</span> Jaap</span>
+          </div>
+          <input id="setting-jaap-goal-slider" type="range" min="1000" max="50000" step="500" value="30000" oninput="document.getElementById('setting-jaap-goal-val').textContent = Number(this.value).toLocaleString()" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="font-semibold text-sandalwood-200">Daily Dhyana Niyama</span>
+            <span class="font-mono font-bold text-dhyana-400"><span id="setting-med-goal-val">360</span> mins</span>
+          </div>
+          <input id="setting-med-goal-slider" type="range" min="10" max="480" step="5" value="360" oninput="document.getElementById('setting-med-goal-val').textContent = this.value" class="w-full" />
+        </div>
+
+        <button type="button" onclick="saveSettings()" class="w-full py-3 rounded-2xl text-xs font-bold bg-gradient-to-r from-saffron-400 to-amber-600 text-temple-950 shadow-lg shadow-saffron-500/20 transition mt-2">
+          Save Niyama &amp; Sankalpa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ADD OFFLINE SADHANA LOG (APPEND-ONLY)            -->
+  <!-- ========================================================= -->
+  <div id="manual-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="temple-card w-full max-w-md rounded-3xl p-6 border border-gold-500/25 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-sacred text-base font-bold text-gold-300 flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-saffron-400"></i>
+          Add Offline Sadhana Log
+        </h3>
+        <button type="button" onclick="closeModal('manual-modal')" class="p-1.5 rounded-lg bg-white/5 text-sandalwood-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleManualSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Sadhana Mode</label>
+          <select id="manual-mode" onchange="updateManualPreview()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-gold-300">
+            <option value="auto_jaap">Auto Jaap (5,000 Jaap / 1 hr)</option>
+            <option value="manual_mala">Mala Tap (Exact Jaap Count)</option>
+            <option value="meditation_only">Dhyana (Meditation Only)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Date</label>
+            <input id="manual-date" type="date" required class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3 py-2 text-xs text-sandalwood-100" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Duration (Minutes)</label>
+            <input id="manual-minutes" type="number" min="1" max="1440" value="30" required oninput="updateManualPreview()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3 py-2 text-xs font-mono text-sandalwood-100" />
+          </div>
+        </div>
+        <div id="manual-exact-jaap-wrapper" class="hidden">
+          <label class="block text-xs font-semibold text-sandalwood-200 mb-1.5">Exact Jai Siya Ram Jaap Count</label>
+          <input id="manual-exact-jaap" type="number" min="1" value="108" oninput="updateManualPreview()" class="w-full bg-temple-950 border border-gold-500/20 rounded-xl px-3.5 py-2 text-xs font-mono text-gold-300" />
+        </div>
+        <div id="manual-preview-box" class="p-3 rounded-2xl bg-temple-950/90 border border-gold-500/20 flex items-center justify-between text-xs">
+          <span class="text-sandalwood-300">Saved Into Vault:</span>
+          <span class="font-mono font-bold text-gold-300"><span id="manual-jaap-preview">2,500</span> Jaap (<span id="manual-mala-preview">23.1</span> Malas)</span>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl text-xs font-bold bg-gradient-to-r from-saffron-400 to-amber-600 text-temple-950 shadow-lg">
+          Save Entry Permanently
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: BACKUP & RESTORE VAULT                           -->
+  <!-- ========================================================= -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="temple-card w-full max-w-md rounded-3xl p-6 border border-tulsi-500/30 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-sacred text-base font-bold text-tulsi-400 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          Backup &amp; Restore Vault
+        </h3>
+        <button type="button" onclick="closeModal('backup-modal')" class="p-1.5 rounded-lg bg-white/5 text-sandalwood-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-temple-950/90 border border-gold-500/25 mb-4 space-y-2">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-gold-300">
+          <i data-lucide="compass" class="w-4 h-4 text-saffron-400"></i>
+          <span>Make Data 100% Permanent on Phone</span>
+        </div>
+        <p class="text-[11px] text-sandalwood-200 leading-relaxed">
+          Mobile browsers may clear storage if you open a raw <code class="text-saffron-300">.html</code> file directly from Downloads/Files. For permanent storage:
+        </p>
+        <ol class="text-[11px] text-sandalwood-100 space-y-1 pl-4 list-decimal leading-relaxed">
+          <li>Host free on <strong class="text-gold-300">Tiiny.host</strong> or <strong class="text-gold-300">Netlify Drop</strong></li>
+          <li>Open your link in <strong class="text-dhyana-400">Safari / Chrome</strong> &rarr; Tap <strong class="text-gold-300">Share / Menu</strong> &rarr; <strong class="text-tulsi-400">Add to Home Screen</strong></li>
+        </ol>
+        <p class="text-[10px] text-tulsi-400 pt-0.5">
+          ✓ Active now: Your sessions are also mirrored live into the page URL (<code class="text-gold-300">#vault=...</code>) so Bookmarks &amp; Home Screen icons keep your progress automatically!
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" onclick="saveToIphoneFiles()" class="w-full py-3 px-4 rounded-2xl text-xs font-bold bg-gradient-to-r from-tulsi-500/25 to-emerald-600/25 hover:from-tulsi-500/35 hover:to-emerald-600/35 border border-tulsi-500/45 text-tulsi-400 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Save Backup File (.json)</span>
+        </button>
+
+        <label class="w-full py-3 px-4 rounded-2xl text-xs font-bold bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-saffron-300 flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.98]">
+          <i data-lucide="folder-open" class="w-4 h-4"></i>
+          <span>Restore From Backup File (.json)</span>
+          <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+
+        <button type="button" onclick="exportSessionsCSV()" class="w-full py-3 px-4 rounded-2xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-gold-500/20 text-gold-300 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>Export Excel / Numbers CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- COMPLETE SELF-CONTAINED APPLICATION ENGINE                -->
+  <!-- ========================================================= -->
+  <script>
+    const BASE_SESSIONS_KEY = 'jai_siya_ram_sessions_v1';
+    const BASE_MIRROR_KEY = 'jai_siya_ram_mirror_vault_v1';
+    const BASE_SETTINGS_KEY = 'jai_siya_ram_settings_v1';
+    const BASE_ACTIVE_TIMER_KEY = 'jai_siya_ram_active_timer_v1';
+    const IDB_NAME = 'JaiSiyaRamLockedVaultDB';
+    const IDB_STORE = 'locked_sessions';
+
+    const DEFAULT_SETTINGS = {
+      jaapPerHour: 5000,
+      dailyJaapGoal: 30000,
+      dailyMeditationGoalMins: 360,
+      sankalpaGoal: 10000000,
+      sankalpaYears: 1,
+      bellEnabled: true,
+      musicEnabled: false,
+      vibrationEnabled: true
+    };
+
+    const SHRI_RAM_QUOTES = [
+      {
+        hindi: '“कलिजुग केवल नाम अधारा। सुमिरि सुमिरि नर उतरहिं पारा॥”',
+        meaning: 'In this age, the sacred Name “Jai Siya Ram” alone is the supreme refuge; chanting it with devotion carries the soul across every obstacle.'
+      },
+      {
+        hindi: '“मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजिर बिहारी॥”',
+        meaning: 'O Lord Shri Ram, abode of all auspiciousness and remover of every sorrow, shower Your grace upon this devotee.'
+      },
+      {
+        hindi: '“राम नाम मनिदीप धरु जीह देहरीं द्वार। तुलसी भीतर बाहेरहुँ जौं चाहसि उजिआर॥”',
+        meaning: 'Place the luminous jewel-lamp of Ram Naam upon the threshold of your tongue if you wish divine light both within and without.'
+      },
+      {
+        hindi: '“सिया राममय सब जग जानी। करउँ प्रनाम जोरि जुग पानी॥”',
+        meaning: 'Beholding the entire creation pervaded by Sita and Ram, I bow with folded hands in pure devotion.'
+      },
+      {
+        hindi: '“सब सुख लहहिं तुम्हारी सरना। तुम रच्छक काहू को डर ना॥”',
+        meaning: 'Those who take refuge in You attain every peace and joy; when You are the protector, what fear can ever remain?'
+      }
+    ];
+
+    // Core State
+    let settings = { ...DEFAULT_SETTINGS };
+    let sessions = [];
+    let currentMode = 'auto_jaap';
+    let weeklyMetric = 'jaap';
+    let currentQuoteIndex = 0;
+
+    // Live Timer State
+    let isRunning = false;
+    let sessionStartEpochMs = null;
+    let accumulatedSeconds = 0;
+    let manualTapCount = 0;
+    let lastChimedMalaCount = 0;
+    let timerInterval = null;
+    let activeLiveSessionId = null;
+    let lastAutoCommitTimeMs = 0;
+    let wakeLockSentinel = null;
+    let lastAutoJaapVibeCount = 0;
+
+    // Web Audio Sacred Tanpura / Om Ambient Drone State
+    let ambientAudioCtx = null;
+    let ambientMasterGain = null;
+    let ambientOscillators = [];
+    let isAmbientPlaying = false;
+
+    // Dhyana Pranayama (9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram" x 11) + 11 Min Deep Meditation
+    const DHYANA_INHALE_SEC = 9;
+    const DHYANA_EXHALE_SEC = 9;
+    const DHYANA_CYCLE_SEC = 18;
+    const DHYANA_TOTAL_CYCLES = 11;
+    const DHYANA_PRANAYAMA_TOTAL_SEC = DHYANA_CYCLE_SEC * DHYANA_TOTAL_CYCLES; // 198s
+    const DHYANA_DEEP_MED_SEC = 11 * 60; // 660s
+    const DHYANA_FULL_GUIDED_SEC = DHYANA_PRANAYAMA_TOTAL_SEC + DHYANA_DEEP_MED_SEC; // 858s
+    let dhyanaAnimFrame = null;
+    let dhyanaLastPhaseKey = '';
+
+    // ---------------------------------------------------------
+    // INITIALIZATION & LIFECYCLE HOOKS
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', async () => {
+      generateDynamicAppleTouchIcon();
+      initDailyRamQuote();
+      renderMalaRingBeads();
+      await loadState();
+      syncAudioVibeHeaderUI();
+      restoreActiveTimerIfAny();
+      setDefaultManualDate();
+      updateAllUI();
+      lucide.createIcons();
+
+      // Auto-save every 10 seconds while active
+      setInterval(() => {
+        if (isRunning) {
+          saveActiveTimerSnapshot();
+          autoCommitLiveSession(false);
+        }
+      }, 10000);
+
+      // Save immediately when switching apps or locking iPhone screen
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          if (isRunning || accumulatedSeconds > 0 || manualTapCount > 0) {
+            saveActiveTimerSnapshot();
+            autoCommitLiveSession(true);
+          }
+        } else if (document.visibilityState === 'visible') {
+          if (isRunning) {
+            requestScreenWakeLock();
+            updateLiveTelemetry();
+          }
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (isRunning || accumulatedSeconds > 0 || manualTapCount > 0) {
+          saveActiveTimerSnapshot();
+          autoCommitLiveSession(true);
+        }
+      });
+    });
+
+    function generateDynamicAppleTouchIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#EA580C');
+        grad.addColorStop(0.5, '#7C2D12');
+        grad.addColorStop(1, '#120705');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(10, 10, 160, 160);
+
+        ctx.fillStyle = '#FEF3C7';
+        ctx.font = 'bold 46px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('॥ ॐ ॥', 90, 72);
+
+        ctx.fillStyle = '#FACC15';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('JAI SIYA RAM', 90, 125);
+
+        const link = document.getElementById('apple-touch-icon-link');
+        if (link) link.href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    }
+
+    async function requestScreenWakeLock() {
+      if ('wakeLock' in navigator && !wakeLockSentinel) {
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        } catch (e) {}
+      }
+    }
+
+    function releaseScreenWakeLock() {
+      if (wakeLockSentinel) {
+        try { wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5-LAYER PERSISTENT STORAGE + URL HASH VAULT SYNC
+    // ---------------------------------------------------------
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject('No IDB');
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function readAllFromIDB() {
+      try {
+        const db = await openVaultDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function writeAllToIDB(list) {
+      try {
+        const db = await openVaultDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        for (const item of list) {
+          if (item && item.id) store.put(item);
+        }
+      } catch (e) {}
+    }
+
+    function readWindowNameVault() {
+      try {
+        if (window.name && window.name.startsWith('JSR_VAULT:')) {
+          return JSON.parse(window.name.slice('JSR_VAULT:'.length));
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function writeWindowNameVault(data) {
+      try {
+        window.name = 'JSR_VAULT:' + JSON.stringify(data);
+      } catch (e) {}
+    }
+
+    function decodeUrlHashVault() {
+      try {
+        const hash = window.location.hash || '';
+        const match = hash.match(/vault=([A-Za-z0-9\-_]+)/);
+        if (!match) return null;
+        let b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || !Array.isArray(parsed.s)) return null;
+        return parsed.s.map(row => ({
+          id: row[0],
+          date: row[1],
+          mode: row[2],
+          durationMinutes: Number(row[3]) || 0,
+          jaapCount: Number(row[4]) || 0,
+          mantra: 'Jai Siya Ram',
+          timestamp: row[5] || (row[1] + 'T06:00:00.000Z')
+        }));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function syncUrlHashVault() {
+      try {
+        const compactRows = sessions.slice(0, 60).map(s => [
+          s.id,
+          s.date,
+          s.mode,
+          Number((Number(s.durationMinutes) || 0).toFixed(2)),
+          Math.round(Number(s.jaapCount) || 0),
+          s.timestamp || ''
+        ]);
+        const payload = JSON.stringify({ v: 1, s: compactRows });
+        const b64 = btoa(unescape(encodeURIComponent(payload)))
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+        if (b64.length < 16000) {
+          history.replaceState(null, '', '#vault=' + b64);
+        }
+      } catch (e) {}
+    }
+
+    function mergeLockedRecords(...arrays) {
+      const map = new Map();
+      for (const arr of arrays) {
+        if (!Array.isArray(arr)) continue;
+        for (const item of arr) {
+          if (!item || !item.id) continue;
+          const existing = map.get(item.id);
+          if (!existing) {
+            map.set(item.id, { ...item });
+          } else {
+            map.set(item.id, {
+              ...existing,
+              ...item,
+              jaapCount: Math.max(Number(existing.jaapCount) || 0, Number(item.jaapCount) || 0),
+              durationMinutes: Math.max(Number(existing.durationMinutes) || 0, Number(item.durationMinutes) || 0)
+            });
+          }
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => {
+        const ta = new Date(a.timestamp || a.date || 0).getTime();
+        const tb = new Date(b.timestamp || b.date || 0).getTime();
+        return tb - ta;
+      });
+    }
+
+    async function loadState() {
+      if (navigator.storage && navigator.storage.persist) {
+        try { await navigator.storage.persist(); } catch (e) {}
+      }
+
+      const wn = readWindowNameVault();
+
+      try {
+        const rawSettings = localStorage.getItem(BASE_SETTINGS_KEY);
+        if (rawSettings) {
+          settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) };
+        } else if (wn && wn.settings) {
+          settings = { ...DEFAULT_SETTINGS, ...wn.settings };
+        }
+      } catch (e) {}
+
+      let primary = [];
+      let mirror = [];
+      try {
+        primary = JSON.parse(localStorage.getItem(BASE_SESSIONS_KEY) || '[]');
+      } catch (e) {}
+      try {
+        mirror = JSON.parse(localStorage.getItem(BASE_MIRROR_KEY) || '[]');
+      } catch (e) {}
+
+      const idbList = await readAllFromIDB();
+      const wnSessions = (wn && Array.isArray(wn.sessions)) ? wn.sessions : [];
+      const hashSessions = decodeUrlHashVault() || [];
+
+      sessions = mergeLockedRecords(primary, mirror, idbList, wnSessions, hashSessions);
+
+      if (sessions.length > 0) {
+        await persistSessions(false);
+      }
+      updateVaultStatusBadge();
+    }
+
+    async function persistSessions(skipIDBWrite = false) {
+      const json = JSON.stringify(sessions);
+      try { localStorage.setItem(BASE_SESSIONS_KEY, json); } catch (e) {}
+      try { localStorage.setItem(BASE_MIRROR_KEY, json); } catch (e) {}
+      writeWindowNameVault({ settings, sessions });
+      syncUrlHashVault();
+      if (!skipIDBWrite) {
+        await writeAllToIDB(sessions);
+      }
+      updateVaultStatusBadge();
+    }
+
+    function persistSettings() {
+      try { localStorage.setItem(BASE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+      writeWindowNameVault({ settings, sessions });
+    }
+
+    function updateVaultStatusBadge() {
+      const el = document.getElementById('ios-vault-status-text');
+      if (el) {
+        el.textContent = `Backup & Restore Vault (${sessions.length} ${sessions.length === 1 ? 'log' : 'logs'})`;
+      }
+    }
+
+    function saveActiveTimerSnapshot() {
+      const snap = {
+        mode: currentMode,
+        isRunning,
+        sessionStartEpochMs,
+        accumulatedSeconds,
+        manualTapCount,
+        lastChimedMalaCount,
+        activeLiveSessionId
+      };
+      try { localStorage.setItem(BASE_ACTIVE_TIMER_KEY, JSON.stringify(snap)); } catch (e) {}
+    }
+
+    function clearActiveTimerSnapshot() {
+      try { localStorage.removeItem(BASE_ACTIVE_TIMER_KEY); } catch (e) {}
+    }
+
+    function restoreActiveTimerIfAny() {
+      try {
+        const raw = localStorage.getItem(BASE_ACTIVE_TIMER_KEY);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (!snap) return;
+
+        currentMode = snap.mode || 'auto_jaap';
+        accumulatedSeconds = Number(snap.accumulatedSeconds) || 0;
+        manualTapCount = Number(snap.manualTapCount) || 0;
+        lastChimedMalaCount = Number(snap.lastChimedMalaCount) || 0;
+        activeLiveSessionId = snap.activeLiveSessionId || null;
+
+        setSessionMode(currentMode, true);
+
+        if (snap.isRunning && snap.sessionStartEpochMs) {
+          isRunning = true;
+          sessionStartEpochMs = Number(snap.sessionStartEpochMs);
+          requestScreenWakeLock();
+          timerInterval = setInterval(updateLiveTelemetry, 250);
+          if (currentMode === 'meditation_only') {
+            startDhyanaAnimationLoop();
+          }
+        }
+        updateTimerControlsUI();
+        updateLiveTelemetry();
+      } catch (e) {}
+    }
+
+    function autoCommitLiveSession(force = false) {
+      const now = Date.now();
+      if (!force && now - lastAutoCommitTimeMs < 9500) return;
+
+      const elapsedSec = getElapsedSeconds();
+      const jaapCount = calculateCurrentJaap(elapsedSec);
+      const durationMins = Number((elapsedSec / 60).toFixed(2));
+
+      if (elapsedSec < 2 && jaapCount < 1) return;
+
+      lastAutoCommitTimeMs = now;
+      if (!activeLiveSessionId) {
+        activeLiveSessionId = 'jsr-' + now + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      const todayStr = getTodayDateStr();
+      const idx = sessions.findIndex(s => s.id === activeLiveSessionId);
+
+      const record = {
+        id: activeLiveSessionId,
+        date: todayStr,
+        mode: currentMode,
+        durationMinutes: Math.max(durationMins, idx >= 0 ? (Number(sessions[idx].durationMinutes) || 0) : 0),
+        jaapCount: Math.max(jaapCount, idx >= 0 ? (Number(sessions[idx].jaapCount) || 0) : 0),
+        mantra: 'Jai Siya Ram',
+        timestamp: idx >= 0 ? sessions[idx].timestamp : new Date().toISOString()
+      };
+
+      if (idx >= 0) {
+        sessions[idx] = record;
+      } else {
+        sessions.unshift(record);
+      }
+
+      persistSessions();
+      updateAllUI();
+    }
+
+    // ---------------------------------------------------------
+    // MODE SWITCHING & INTERACTIVE MALA RING
+    // ---------------------------------------------------------
+    function setSessionMode(mode, silent = false) {
+      if (!silent && isRunning) {
+        showToast('Pause current Sadhana before switching modes.', 'info');
+        return;
+      }
+
+      currentMode = mode;
+
+      const autoBtn = document.getElementById('mode-auto-btn');
+      const malaBtn = document.getElementById('mode-mala-btn');
+      const medBtn = document.getElementById('mode-meditation-btn');
+
+      const activeClasses = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-saffron-500 to-amber-600 text-temple-950 shadow';
+      const inactiveClasses = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-sandalwood-300 hover:text-gold-300';
+
+      if (autoBtn) autoBtn.className = mode === 'auto_jaap' ? activeClasses : inactiveClasses;
+      if (malaBtn) malaBtn.className = mode === 'manual_mala' ? activeClasses : inactiveClasses;
+      if (medBtn) medBtn.className = mode === 'meditation_only' ? activeClasses : inactiveClasses;
+
+      const stdGrid = document.getElementById('standard-telemetry-grid');
+      const autoJaapPanel = document.getElementById('auto-jaap-sanctuary');
+      const dhyanaPanel = document.getElementById('dhyana-guided-panel');
+      const malaPad = document.getElementById('manual-mala-pad');
+      const paceText = document.getElementById('pace-text');
+      const jaapBoxTitle = document.getElementById('jaap-box-title');
+      const jaapRatePill = document.getElementById('jaap-rate-pill');
+
+      if (mode === 'auto_jaap') {
+        if (stdGrid) stdGrid.classList.remove('hidden');
+        if (autoJaapPanel) autoJaapPanel.classList.remove('hidden');
+        if (dhyanaPanel) dhyanaPanel.classList.add('hidden');
+        if (malaPad) malaPad.classList.add('hidden');
+        if (paceText) paceText.textContent = `${settings.jaapPerHour.toLocaleString()} Jaap / 1 hr`;
+        if (jaapBoxTitle) jaapBoxTitle.textContent = 'Auto Jaap Count';
+        if (jaapRatePill) jaapRatePill.textContent = `${(settings.jaapPerHour / 3600).toFixed(2)} / sec`;
+        stopDhyanaAnimationLoop();
+      } else if (mode === 'manual_mala') {
+        if (stdGrid) stdGrid.classList.remove('hidden');
+        if (autoJaapPanel) autoJaapPanel.classList.add('hidden');
+        if (dhyanaPanel) dhyanaPanel.classList.add('hidden');
+        if (malaPad) malaPad.classList.remove('hidden');
+        if (paceText) paceText.textContent = 'Manual 108-Bead Mala';
+        if (jaapBoxTitle) jaapBoxTitle.textContent = 'Mala Tap Count';
+        if (jaapRatePill) jaapRatePill.textContent = '1 Tap = 1 Jaap';
+        stopDhyanaAnimationLoop();
+      } else {
+        if (stdGrid) stdGrid.classList.add('hidden');
+        if (autoJaapPanel) autoJaapPanel.classList.add('hidden');
+        if (dhyanaPanel) dhyanaPanel.classList.remove('hidden');
+        if (malaPad) malaPad.classList.add('hidden');
+        if (paceText) paceText.textContent = '11x Pranayama + 11m Dhyana';
+        updateDhyanaGuidedVisuals(getElapsedSeconds());
+      }
+
+      updateTimerControlsUI();
+      updateLiveTelemetry();
+      saveActiveTimerSnapshot();
+    }
+
+    function startSadhnaFromPrayer() {
+      const trackerEl = document.getElementById('live-tracker-section');
+      if (trackerEl) {
+        trackerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (!isRunning) {
+        setSessionMode('auto_jaap', true);
+        toggleTimer();
+        showToast('॥ श्री सीताराम ॥ Auto Jaap Sadhana started!', 'success');
+      } else {
+        showToast('Sadhana is already running!', 'info');
+      }
+    }
+
+    function renderMalaRingBeads() {
+      const group = document.getElementById('mala-beads-group');
+      if (!group) return;
+      const totalDots = 27;
+      const cx = 120;
+      const cy = 120;
+      const radius = 98;
+      let html = '';
+
+      for (let i = 0; i < totalDots; i++) {
+        const angleRad = ((i / totalDots) * 360 - 90) * (Math.PI / 180);
+        const x = (cx + radius * Math.cos(angleRad)).toFixed(2);
+        const y = (cy + radius * Math.sin(angleRad)).toFixed(2);
+        html += `<circle id="mala-dot-${i}" cx="${x}" cy="${y}" r="4.8" fill="rgba(254, 243, 199, 0.16)" stroke="rgba(250, 204, 21, 0.35)" stroke-width="1" />`;
+      }
+      group.innerHTML = html;
+    }
+
+    function updateMalaVisualRing(totalBeads) {
+      const inCurrentMala = totalBeads % 108;
+      const currentRound = Math.floor(totalBeads / 108) + 1;
+      const remaining = 108 - inCurrentMala;
+      const litDots = inCurrentMala === 0 ? 0 : Math.max(1, Math.ceil((inCurrentMala / 108) * 27));
+
+      for (let i = 0; i < 27; i++) {
+        const dot = document.getElementById(`mala-dot-${i}`);
+        if (!dot) continue;
+        if (i < litDots) {
+          dot.setAttribute('fill', '#FACC15');
+          dot.setAttribute('stroke', '#FEF3C7');
+          dot.setAttribute('r', '5.6');
+        } else {
+          dot.setAttribute('fill', 'rgba(254, 243, 199, 0.16)');
+          dot.setAttribute('stroke', 'rgba(250, 204, 21, 0.35)');
+          dot.setAttribute('r', '4.6');
+        }
+      }
+
+      setText('mala-bead-cycle-pill', `Bead ${inCurrentMala} / 108`);
+      setText('mala-round-label', `Current Mala: #${currentRound}`);
+      setText('mala-remaining-label', `${remaining} beads to Sumeru bell`);
+      const bar = document.getElementById('mala-round-progress-bar');
+      if (bar) {
+        bar.style.width = `${((inCurrentMala / 108) * 100).toFixed(1)}%`;
+      }
+    }
+
+    function triggerMalaTapEffects(newCount) {
+      const orb = document.getElementById('btn-mala-tap-orb');
+      const rippleContainer = document.getElementById('mala-ripple-container');
+      const badgeEl = document.getElementById('mala-tap-badge');
+
+      if (badgeEl) {
+        badgeEl.textContent = `+1 • Bead #${newCount}`;
+      }
+
+      if (orb) {
+        orb.classList.remove('mala-orb-bounce');
+        void orb.offsetWidth;
+        orb.classList.add('mala-orb-bounce');
+      }
+
+      if (rippleContainer) {
+        const ring = document.createElement('div');
+        ring.className = 'mala-tap-ripple-ring absolute w-36 h-36 rounded-full border-2 border-gold-300/80 pointer-events-none';
+        rippleContainer.appendChild(ring);
+        setTimeout(() => ring.remove(), 580);
+      }
+    }
+
+    function incrementManualBead() {
+      if (!isRunning) {
+        isRunning = true;
+        sessionStartEpochMs = Date.now();
+        requestScreenWakeLock();
+        if (settings.musicEnabled) startSacredMusicEngine();
+        timerInterval = setInterval(updateLiveTelemetry, 250);
+        updateTimerControlsUI();
+      }
+      manualTapCount += 1;
+      triggerMalaTapEffects(manualTapCount);
+      triggerHapticPulse(28);
+      updateLiveTelemetry();
+      saveActiveTimerSnapshot();
+      autoCommitLiveSession(false);
+    }
+
+    // ---------------------------------------------------------
+    // DHYANA GUIDED PRANAYAMA (9s IN / 9s OUT x 11) + 11M DEEP
+    // ---------------------------------------------------------
+    function startDhyanaAnimationLoop() {
+      stopDhyanaAnimationLoop();
+      const tick = () => {
+        if (!isRunning || currentMode !== 'meditation_only') return;
+        updateDhyanaGuidedVisuals(getElapsedSeconds());
+        dhyanaAnimFrame = requestAnimationFrame(tick);
+      };
+      dhyanaAnimFrame = requestAnimationFrame(tick);
+    }
+
+    function stopDhyanaAnimationLoop() {
+      if (dhyanaAnimFrame) {
+        cancelAnimationFrame(dhyanaAnimFrame);
+        dhyanaAnimFrame = null;
+      }
+    }
+
+    function updateDhyanaGuidedVisuals(elapsedSec) {
+      const orb = document.getElementById('dhyana-breath-orb');
+      const aura = document.getElementById('dhyana-outer-aura');
+      const lotus = document.getElementById('dhyana-lotus-svg');
+      const secEl = document.getElementById('dhyana-phase-seconds');
+      const phaseLbl = document.getElementById('dhyana-phase-label');
+      const promptEl = document.getElementById('dhyana-mantra-prompt');
+      const stageBadge = document.getElementById('dhyana-stage-badge');
+      const cycleCounter = document.getElementById('dhyana-cycle-counter');
+      const elapsedLbl = document.getElementById('dhyana-elapsed-label');
+      const progBar = document.getElementById('dhyana-progress-bar');
+
+      if (!orb) return;
+
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = Math.floor(elapsedSec % 60);
+      if (elapsedLbl) elapsedLbl.textContent = `Elapsed: ${padZero(mins)}:${padZero(secs)}`;
+      if (progBar) {
+        const pct = Math.min(100, (elapsedSec / DHYANA_FULL_GUIDED_SEC) * 100);
+        progBar.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      if (!isRunning && elapsedSec === 0) {
+        orb.classList.add('dhyana-idle-breathe');
+        if (aura) aura.classList.add('dhyana-idle-breathe');
+        orb.style.transform = '';
+        if (lotus) lotus.style.transform = '';
+        if (secEl) secEl.textContent = '9s';
+        if (phaseLbl) {
+          phaseLbl.textContent = 'BREATH IN';
+          phaseLbl.className = 'text-[10px] uppercase tracking-[0.22em] text-dhyana-400 font-extrabold mt-1';
+        }
+        if (promptEl) promptEl.textContent = 'Breath In (9s): Soul Jaap “RAM”';
+        if (stageBadge) stageBadge.textContent = 'Stage 1 of 2 • Pranayama (11 Cycles)';
+        if (cycleCounter) cycleCounter.textContent = 'Cycle 1 / 11';
+        return;
+      }
+
+      orb.classList.remove('dhyana-idle-breathe');
+      if (aura) aura.classList.remove('dhyana-idle-breathe');
+
+      if (elapsedSec < DHYANA_PRANAYAMA_TOTAL_SEC) {
+        const cycleIdx = Math.floor(elapsedSec / DHYANA_CYCLE_SEC) + 1;
+        const withinCycle = elapsedSec % DHYANA_CYCLE_SEC;
+        const isInhale = withinCycle < DHYANA_INHALE_SEC;
+        const phaseElapsed = isInhale ? withinCycle : (withinCycle - DHYANA_INHALE_SEC);
+        const phaseRemaining = Math.ceil(9 - phaseElapsed);
+
+        const progress = phaseElapsed / 9;
+        const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
+        const scale = isInhale ? (0.82 + 0.30 * eased) : (1.12 - 0.30 * eased);
+
+        orb.style.transform = `scale(${scale.toFixed(3)})`;
+        if (aura) aura.style.transform = `scale(${(scale * 1.06).toFixed(3)})`;
+        if (lotus) lotus.style.transform = `scale(${(0.88 + 0.18 * (isInhale ? eased : 1 - eased)).toFixed(3)})`;
+
+        const phaseKey = `${cycleIdx}-${isInhale ? 'in' : 'out'}`;
+        if (dhyanaLastPhaseKey && dhyanaLastPhaseKey !== phaseKey) {
+          playTempleBellChime(true);
+          triggerHapticPulse([45, 40, 45]);
+        }
+        dhyanaLastPhaseKey = phaseKey;
+
+        if (stageBadge) stageBadge.textContent = 'Stage 1 of 2 • Pranayama (11 Cycles)';
+        if (cycleCounter) cycleCounter.textContent = `Cycle ${cycleIdx} / 11`;
+        if (secEl) secEl.textContent = `${phaseRemaining}s`;
+
+        if (isInhale) {
+          if (phaseLbl) {
+            phaseLbl.textContent = 'BREATH IN';
+            phaseLbl.className = 'text-[10px] uppercase tracking-[0.22em] text-dhyana-400 font-extrabold mt-1';
+          }
+          if (promptEl) promptEl.textContent = 'Breath In (9s): Soul Jaap “RAM”';
+        } else {
+          if (phaseLbl) {
+            phaseLbl.textContent = 'BREATH OUT';
+            phaseLbl.className = 'text-[10px] uppercase tracking-[0.22em] text-saffron-300 font-extrabold mt-1';
+          }
+          if (promptEl) promptEl.textContent = 'Breath Out (9s): “JAI SIYA RAM”';
+        }
+      } else {
+        const deepElapsed = elapsedSec - DHYANA_PRANAYAMA_TOTAL_SEC;
+        const deepRemaining = Math.max(0, DHYANA_DEEP_MED_SEC - deepElapsed);
+        const dMins = Math.floor(deepRemaining / 60);
+        const dSecs = Math.floor(deepRemaining % 60);
+
+        const gentleWave = 0.96 + 0.05 * Math.sin(deepElapsed * 0.9);
+        orb.style.transform = `scale(${gentleWave.toFixed(3)})`;
+        if (aura) aura.style.transform = `scale(${(gentleWave * 1.05).toFixed(3)})`;
+
+        if (dhyanaLastPhaseKey !== 'deep_med') {
+          dhyanaLastPhaseKey = 'deep_med';
+          playTempleBellChime(false);
+          triggerHapticPulse([80, 60, 80, 60, 120]);
+          showToast('11 Pranayama cycles complete! Entering 11-min Deep Meditation...', 'info');
+        }
+
+        if (deepRemaining === 0 && dhyanaLastPhaseKey !== 'deep_done') {
+          dhyanaLastPhaseKey = 'deep_done';
+          playTempleBellChime(false);
+          triggerHapticPulse([120, 80, 120]);
+          showToast('11-Minute Deep Dhyana Complete! ॥ श्री सीताराम ॥', 'success');
+        }
+
+        if (stageBadge) stageBadge.textContent = 'Stage 2 of 2 • Deep Meditation (11 Mins)';
+        if (cycleCounter) cycleCounter.textContent = '11 / 11 Cycles Done';
+        if (secEl) secEl.textContent = `${padZero(dMins)}:${padZero(dSecs)}`;
+        if (phaseLbl) {
+          phaseLbl.textContent = 'DEEP DHYANA';
+          phaseLbl.className = 'text-[10px] uppercase tracking-[0.2em] text-gold-300 font-extrabold mt-1';
+        }
+        if (promptEl) promptEl.textContent = 'Rest in Stillness & Inner Ram Naam Silence';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // TIMER CONTROLS & REAL-TIME TELEMETRY
+    // ---------------------------------------------------------
+    function toggleTimer() {
+      if (!isRunning) {
+        isRunning = true;
+        sessionStartEpochMs = Date.now();
+        requestScreenWakeLock();
+        if (settings.musicEnabled) startSacredMusicEngine();
+        timerInterval = setInterval(updateLiveTelemetry, 250);
+        if (currentMode === 'meditation_only') {
+          startDhyanaAnimationLoop();
+        }
+        updateTimerControlsUI();
+        saveActiveTimerSnapshot();
+        autoCommitLiveSession(true);
+      } else {
+        accumulatedSeconds = getElapsedSeconds();
+        isRunning = false;
+        sessionStartEpochMs = null;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        stopDhyanaAnimationLoop();
+        stopSacredMusicEngine();
+        releaseScreenWakeLock();
+        updateTimerControlsUI();
+        updateLiveTelemetry();
+        saveActiveTimerSnapshot();
+        autoCommitLiveSession(true);
+        showToast('Session paused & safely auto-saved.', 'info');
+      }
+    }
+
+    function getElapsedSeconds() {
+      if (!isRunning || !sessionStartEpochMs) return accumulatedSeconds;
+      return accumulatedSeconds + (Date.now() - sessionStartEpochMs) / 1000;
+    }
+
+    function calculateCurrentJaap(elapsedSec) {
+      if (currentMode === 'auto_jaap') {
+        return Math.floor((elapsedSec / 3600) * settings.jaapPerHour);
+      }
+      if (currentMode === 'manual_mala') {
+        return manualTapCount;
+      }
+      return 0;
+    }
+
+    function updateLiveTelemetry() {
+      const elapsedSec = getElapsedSeconds();
+      const hrs = Math.floor(elapsedSec / 3600);
+      const mins = Math.floor((elapsedSec % 3600) / 60);
+      const secs = Math.floor(elapsedSec % 60);
+
+      const timerDisp = document.getElementById('timer-display');
+      const minDec = document.getElementById('live-minutes-decimal');
+      if (timerDisp) timerDisp.textContent = `${padZero(hrs)}:${padZero(mins)}:${padZero(secs)}`;
+      if (minDec) minDec.textContent = (elapsedSec / 60).toFixed(1);
+
+      const jaapCount = calculateCurrentJaap(elapsedSec);
+      const liveJaapEl = document.getElementById('live-jaap-count');
+      const liveMalaEl = document.getElementById('live-mala-count');
+      const nextMalaEl = document.getElementById('next-mala-in');
+
+      if (liveJaapEl) liveJaapEl.textContent = jaapCount.toLocaleString();
+      if (liveMalaEl) liveMalaEl.textContent = (jaapCount / 108).toFixed(2);
+      const rem = 108 - (jaapCount % 108);
+      if (nextMalaEl) nextMalaEl.textContent = `${rem} to next bell`;
+
+      if (currentMode === 'auto_jaap') {
+        if (isRunning && jaapCount > lastAutoJaapVibeCount) {
+          lastAutoJaapVibeCount = jaapCount;
+          triggerHapticPulse(14);
+        }
+        const inMala = jaapCount % 108;
+        const roundNum = Math.floor(jaapCount / 108) + 1;
+        setText('auto-jaap-mala-pill', `Mala #${roundNum} • ${inMala} / 108`);
+        setText('auto-jaap-mala-round-lbl', `Mala Round: #${roundNum}`);
+        setText('auto-jaap-bell-rem-lbl', `${rem} Jaap to temple bell`);
+        const autoBar = document.getElementById('auto-jaap-mala-bar');
+        if (autoBar) autoBar.style.width = `${((inMala / 108) * 100).toFixed(1)}%`;
+
+        const coreOrb = document.getElementById('auto-jaap-core-orb');
+        const statusPill = document.getElementById('auto-jaap-live-status-pill');
+        if (coreOrb) {
+          if (isRunning) coreOrb.classList.add('auto-jaap-live-pulse');
+          else coreOrb.classList.remove('auto-jaap-live-pulse');
+        }
+        if (statusPill) {
+          statusPill.textContent = isRunning
+            ? `Chanting • ${jaapCount.toLocaleString()} Jaap`
+            : (jaapCount > 0 ? `Paused • ${jaapCount.toLocaleString()} Jaap` : 'Tap Start Below');
+        }
+      }
+
+      if (currentMode === 'manual_mala') {
+        updateMalaVisualRing(jaapCount);
+      }
+
+      const completedMalas = Math.floor(jaapCount / 108);
+      if (completedMalas > lastChimedMalaCount) {
+        lastChimedMalaCount = completedMalas;
+        playTempleBellChime(false);
+        triggerHapticPulse([90, 60, 90, 60, 150]);
+        showToast(`॥ श्री सीताराम ॥ ${completedMalas} Mala (${completedMalas * 108} Jaap) complete!`, 'success');
+      }
+
+      const hasProgress = elapsedSec >= 1 || jaapCount > 0;
+      const saveBtn = document.getElementById('btn-save-session');
+      const resetBtn = document.getElementById('btn-reset-timer');
+      if (saveBtn) saveBtn.disabled = !hasProgress;
+      if (resetBtn) resetBtn.disabled = !hasProgress && !isRunning;
+
+      if (isRunning) {
+        autoCommitLiveSession(false);
+      }
+    }
+
+    function updateTimerControlsUI() {
+      const btnText = document.getElementById('start-pause-text');
+      const iconEl = document.getElementById('start-pause-icon');
+      const haloEl = document.getElementById('timer-halo');
+      const dotEl = document.getElementById('live-dot');
+      const statusEl = document.getElementById('status-label');
+
+      if (isRunning) {
+        if (btnText) btnText.textContent = 'Pause Sadhana';
+        if (iconEl) iconEl.setAttribute('data-lucide', 'pause');
+        if (haloEl) haloEl.classList.remove('hidden');
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-tulsi-400 animate-ping';
+        if (statusEl) {
+          statusEl.textContent = 'Chanting Live';
+          statusEl.className = 'font-bold text-tulsi-400';
+        }
+      } else {
+        const hasElapsed = accumulatedSeconds > 0 || manualTapCount > 0;
+        if (btnText) {
+          btnText.textContent = hasElapsed
+            ? 'Resume Sadhana'
+            : (currentMode === 'meditation_only' ? 'Start Dhyana' : 'Start Jaap Session');
+        }
+        if (iconEl) iconEl.setAttribute('data-lucide', 'play');
+        if (haloEl) haloEl.classList.add('hidden');
+        if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-sandalwood-400/50';
+        if (statusEl) {
+          statusEl.textContent = hasElapsed ? 'Paused' : 'Ready';
+          statusEl.className = 'font-semibold text-sandalwood-200';
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function completeAndSaveSession() {
+      autoCommitLiveSession(true);
+      resetTimer(true);
+      showToast('॥ श्री सीताराम ॥ Sadhana session locked into your vault!', 'success');
+    }
+
+    function resetTimer(silent = false) {
+      if (isRunning || accumulatedSeconds > 0 || manualTapCount > 0) {
+        autoCommitLiveSession(true);
+      }
+      isRunning = false;
+      sessionStartEpochMs = null;
+      accumulatedSeconds = 0;
+      manualTapCount = 0;
+      lastChimedMalaCount = 0;
+      lastAutoJaapVibeCount = 0;
+      activeLiveSessionId = null;
+      dhyanaLastPhaseKey = '';
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      stopDhyanaAnimationLoop();
+      stopSacredMusicEngine();
+      releaseScreenWakeLock();
+      clearActiveTimerSnapshot();
+
+      const badgeEl = document.getElementById('mala-tap-badge');
+      if (badgeEl) badgeEl.textContent = 'Tap +1 Bead';
+      updateMalaVisualRing(0);
+      updateDhyanaGuidedVisuals(0);
+      updateTimerControlsUI();
+      updateLiveTelemetry();
+
+      if (!silent) {
+        showToast('Ready for a new Sadhana session.', 'info');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // SACRED MUSIC (TANPURA DRONE), VIBRATION & TEMPLE BELL
+    // ---------------------------------------------------------
+    function syncAudioVibeHeaderUI() {
+      const musicBtn = document.getElementById('btn-music-toggle');
+      const vibeBtn = document.getElementById('btn-vibe-toggle');
+      const bellIcon = document.getElementById('bell-icon');
+
+      if (musicBtn) {
+        musicBtn.className = settings.musicEnabled
+          ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
+          : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
+        musicBtn.title = settings.musicEnabled ? 'Sacred Music: ON' : 'Sacred Music: OFF';
+      }
+
+      if (vibeBtn) {
+        vibeBtn.className = settings.vibrationEnabled
+          ? 'p-2 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-saffron-300 transition active:scale-95'
+          : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
+        vibeBtn.title = settings.vibrationEnabled ? 'Haptic Vibration: ON' : 'Haptic Vibration: OFF';
+      }
+
+      if (bellIcon) {
+        bellIcon.setAttribute('data-lucide', settings.bellEnabled ? 'bell-ring' : 'bell-off');
+      }
+    }
+
+    function toggleVibration() {
+      settings.vibrationEnabled = !settings.vibrationEnabled;
+      persistSettings();
+      syncAudioVibeHeaderUI();
+      if (settings.vibrationEnabled) {
+        triggerHapticPulse([35, 30, 35]);
+        showToast('Haptic Vibration: ON', 'success');
+      } else {
+        showToast('Haptic Vibration: OFF', 'info');
+      }
+    }
+
+    function triggerHapticPulse(pattern) {
+      if (!settings.vibrationEnabled) return;
+      if (navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (e) {}
+      }
+    }
+
+    function toggleSacredMusic() {
+      settings.musicEnabled = !settings.musicEnabled;
+      persistSettings();
+      syncAudioVibeHeaderUI();
+      if (settings.musicEnabled) {
+        startSacredMusicEngine();
+        showToast('Sacred Tanpura & Om Music: ON', 'success');
+      } else {
+        stopSacredMusicEngine();
+        showToast('Sacred Music: OFF', 'info');
+      }
+    }
+
+    function startSacredMusicEngine() {
+      if (isAmbientPlaying) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!ambientAudioCtx) {
+          ambientAudioCtx = new AudioCtx();
+        }
+        if (ambientAudioCtx.state === 'suspended') {
+          ambientAudioCtx.resume();
+        }
+
+        const now = ambientAudioCtx.currentTime;
+        ambientMasterGain = ambientAudioCtx.createGain();
+        ambientMasterGain.gain.setValueAtTime(0.0001, now);
+        ambientMasterGain.gain.exponentialRampToValueAtTime(0.09, now + 1.8);
+        ambientMasterGain.connect(ambientAudioCtx.destination);
+
+        // Sacred Tanpura & Om Harmonic Frequencies (Sa - Pa - Sa' - Ga)
+        const droneNotes = [
+          { freq: 130.81, type: 'sine', vol: 0.45 },
+          { freq: 196.00, type: 'triangle', vol: 0.22 },
+          { freq: 261.63, type: 'sine', vol: 0.28 },
+          { freq: 329.63, type: 'sine', vol: 0.12 }
+        ];
+
+        ambientOscillators = droneNotes.map(note => {
+          const osc = ambientAudioCtx.createOscillator();
+          const oscGain = ambientAudioCtx.createGain();
+          osc.type = note.type;
+          osc.frequency.setValueAtTime(note.freq, now);
+          oscGain.gain.setValueAtTime(note.vol, now);
+          osc.connect(oscGain);
+          oscGain.connect(ambientMasterGain);
+          osc.start(now);
+          return osc;
+        });
+
+        isAmbientPlaying = true;
+      } catch (e) {}
+    }
+
+    function stopSacredMusicEngine() {
+      if (!isAmbientPlaying) return;
+      try {
+        if (ambientAudioCtx && ambientMasterGain) {
+          const now = ambientAudioCtx.currentTime;
+          ambientMasterGain.gain.setValueAtTime(Math.max(0.0001, ambientMasterGain.gain.value), now);
+          ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          const oldOscs = [...ambientOscillators];
+          setTimeout(() => {
+            oldOscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
+          }, 650);
+        }
+      } catch (e) {}
+      ambientOscillators = [];
+      isAmbientPlaying = false;
+    }
+
+    function toggleBellSound() {
+      settings.bellEnabled = !settings.bellEnabled;
+      persistSettings();
+      syncAudioVibeHeaderUI();
+      lucide.createIcons();
+      showToast(settings.bellEnabled ? 'Temple Bell Chime: ON' : 'Temple Bell Chime: OFF', 'info');
+    }
+
+    function playTempleBellChime(soft = false) {
+      if (!settings.bellEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const freqs = soft ? [528, 1056] : [528, 792, 1056, 1584];
+
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+
+          const peakGain = (soft ? 0.08 : 0.16) / (idx + 1);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (soft ? 1.2 : 2.6));
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + (soft ? 1.25 : 2.65));
+        });
+      } catch (e) {}
+    }
+
+    // ---------------------------------------------------------
+    // DAILY RAMCHARITMANAS QUOTES
+    // ---------------------------------------------------------
+    function initDailyRamQuote() {
+      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      currentQuoteIndex = dayOfYear % SHRI_RAM_QUOTES.length;
+      renderRamQuote();
+    }
+
+    function cycleRamQuote() {
+      currentQuoteIndex = (currentQuoteIndex + 1) % SHRI_RAM_QUOTES.length;
+      renderRamQuote();
+    }
+
+    function renderRamQuote() {
+      const q = SHRI_RAM_QUOTES[currentQuoteIndex];
+      const hEl = document.getElementById('daily-ram-quote-hindi');
+      const mEl = document.getElementById('daily-ram-quote-meaning');
+      if (hEl) hEl.textContent = q.hindi;
+      if (mEl) mEl.textContent = q.meaning;
+    }
+
+    // ---------------------------------------------------------
+    // DASHBOARD RINGS, STREAKS, WEEKLY CHART & HISTORY RENDERING
+    // ---------------------------------------------------------
+    function updateAllUI() {
+      const todayStr = getTodayDateStr();
+      const todayDateLbl = document.getElementById('today-date-label');
+      if (todayDateLbl) {
+        todayDateLbl.textContent = new Date().toLocaleDateString('en-IN', {
+          weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+        });
+      }
+
+      let todayJaap = 0;
+      let todayMins = 0;
+      let lifetimeJaap = 0;
+      let lifetimeMins = 0;
+      let brahmaCount = 0;
+
+      const activeDatesSet = new Set();
+
+      for (const s of sessions) {
+        const j = Number(s.jaapCount) || 0;
+        const m = Number(s.durationMinutes) || 0;
+        lifetimeJaap += j;
+        lifetimeMins += m;
+        if (s.date) activeDatesSet.add(s.date);
+
+        if (s.date === todayStr) {
+          todayJaap += j;
+          todayMins += m;
+        }
+
+        if (s.timestamp) {
+          const hr = new Date(s.timestamp).getHours();
+          if (hr >= 3 && hr < 6) brahmaCount++;
+        }
+      }
+
+      const jaapGoal = Math.max(1, Number(settings.dailyJaapGoal) || 30000);
+      const medGoal = Math.max(1, Number(settings.dailyMeditationGoalMins) || 360);
+      const jaapPct = Math.min(100, Math.round((todayJaap / jaapGoal) * 100));
+      const medPct = Math.min(100, Math.round((todayMins / medGoal) * 100));
+      const avgPct = Math.round((jaapPct + medPct) / 2);
+
+      const circumference = 251.33;
+      const ringJaap = document.getElementById('ring-jaap-circle');
+      const ringMed = document.getElementById('ring-med-circle');
+      if (ringJaap) ringJaap.style.strokeDashoffset = circumference - (circumference * jaapPct) / 100;
+      if (ringMed) ringMed.style.strokeDashoffset = circumference - (circumference * medPct) / 100;
+
+      setText('ring-jaap-pct', `${jaapPct}%`);
+      setText('ring-med-pct', `${medPct}%`);
+      setText('daily-goal-badge', `${avgPct}% Complete`);
+      setText('today-jaap-val', Math.round(todayJaap).toLocaleString());
+      setText('goal-jaap-val', jaapGoal.toLocaleString());
+      setText('today-malas-val', (todayJaap / 108).toFixed(1));
+      setText('today-med-mins', `${Math.round(todayMins)}m`);
+      setText('goal-med-mins', `${medGoal}m`);
+      setText('today-med-hours', `${(todayMins / 60).toFixed(2)} hrs`);
+
+      const sankalpaTarget = Math.max(1, Number(settings.sankalpaGoal) || 10000000);
+      const sankalpaYears = Math.max(1, Number(settings.sankalpaYears) || 1);
+      const sankalpaPct = Math.min(100, (lifetimeJaap / sankalpaTarget) * 100);
+      const yearlyTarget = Math.ceil(sankalpaTarget / sankalpaYears);
+
+      setText('sankalpa-title', getSankalpaLabel(sankalpaTarget));
+      setText('sankalpa-horizon-pill', `${sankalpaYears} Year Plan`);
+      setText('lifetime-jaap-val', Math.round(lifetimeJaap).toLocaleString());
+      setText('sankalpa-target-val', sankalpaTarget.toLocaleString());
+      setText('sankalpa-pct-val', `${sankalpaPct.toFixed(1)}%`);
+      const sankalpaBar = document.getElementById('sankalpa-progress-bar');
+      if (sankalpaBar) sankalpaBar.style.width = `${sankalpaPct.toFixed(2)}%`;
+
+      setText('lifetime-malas-val', Math.floor(lifetimeJaap / 108).toLocaleString());
+      setText('yearly-goal-target-label', `${yearlyTarget.toLocaleString()} / yr`);
+      setText('lifetime-hours-val', `${(lifetimeMins / 60).toFixed(1)} hrs`);
+
+      const { currentStreak, bestStreak } = calculateStreaks(activeDatesSet);
+      setText('header-streak-count', String(currentStreak));
+      setText('best-streak-val', String(bestStreak));
+      setText('brahma-muhurta-count', String(brahmaCount));
+      setText('lifetime-sessions', String(sessions.length));
+
+      renderWeeklyChart();
+      renderSessionHistory();
+      updateVaultStatusBadge();
+    }
+
+    function getSankalpaLabel(target) {
+      if (target >= 10000000) return '1 Crore Mahasankalpa';
+      if (target >= 2400000) return '24 Lakh Mahapurashcharan';
+      if (target >= 1000000) return '10 Lakh Mahamantra Sankalpa';
+      if (target >= 500000) return '5 Lakh Ram Naam Sankalpa';
+      if (target >= 125000) return '1.25 Lakh Purashcharan';
+      return '1,000 Malas Sankalpa';
+    }
+
+    function calculateStreaks(activeDatesSet) {
+      if (activeDatesSet.size === 0) return { currentStreak: 0, bestStreak: 0 };
+      const sortedDates = Array.from(activeDatesSet).sort();
+
+      let best = 1;
+      let run = 1;
+      for (let i = 1; i < sortedDates.length; i++) {
+        const prev = new Date(sortedDates[i - 1] + 'T00:00:00');
+        const curr = new Date(sortedDates[i] + 'T00:00:00');
+        const diffDays = Math.round((curr - prev) / 86400000);
+        if (diffDays === 1) {
+          run++;
+          if (run > best) best = run;
+        } else if (diffDays > 1) {
+          run = 1;
+        }
+      }
+
+      const todayStr = getTodayDateStr();
+      const yestDate = new Date();
+      yestDate.setDate(yestDate.getDate() - 1);
+      const yestStr = formatLocalDate(yestDate);
+
+      let current = 0;
+      let cursor = activeDatesSet.has(todayStr)
+        ? new Date(todayStr + 'T00:00:00')
+        : (activeDatesSet.has(yestStr) ? new Date(yestStr + 'T00:00:00') : null);
+
+      while (cursor && activeDatesSet.has(formatLocalDate(cursor))) {
+        current++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      return { currentStreak: current, bestStreak: Math.max(best, current) };
+    }
+
+    function setWeeklyChartMetric(metric) {
+      weeklyMetric = metric;
+      const btnJ = document.getElementById('chart-toggle-jaap');
+      const btnM = document.getElementById('chart-toggle-med');
+      if (metric === 'jaap') {
+        if (btnJ) btnJ.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-saffron-500 text-temple-950';
+        if (btnM) btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-sandalwood-300 hover:text-white';
+      } else {
+        if (btnM) btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-dhyana-400 text-temple-950';
+        if (btnJ) btnJ.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-sandalwood-300 hover:text-white';
+      }
+      renderWeeklyChart();
+    }
+
+    function renderWeeklyChart() {
+      const container = document.getElementById('weekly-bars-container');
+      if (!container) return;
+
+      const now = new Date();
+      const dayIdx = (now.getDay() + 6) % 7;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - dayIdx);
+
+      const days = [];
+      let weekJaap = 0;
+      let weekMins = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const dateStr = formatLocalDate(d);
+        let dJaap = 0;
+        let dMins = 0;
+        for (const s of sessions) {
+          if (s.date === dateStr) {
+            dJaap += Number(s.jaapCount) || 0;
+            dMins += Number(s.durationMinutes) || 0;
+          }
+        }
+        weekJaap += dJaap;
+        weekMins += dMins;
+        days.push({
+          label: d.toLocaleDateString('en-US', { weekday: 'short' }),
+          dateStr,
+          isToday: dateStr === getTodayDateStr(),
+          jaap: dJaap,
+          mins: dMins
+        });
+      }
+
+      const wHrs = Math.floor(weekMins / 60);
+      const wRemMins = Math.round(weekMins % 60);
+      setText('week-total-time', `${wHrs}h ${wRemMins}m`);
+      setText('week-total-jaap', Math.round(weekJaap).toLocaleString());
+
+      const goalVal = weeklyMetric === 'jaap'
+        ? (Number(settings.dailyJaapGoal) || 30000)
+        : (Number(settings.dailyMeditationGoalMins) || 360);
+
+      const goalLbl = document.getElementById('chart-goal-label');
+      if (goalLbl) {
+        goalLbl.innerHTML = `<span class="w-3 border-t border-dashed border-gold-400"></span> Daily Niyama: ${
+          weeklyMetric === 'jaap' ? goalVal.toLocaleString() + ' Jaap' : goalVal + ' mins'
+        }`;
+      }
+
+      const maxVal = Math.max(goalVal * 1.25, ...days.map(d => weeklyMetric === 'jaap' ? d.jaap : d.mins), 1);
+      const goalBottomPct = Math.min(92, Math.max(12, (goalVal / maxVal) * 100));
+
+      let barsHtml = `<div id="chart-goal-line" class="absolute left-0 right-0 border-t border-dashed border-gold-400/50 pointer-events-none transition-all duration-500" style="bottom: ${goalBottomPct.toFixed(1)}%;"></div>`;
+
+      for (const d of days) {
+        const val = weeklyMetric === 'jaap' ? d.jaap : d.mins;
+        const heightPct = Math.max(4, Math.min(100, (val / maxVal) * 100));
+        const barColor = weeklyMetric === 'jaap'
+          ? (d.isToday ? 'from-gold-300 via-saffron-400 to-saffron-600' : 'from-saffron-400/80 to-amber-700/80')
+          : (d.isToday ? 'from-sky-300 via-dhyana-400 to-blue-600' : 'from-dhyana-400/80 to-sky-700/80');
+
+        const shortVal = weeklyMetric === 'jaap'
+          ? (val >= 1000 ? `${(val / 1000).toFixed(1)}k` : Math.round(val))
+          : `${Math.round(val)}m`;
+
+        barsHtml += `
+          <div class="flex flex-col items-center h-full justify-end z-10">
+            <span class="font-mono text-[9px] text-sandalwood-300 mb-1">${val > 0 ? shortVal : ''}</span>
+            <div class="w-full max-w-[28px] rounded-t-xl bg-gradient-to-t ${barColor} transition-all duration-500 shadow-sm" style="height: ${heightPct.toFixed(1)}%;"></div>
+            <span class="mt-1.5 text-[10px] font-bold ${d.isToday ? 'text-gold-300' : 'text-sandalwood-400'}">${d.label}</span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = barsHtml;
+    }
+
+    function renderSessionHistory() {
+      const listEl = document.getElementById('session-history-list');
+      if (!listEl) return;
+
+      if (sessions.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-gold-500/20 bg-temple-950/60">
+            <p class="font-sacred text-sm font-bold text-gold-300">॥ श्री सीताराम ॥</p>
+            <p class="text-xs text-sandalwood-300 mt-1">Begin your first Jai Siya Ram Jaap or Dhyana session above. Every session is automatically saved in your vault.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sessions.slice(0, 50).map(s => {
+        const isDhyana = s.mode === 'meditation_only';
+        const modeTitle = s.mode === 'auto_jaap'
+          ? 'Auto Jaap • Jai Siya Ram'
+          : (s.mode === 'manual_mala' ? 'Mala Tap • Jai Siya Ram' : 'Pranayama & Deep Dhyana');
+        const badgeColor = isDhyana
+          ? 'text-dhyana-400 bg-dhyana-400/15 border-dhyana-400/30'
+          : 'text-gold-300 bg-saffron-500/15 border-saffron-500/30';
+        const mins = Number(s.durationMinutes || 0).toFixed(1);
+        const jaap = Math.round(Number(s.jaapCount) || 0);
+        const malas = (jaap / 108).toFixed(1);
+        const safeId = String(s.id).replace(/'/g, "\\'");
+
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-temple-950/80 border border-gold-500/15">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-sandalwood-100 truncate">${modeTitle}</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${badgeColor}">
+                  ${isDhyana ? `${mins} mins` : `${jaap.toLocaleString()} Jaap (${malas} Malas)`}
+                </span>
+              </div>
+              <p class="text-[11px] text-sandalwood-400 mt-1 font-mono">
+                ${s.date} • ${mins} mins
+              </p>
+            </div>
+            <div id="del-wrap-${safeId}" class="flex items-center gap-1.5 flex-shrink-0">
+              <button type="button" onclick="promptDeleteSession('${safeId}')" class="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-sandalwood-400 hover:text-red-300 transition active:scale-95" title="Delete Entry">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function promptDeleteSession(sessionId) {
+      const wrap = document.getElementById(`del-wrap-${sessionId}`);
+      if (!wrap) return;
+      const safeId = String(sessionId).replace(/'/g, "\\'");
+      wrap.innerHTML = `
+        <button type="button" onclick="confirmDeleteSession('${safeId}')" class="px-2.5 py-1.5 rounded-xl bg-red-500/25 hover:bg-red-500/35 border border-red-500/50 text-red-200 text-[11px] font-bold transition active:scale-95">
+          Delete
+        </button>
+        <button type="button" onclick="renderSessionHistory()" class="px-2 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-sandalwood-300 text-[11px] font-semibold transition">
+          Cancel
+        </button>
+      `;
+    }
+
+    async function confirmDeleteSession(sessionId) {
+      if (activeLiveSessionId === sessionId) {
+        activeLiveSessionId = null;
+      }
+      sessions = sessions.filter(s => String(s.id) !== String(sessionId));
+      try {
+        const db = await openVaultDB();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(sessionId);
+      } catch (e) {}
+      await persistSessions(true);
+      updateAllUI();
+      showToast('Session entry deleted.', 'info');
+    }
+
+    // ---------------------------------------------------------
+    // MODALS: SETTINGS, MANUAL LOG & BACKUP / RESTORE
+    // ---------------------------------------------------------
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      if (id === 'settings-modal') {
+        document.getElementById('setting-sankalpa-select').value = String(settings.sankalpaGoal);
+        document.getElementById('setting-sankalpa-years').value = String(settings.sankalpaYears || 1);
+        document.getElementById('setting-pace-slider').value = String(settings.jaapPerHour);
+        document.getElementById('setting-pace-val').textContent = settings.jaapPerHour.toLocaleString();
+        document.getElementById('setting-jaap-goal-slider').value = String(settings.dailyJaapGoal);
+        document.getElementById('setting-jaap-goal-val').textContent = settings.dailyJaapGoal.toLocaleString();
+        document.getElementById('setting-med-goal-slider').value = String(settings.dailyMeditationGoalMins);
+        document.getElementById('setting-med-goal-val').textContent = String(settings.dailyMeditationGoalMins);
+        recalculateYearlyGoalPreview();
+      } else if (id === 'manual-modal') {
+        setDefaultManualDate();
+        updateManualPreview();
+      }
+
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function recalculateYearlyGoalPreview() {
+      const sankalpa = Number(document.getElementById('setting-sankalpa-select').value) || 10000000;
+      const years = Number(document.getElementById('setting-sankalpa-years').value) || 1;
+      const pace = Number(document.getElementById('setting-pace-slider').value) || 5000;
+
+      const yearly = Math.ceil(sankalpa / years);
+      const dailyJaap = Math.min(50000, Math.max(1000, Math.ceil(yearly / 365 / 500) * 500));
+      const dailyMins = Math.min(480, Math.max(15, Math.round((dailyJaap / pace) * 60)));
+
+      setText('setting-yearly-pace-badge', `${yearly.toLocaleString()} / yr`);
+      setText('setting-auto-daily-preview', `${dailyJaap.toLocaleString()} Jaap/day • ${dailyMins}m`);
+    }
+
+    function saveSettings() {
+      settings.sankalpaGoal = Number(document.getElementById('setting-sankalpa-select').value) || 10000000;
+      settings.sankalpaYears = Number(document.getElementById('setting-sankalpa-years').value) || 1;
+      settings.jaapPerHour = Number(document.getElementById('setting-pace-slider').value) || 5000;
+      settings.dailyJaapGoal = Number(document.getElementById('setting-jaap-goal-slider').value) || 30000;
+      settings.dailyMeditationGoalMins = Number(document.getElementById('setting-med-goal-slider').value) || 360;
+
+      persistSettings();
+      setSessionMode(currentMode, true);
+      updateAllUI();
+      closeModal('settings-modal');
+      showToast('Sadhana Niyama & Sankalpa updated!', 'success');
+    }
+
+    function setDefaultManualDate() {
+      const dateInput = document.getElementById('manual-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getTodayDateStr();
+      }
+    }
+
+    function updateManualPreview() {
+      const mode = document.getElementById('manual-mode').value;
+      const mins = Math.max(1, Number(document.getElementById('manual-minutes').value) || 1);
+      const exactWrapper = document.getElementById('manual-exact-jaap-wrapper');
+      const exactInput = document.getElementById('manual-exact-jaap');
+
+      if (mode === 'manual_mala') {
+        exactWrapper.classList.remove('hidden');
+      } else {
+        exactWrapper.classList.add('hidden');
+      }
+
+      let jaap = 0;
+      if (mode === 'auto_jaap') {
+        jaap = Math.round((mins / 60) * settings.jaapPerHour);
+      } else if (mode === 'manual_mala') {
+        jaap = Math.max(1, Number(exactInput.value) || 108);
+      }
+
+      setText('manual-jaap-preview', jaap.toLocaleString());
+      setText('manual-mala-preview', (jaap / 108).toFixed(1));
+    }
+
+    function handleManualSubmit(e) {
+      e.preventDefault();
+      const mode = document.getElementById('manual-mode').value;
+      const date = document.getElementById('manual-date').value || getTodayDateStr();
+      const mins = Math.max(1, Number(document.getElementById('manual-minutes').value) || 1);
+      const exactJaap = Math.max(1, Number(document.getElementById('manual-exact-jaap').value) || 108);
+
+      const jaap = mode === 'auto_jaap'
+        ? Math.round((mins / 60) * settings.jaapPerHour)
+        : (mode === 'manual_mala' ? exactJaap : 0);
+
+      const entry = {
+        id: 'offline-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        date,
+        mode,
+        durationMinutes: mins,
+        jaapCount: jaap,
+        mantra: 'Jai Siya Ram',
+        timestamp: new Date().toISOString()
+      };
+
+      sessions.unshift(entry);
+      persistSessions();
+      updateAllUI();
+      closeModal('manual-modal');
+      showToast('Offline Sadhana entry saved into your vault!', 'success');
+    }
+
+    async function saveToIphoneFiles() {
+      const payload = {
+        app: 'Jai Siya Ram Sadhana Tracker',
+        exportedAt: new Date().toISOString(),
+        settings,
+        sessions
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const fileName = `JaiSiyaRam_Vault_${getTodayDateStr()}.json`;
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+
+      try {
+        const file = new File([blob], fileName, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Jai Siya Ram Sadhana Vault Backup'
+          });
+          showToast('Vault shared / saved to Files!', 'success');
+          return;
+        }
+      } catch (e) {}
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedList = Array.isArray(parsed) ? parsed : (parsed.sessions || []);
+          if (!Array.isArray(importedList)) {
+            showToast('Invalid backup file format.', 'error');
+            return;
+          }
+          if (parsed.settings) {
+            settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            persistSettings();
+            syncAudioVibeHeaderUI();
+          }
+          sessions = mergeLockedRecords(sessions, importedList);
+          await persistSessions();
+          updateAllUI();
+          closeModal('backup-modal');
+          showToast(`Merged ${importedList.length} records safely into your vault!`, 'success');
+        } catch (err) {
+          showToast('Could not read backup JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportSessionsCSV() {
+      const header = ['Date', 'Mode', 'Duration_Minutes', 'Jaap_Count', 'Malas_108', 'Mantra', 'Timestamp'];
+      const rows = sessions.map(s => [
+        s.date,
+        s.mode,
+        s.durationMinutes,
+        s.jaapCount,
+        ((Number(s.jaapCount) || 0) / 108).toFixed(2),
+        `"${s.mantra || 'Jai Siya Ram'}"`,
+        s.timestamp || ''
+      ].join(','));
+
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `JaiSiyaRam_Sadhana_${getTodayDateStr()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV exported!', 'success');
+    }
+
+    // ---------------------------------------------------------
+    // UTILITY HELPERS
+    // ---------------------------------------------------------
+    function padZero(n) {
+      return String(Math.floor(n)).padStart(2, '0');
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function formatLocalDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = padZero(dateObj.getMonth() + 1);
+      const d = padZero(dateObj.getDate());
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayDateStr() {
+      return formatLocalDate(new Date());
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = type === 'success'
+        ? 'bg-temple-900/95 border-tulsi-500/50 text-tulsi-400'
+        : (type === 'error'
+          ? 'bg-red-950/95 border-red-500/50 text-red-200'
+          : 'bg-temple-900/95 border-gold-500/40 text-gold-300');
+
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-bold text-center backdrop-blur-md transition-all duration-300 ${styles}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
