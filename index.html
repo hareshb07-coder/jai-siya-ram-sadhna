@@ -1020,6 +1020,7 @@
     const BASE_MIRROR_KEY = 'jai_siya_ram_mirror_vault_v1';
     const BASE_SETTINGS_KEY = 'jai_siya_ram_settings_v1';
     const BASE_ACTIVE_TIMER_KEY = 'jai_siya_ram_active_timer_v1';
+    const BASE_DELETED_KEY = 'jai_siya_ram_deleted_ids_v1';
     const IDB_NAME = 'JaiSiyaRamLockedVaultDB';
     const IDB_STORE = 'locked_sessions';
     const IDB_SETTINGS_STORE = 'vault_settings';
@@ -1061,6 +1062,9 @@
     // Core State
     let settings = { ...DEFAULT_SETTINGS };
     let sessions = [];
+    let deletedSessionIds = new Set();
+    let historyShowAll = false;
+    let idbWriteChain = Promise.resolve();
     let currentMode = 'auto_jaap';
     let weeklyMetric = 'jaap';
     let currentQuoteIndex = 0;
@@ -1230,24 +1234,29 @@
       }
     }
 
-    async function writeAllToIDB(list) {
-      let db;
-      try {
-        db = await openVaultDB();
-        await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          const store = tx.objectStore(IDB_STORE);
-          for (const item of list) {
-            if (item && item.id) store.put(item);
-          }
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-          tx.onabort = () => resolve();
-        });
-      } catch (e) {
-      } finally {
-        if (db) { try { db.close(); } catch (e) {} }
-      }
+    function writeAllToIDB(list) {
+      const snapshot = Array.isArray(list) ? list.map(item => ({ ...item })) : [];
+      idbWriteChain = idbWriteChain.then(async () => {
+        let db;
+        try {
+          db = await openVaultDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            const store = tx.objectStore(IDB_STORE);
+            store.clear();
+            for (const item of snapshot) {
+              if (item && item.id) store.put(item);
+            }
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+            tx.onabort = () => resolve();
+          });
+        } catch (e) {
+        } finally {
+          if (db) { try { db.close(); } catch (e) {} }
+        }
+      });
+      return idbWriteChain;
     }
 
     async function readKVFromIDB(key) {
@@ -1345,23 +1354,40 @@
 
     function syncUrlHashVault() {
       try {
-        const compactRows = sessions.slice(0, 60).map(s => [
-          s.id,
-          s.date,
-          s.mode,
-          Number((Number(s.durationMinutes) || 0).toFixed(2)),
-          Math.round(Number(s.jaapCount) || 0),
-          s.timestamp || ''
-        ]);
-        const payload = JSON.stringify({ v: 1, s: compactRows });
-        const b64 = btoa(unescape(encodeURIComponent(payload)))
-          .replace(/\+/g, '-')
-          .replace(/\//g, '_')
-          .replace(/=+$/, '');
-        if (b64.length < 16000) {
-          history.replaceState(null, '', '#vault=' + b64);
+        if (sessions.length === 0) {
+          if (window.location.hash && window.location.hash.includes('vault=')) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          return;
+        }
+        for (const limit of [60, 40, 25, 15, 8]) {
+          const compactRows = sessions.slice(0, limit).map(s => [
+            s.id,
+            s.date,
+            s.mode,
+            Number((Number(s.durationMinutes) || 0).toFixed(2)),
+            Math.round(Number(s.jaapCount) || 0),
+            s.timestamp || ''
+          ]);
+          const payload = JSON.stringify({ v: 1, s: compactRows });
+          const b64 = btoa(unescape(encodeURIComponent(payload)))
+            .replace(/\+/g, '-')
+            .replace(/\//g, '_')
+            .replace(/=+$/, '');
+          if (b64.length < 16000) {
+            history.replaceState(null, '', '#vault=' + b64);
+            break;
+          }
         }
       } catch (e) {}
+    }
+
+    function sortSessionsDesc(list) {
+      return list.sort((a, b) => {
+        const ta = new Date(a.timestamp || (a.date ? `${a.date}T00:00:00` : 0)).getTime() || 0;
+        const tb = new Date(b.timestamp || (b.date ? `${b.date}T00:00:00` : 0)).getTime() || 0;
+        return tb - ta;
+      });
     }
 
     function mergeLockedRecords(...arrays) {
@@ -1370,24 +1396,29 @@
         if (!Array.isArray(arr)) continue;
         for (const item of arr) {
           if (!item || !item.id) continue;
-          const existing = map.get(item.id);
+          const sid = String(item.id);
+          if (deletedSessionIds.has(sid)) continue;
+          const existing = map.get(sid);
           if (!existing) {
-            map.set(item.id, { ...item });
+            map.set(sid, { ...item, id: sid });
           } else {
-            map.set(item.id, {
+            map.set(sid, {
               ...existing,
               ...item,
+              id: sid,
               jaapCount: Math.max(Number(existing.jaapCount) || 0, Number(item.jaapCount) || 0),
               durationMinutes: Math.max(Number(existing.durationMinutes) || 0, Number(item.durationMinutes) || 0)
             });
           }
         }
       }
-      return Array.from(map.values()).sort((a, b) => {
-        const ta = new Date(a.timestamp || a.date || 0).getTime();
-        const tb = new Date(b.timestamp || b.date || 0).getTime();
-        return tb - ta;
-      });
+      return sortSessionsDesc(Array.from(map.values()));
+    }
+
+    function persistDeletedIds() {
+      const arr = Array.from(deletedSessionIds).slice(-250);
+      try { localStorage.setItem(BASE_DELETED_KEY, JSON.stringify(arr)); } catch (e) {}
+      writeKVToIDB('deleted_ids', arr);
     }
 
     async function loadState() {
@@ -1396,6 +1427,15 @@
       }
 
       const wn = readWindowNameVault();
+
+      let lsDeleted = [];
+      try { lsDeleted = JSON.parse(localStorage.getItem(BASE_DELETED_KEY) || '[]'); } catch (e) {}
+      const idbDeleted = await readKVFromIDB('deleted_ids');
+      const wnDeleted = (wn && Array.isArray(wn.deletedIds)) ? wn.deletedIds : [];
+      deletedSessionIds = new Set(
+        [...(Array.isArray(lsDeleted) ? lsDeleted : []), ...(Array.isArray(idbDeleted) ? idbDeleted : []), ...wnDeleted]
+          .map(id => String(id))
+      );
 
       const idbSettings = await readKVFromIDB('settings');
       try {
@@ -1426,9 +1466,7 @@
 
       sessions = mergeLockedRecords(primary, mirror, idbList, wnSessions, hashSessions);
 
-      if (sessions.length > 0) {
-        await persistSessions(false);
-      }
+      await persistSessions(false);
       updateVaultStatusBadge();
     }
 
@@ -1436,7 +1474,7 @@
       const json = JSON.stringify(sessions);
       try { localStorage.setItem(BASE_SESSIONS_KEY, json); } catch (e) {}
       try { localStorage.setItem(BASE_MIRROR_KEY, json); } catch (e) {}
-      writeWindowNameVault({ settings, sessions });
+      writeWindowNameVault({ settings, sessions, deletedIds: Array.from(deletedSessionIds).slice(-250) });
       syncUrlHashVault();
       if (!skipIDBWrite) {
         await writeAllToIDB(sessions);
@@ -1446,7 +1484,7 @@
 
     function persistSettings() {
       try { localStorage.setItem(BASE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
-      writeWindowNameVault({ settings, sessions });
+      writeWindowNameVault({ settings, sessions, deletedIds: Array.from(deletedSessionIds).slice(-250) });
       writeKVToIDB('settings', settings);
     }
 
@@ -1521,7 +1559,8 @@
       if (elapsedSec < minSec && jaapCount < 1) return false;
 
       lastAutoCommitTimeMs = now;
-      if (!activeLiveSessionId) {
+      const createdNewId = !activeLiveSessionId;
+      if (createdNewId) {
         activeLiveSessionId = 'jsr-' + now + '-' + Math.random().toString(36).slice(2, 7);
       }
 
@@ -1530,12 +1569,12 @@
 
       const record = {
         id: activeLiveSessionId,
-        date: todayStr,
+        date: idx >= 0 && sessions[idx].date ? sessions[idx].date : todayStr,
         mode: currentMode,
         durationMinutes: Math.max(durationMins, idx >= 0 ? (Number(sessions[idx].durationMinutes) || 0) : 0),
         jaapCount: Math.max(jaapCount, idx >= 0 ? (Number(sessions[idx].jaapCount) || 0) : 0),
         mantra: 'Jai Siya Ram',
-        timestamp: idx >= 0 ? sessions[idx].timestamp : new Date().toISOString()
+        timestamp: idx >= 0 && sessions[idx].timestamp ? sessions[idx].timestamp : new Date().toISOString()
       };
 
       if (idx >= 0) {
@@ -1543,7 +1582,11 @@
       } else {
         sessions.unshift(record);
       }
+      sortSessionsDesc(sessions);
 
+      if (createdNewId) {
+        saveActiveTimerSnapshot();
+      }
       persistSessions();
       updateAllUI();
       return true;
@@ -2460,7 +2503,8 @@
         return;
       }
 
-      listEl.innerHTML = sessions.slice(0, 50).map(s => {
+      const visibleList = historyShowAll ? sessions : sessions.slice(0, 50);
+      let html = visibleList.map(s => {
         const isDhyana = s.mode === 'meditation_only';
         const modeTitle = s.mode === 'auto_jaap'
           ? 'Auto Jaap • Jai Siya Ram'
@@ -2497,7 +2541,21 @@
         `;
       }).join('');
 
+      if (sessions.length > 50) {
+        html += `
+          <button type="button" onclick="toggleHistoryShowAll()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-xs font-semibold text-gold-300 transition">
+            ${historyShowAll ? 'Show Latest 50 Only' : `Show All ${sessions.length} Sessions`}
+          </button>
+        `;
+      }
+
+      listEl.innerHTML = html;
       lucide.createIcons();
+    }
+
+    function toggleHistoryShowAll() {
+      historyShowAll = !historyShowAll;
+      renderSessionHistory();
     }
 
     function promptDeleteSession(sessionId) {
@@ -2515,25 +2573,15 @@
     }
 
     async function confirmDeleteSession(sessionId) {
-      if (activeLiveSessionId === sessionId) {
+      const sid = String(sessionId);
+      if (String(activeLiveSessionId) === sid) {
         activeLiveSessionId = null;
+        clearActiveTimerSnapshot();
       }
-      sessions = sessions.filter(s => String(s.id) !== String(sessionId));
-      let db;
-      try {
-        db = await openVaultDB();
-        await new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).delete(sessionId);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-          tx.onabort = () => resolve();
-        });
-      } catch (e) {
-      } finally {
-        if (db) { try { db.close(); } catch (e) {} }
-      }
-      await persistSessions(true);
+      deletedSessionIds.add(sid);
+      persistDeletedIds();
+      sessions = sessions.filter(s => String(s.id) !== sid);
+      await persistSessions(false);
       updateAllUI();
       showToast('Session entry deleted.', 'info');
     }
@@ -2678,6 +2726,7 @@
       };
 
       sessions.unshift(entry);
+      sortSessionsDesc(sessions);
       persistSessions();
       updateAllUI();
       closeModal('manual-modal');
@@ -2736,6 +2785,10 @@
             persistSettings();
             syncAudioVibeHeaderUI();
           }
+          for (const rec of importedList) {
+            if (rec && rec.id) deletedSessionIds.delete(String(rec.id));
+          }
+          persistDeletedIds();
           sessions = mergeLockedRecords(sessions, importedList);
           await persistSessions();
           updateAllUI();
