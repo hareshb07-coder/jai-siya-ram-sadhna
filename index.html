@@ -1316,11 +1316,13 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Web Audio Shri Ram Dhun & Ayodhya Tanpura State
+    // Web Audio Ayodhya Temple Tanpura & Singing Bowl Soundscape
     let ambientAudioCtx = null;
     let ambientMasterGain = null;
     let ambientOscillators = [];
-    let ramDhunTimer = null;
+    let tanpuraTimer = null;
+    let bowlTimer = null;
+    let ambientStopCleanupTimer = null;
     let isAmbientPlaying = false;
 
     // Dhyana Pranayama (9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram" x 11) + 11 Min Deep Meditation
@@ -2377,55 +2379,91 @@
       syncAudioVibeHeaderUI();
       if (settings.musicEnabled) {
         startSacredMusicEngine();
-        showToast('Shri Ram Dhun & Sacred Music: ON', 'success');
+        showToast('Ayodhya Tanpura & Sacred Bowl: ON', 'success');
       } else {
         stopSacredMusicEngine();
         showToast('Shri Ram Sacred Music: OFF', 'info');
       }
     }
 
-    function playShriRamDhunPhrase() {
+    function pluckTanpuraString(freq, startTime, duration, vol = 0.20) {
+      if (!ambientAudioCtx || !ambientMasterGain) return;
+      const ctx = ambientAudioCtx;
+
+      const bodyOsc = ctx.createOscillator();
+      const jivariOsc = ctx.createOscillator();
+      const stringFilter = ctx.createBiquadFilter();
+      const stringGain = ctx.createGain();
+
+      bodyOsc.type = 'sine';
+      bodyOsc.frequency.setValueAtTime(freq, startTime);
+
+      jivariOsc.type = 'triangle';
+      jivariOsc.frequency.setValueAtTime(freq * 2, startTime);
+      jivariOsc.detune.setValueAtTime(2.5, startTime);
+
+      const jivariGain = ctx.createGain();
+      jivariGain.gain.setValueAtTime(0.18, startTime);
+
+      stringFilter.type = 'lowpass';
+      stringFilter.frequency.setValueAtTime(Math.min(1100, freq * 4.2), startTime);
+      stringFilter.frequency.exponentialRampToValueAtTime(Math.max(220, freq * 1.4), startTime + duration);
+      stringFilter.Q.setValueAtTime(1.1, startTime);
+
+      stringGain.gain.setValueAtTime(0.0001, startTime);
+      stringGain.gain.linearRampToValueAtTime(vol, startTime + 0.35);
+      stringGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      bodyOsc.connect(stringFilter);
+      jivariOsc.connect(jivariGain);
+      jivariGain.connect(stringFilter);
+      stringFilter.connect(stringGain);
+      stringGain.connect(ambientMasterGain);
+
+      bodyOsc.start(startTime);
+      jivariOsc.start(startTime);
+      bodyOsc.stop(startTime + duration + 0.08);
+      jivariOsc.stop(startTime + duration + 0.08);
+    }
+
+    function playTanpuraCycle() {
+      if (!isAmbientPlaying || !ambientAudioCtx || !ambientMasterGain) return;
+      try {
+        const base = ambientAudioCtx.currentTime + 0.05;
+        // Classic 4-string meditative C# Tanpura cycle: Pa -> Sa' -> Sa' -> Sa
+        const strings = [
+          { freq: 207.65, offset: 0.00, dur: 3.6, vol: 0.17 }, // Pa
+          { freq: 277.18, offset: 1.15, dur: 3.8, vol: 0.16 }, // Sa'
+          { freq: 278.00, offset: 2.30, dur: 3.8, vol: 0.14 }, // Sa' (warm shimmer)
+          { freq: 138.59, offset: 3.45, dur: 4.4, vol: 0.24 }  // Kharaja Sa
+        ];
+        for (const s of strings) {
+          pluckTanpuraString(s.freq, base + s.offset, s.dur, s.vol);
+        }
+      } catch (e) {}
+    }
+
+    function playSacredBowlPulse() {
       if (!isAmbientPlaying || !ambientAudioCtx || !ambientMasterGain) return;
       try {
         const ctx = ambientAudioCtx;
-        const base = ctx.currentTime + 0.05;
-        // Raga Bhupali devotional cadence ("Shri Ram Jai Ram Jai Jai Ram")
-        const phrase = [
-          { freq: 329.63, t: 0.00, d: 0.70 }, // Ga  (Shri)
-          { freq: 392.00, t: 0.75, d: 0.95 }, // Pa  (Ram)
-          { freq: 329.63, t: 1.85, d: 0.55 }, // Ga  (Jai)
-          { freq: 293.66, t: 2.45, d: 0.85 }, // Re  (Ram)
-          { freq: 261.63, t: 3.45, d: 0.50 }, // Sa  (Jai)
-          { freq: 293.66, t: 4.00, d: 0.50 }, // Re  (Jai)
-          { freq: 329.63, t: 4.55, d: 0.65 }, // Ga  (Siya)
-          { freq: 261.63, t: 5.25, d: 1.45 }  // Sa  (Ram)
+        const now = ctx.currentTime + 0.05;
+        const harmonics = [
+          { freq: 277.18, vol: 0.09, dur: 7.5 },
+          { freq: 554.37, vol: 0.03, dur: 5.5 }
         ];
-
-        for (const n of phrase) {
+        for (const h of harmonics) {
           const osc = ctx.createOscillator();
-          const overtone = ctx.createOscillator();
-          const noteGain = ctx.createGain();
+          const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(n.freq, base + n.t);
-          overtone.type = 'sine';
-          overtone.frequency.setValueAtTime(n.freq * 2, base + n.t);
-
-          const overGain = ctx.createGain();
-          overGain.gain.setValueAtTime(0.14, base + n.t);
-
-          noteGain.gain.setValueAtTime(0.0001, base + n.t);
-          noteGain.gain.exponentialRampToValueAtTime(0.42, base + n.t + 0.14);
-          noteGain.gain.exponentialRampToValueAtTime(0.0001, base + n.t + n.d);
-
-          osc.connect(noteGain);
-          overtone.connect(overGain);
-          overGain.connect(noteGain);
-          noteGain.connect(ambientMasterGain);
-
-          osc.start(base + n.t);
-          overtone.start(base + n.t);
-          osc.stop(base + n.t + n.d + 0.05);
-          overtone.stop(base + n.t + n.d + 0.05);
+          osc.frequency.setValueAtTime(h.freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(h.vol, now + 1.4);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + h.dur);
+          osc.connect(gain);
+          gain.connect(ambientMasterGain);
+          osc.start(now);
+          osc.stop(now + h.dur + 0.1);
         }
       } catch (e) {}
     }
@@ -2433,6 +2471,10 @@
     function startSacredMusicEngine() {
       if (isAmbientPlaying) return;
       try {
+        if (ambientStopCleanupTimer) {
+          clearTimeout(ambientStopCleanupTimer);
+          ambientStopCleanupTimer = null;
+        }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         if (!ambientAudioCtx) {
@@ -2445,50 +2487,85 @@
         const now = ambientAudioCtx.currentTime;
         ambientMasterGain = ambientAudioCtx.createGain();
         ambientMasterGain.gain.setValueAtTime(0.0001, now);
-        ambientMasterGain.gain.exponentialRampToValueAtTime(0.08, now + 1.4);
-        ambientMasterGain.connect(ambientAudioCtx.destination);
+        ambientMasterGain.gain.exponentialRampToValueAtTime(0.16, now + 1.8);
 
-        // Warm Ayodhya Tanpura Base (Sa - Pa - Sa')
-        const droneNotes = [
-          { freq: 130.81, type: 'sine', vol: 0.32 },
-          { freq: 196.00, type: 'sine', vol: 0.18 },
-          { freq: 261.63, type: 'sine', vol: 0.16 }
+        const warmFilter = ambientAudioCtx.createBiquadFilter();
+        warmFilter.type = 'lowpass';
+        warmFilter.frequency.setValueAtTime(720, now);
+        warmFilter.Q.setValueAtTime(0.6, now);
+
+        const limiter = ambientAudioCtx.createDynamicsCompressor();
+        limiter.threshold.setValueAtTime(-18, now);
+        limiter.ratio.setValueAtTime(3, now);
+
+        ambientMasterGain.connect(warmFilter);
+        warmFilter.connect(limiter);
+        limiter.connect(ambientAudioCtx.destination);
+
+        // Soft meditative breath-wave foundation (Sa + Pa)
+        const baseNotes = [
+          { freq: 138.59, vol: 0.14 },
+          { freq: 207.65, vol: 0.08 }
         ];
 
-        ambientOscillators = droneNotes.map(note => {
+        const breathLfo = ambientAudioCtx.createOscillator();
+        const breathDepth = ambientAudioCtx.createGain();
+        const padBus = ambientAudioCtx.createGain();
+        padBus.gain.setValueAtTime(0.85, now);
+        breathLfo.type = 'sine';
+        breathLfo.frequency.setValueAtTime(0.08, now);
+        breathDepth.gain.setValueAtTime(0.15, now);
+        breathLfo.connect(breathDepth);
+        breathDepth.connect(padBus.gain);
+        padBus.connect(ambientMasterGain);
+        breathLfo.start(now);
+
+        ambientOscillators = [breathLfo];
+        for (const n of baseNotes) {
           const osc = ambientAudioCtx.createOscillator();
           const oscGain = ambientAudioCtx.createGain();
-          osc.type = note.type;
-          osc.frequency.setValueAtTime(note.freq, now);
-          oscGain.gain.setValueAtTime(note.vol, now);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.freq, now);
+          oscGain.gain.setValueAtTime(n.vol, now);
           osc.connect(oscGain);
-          oscGain.connect(ambientMasterGain);
+          oscGain.connect(padBus);
           osc.start(now);
-          return osc;
-        });
+          ambientOscillators.push(osc);
+        }
 
         isAmbientPlaying = true;
-        playShriRamDhunPhrase();
-        if (ramDhunTimer) clearInterval(ramDhunTimer);
-        ramDhunTimer = setInterval(playShriRamDhunPhrase, 7600);
+        playTanpuraCycle();
+        if (tanpuraTimer) clearInterval(tanpuraTimer);
+        tanpuraTimer = setInterval(playTanpuraCycle, 5200);
+
+        if (bowlTimer) clearInterval(bowlTimer);
+        bowlTimer = setInterval(playSacredBowlPulse, 14000);
+        setTimeout(() => {
+          if (isAmbientPlaying) playSacredBowlPulse();
+        }, 3800);
       } catch (e) {}
     }
 
     function stopSacredMusicEngine() {
-      if (ramDhunTimer) {
-        clearInterval(ramDhunTimer);
-        ramDhunTimer = null;
+      if (tanpuraTimer) {
+        clearInterval(tanpuraTimer);
+        tanpuraTimer = null;
+      }
+      if (bowlTimer) {
+        clearInterval(bowlTimer);
+        bowlTimer = null;
       }
       if (!isAmbientPlaying) return;
       try {
         if (ambientAudioCtx && ambientMasterGain) {
           const now = ambientAudioCtx.currentTime;
           ambientMasterGain.gain.setValueAtTime(Math.max(0.0001, ambientMasterGain.gain.value), now);
-          ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          ambientMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
           const oldOscs = [...ambientOscillators];
-          setTimeout(() => {
+          ambientStopCleanupTimer = setTimeout(() => {
             oldOscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
-          }, 650);
+            ambientStopCleanupTimer = null;
+          }, 700);
         }
       } catch (e) {}
       ambientOscillators = [];
