@@ -747,20 +747,16 @@
         </button>
       </div>
 
-      <!-- Shree Ram Dhun (YouTube Lofi Bhajan) Mini Player (Shown when Music is ON) -->
-      <div id="yt-music-bar" class="hidden mt-3 p-3 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <i data-lucide="music" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
-            <span class="text-xs font-bold text-gold-300 truncate">Shree Ram Dhun ~ Lofi Bhajan</span>
-          </div>
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            <a href="https://youtu.be/tQ9-1cxLw9Y" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[10px] font-semibold text-sandalwood-300 transition">YouTube</a>
-            <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
-          </div>
+      <!-- Shree Ram Dhun Audio-Only Bar (Shown when Music is ON) -->
+      <div id="yt-music-bar" class="hidden mt-3 px-3.5 py-2.5 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-tulsi-400 animate-pulse flex-shrink-0"></span>
+          <i data-lucide="music" class="w-3.5 h-3.5 text-tulsi-400 flex-shrink-0"></i>
+          <span class="text-xs font-bold text-gold-300 truncate">Shree Ram Dhun ~ Lofi Audio</span>
         </div>
-        <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden bg-black border border-gold-500/20">
-          <iframe id="yt-sacred-music-iframe" class="w-full h-full" title="Shree Ram Dhun ~ Lofi ~ Peaceful Ram Bhajan" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="retryYtAudioPlay()" class="px-2 py-1 rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-[10px] font-bold text-saffron-300 transition" title="Play / Resume Audio">Play</button>
+          <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
         </div>
       </div>
 
@@ -1091,6 +1087,11 @@
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
     <span>Top</span>
   </button>
+
+  <!-- Hidden Background Audio-Only YouTube Container (Zero Video Shown) -->
+  <div aria-hidden="true" class="no-print fixed bottom-0 right-0 w-[220px] h-[220px] opacity-0 pointer-events-none -z-10 overflow-hidden">
+    <iframe id="yt-sacred-music-iframe" tabindex="-1" class="w-full h-full" title="Shree Ram Dhun Audio Stream" allow="autoplay; encrypted-media"></iframe>
+  </div>
 
   <!-- ========================================================= -->
   <!-- MODAL 1: GOALS, SANKALPA & JAAP PACE SETTINGS             -->
@@ -2540,7 +2541,11 @@
               const wantsPlay = isRunning ? shouldPlayMusicNow() : settings.musicEnabled;
               if (pendingYtPlay && wantsPlay && !customJaapAudioUrl) {
                 pendingYtPlay = false;
-                try { ytPlayer.playVideo(); } catch (e) {}
+                try {
+                  ytPlayer.unMute();
+                  ytPlayer.setVolume(100);
+                  ytPlayer.playVideo();
+                } catch (e) {}
               }
             },
             onStateChange: (e) => {
@@ -2558,6 +2563,24 @@
           }
         });
       } catch (e) {}
+    }
+
+    function retryYtAudioPlay() {
+      if (customJaapAudioUrl && customJaapAudioPlayer) {
+        customJaapAudioPlayer.play().catch(() => {});
+        return;
+      }
+      if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(100);
+          ytPlayer.playVideo();
+          showToast('Playing Shree Ram Dhun audio...', 'success');
+        } catch (e) {}
+      } else {
+        pendingYtPlay = true;
+        showToast('Loading Shree Ram Dhun audio...', 'info');
+      }
     }
 
     function toggleSacredMusic() {
@@ -2728,7 +2751,11 @@
       if (!ytEmbedFailed) {
         if (ytBar) ytBar.classList.remove('hidden');
         if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
-          try { ytPlayer.playVideo(); } catch (e) {}
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
+            ytPlayer.playVideo();
+          } catch (e) {}
         } else {
           pendingYtPlay = true;
         }
