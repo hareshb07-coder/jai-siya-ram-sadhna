@@ -92,6 +92,124 @@
       -webkit-tap-highlight-color: transparent;
       padding-top: env(safe-area-inset-top);
       padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    :root {
+      --sacred-font-size: 16px;
+    }
+
+    .sacred-verse-text {
+      font-size: var(--sacred-font-size);
+      line-height: 1.85;
+    }
+
+    /* Royal Saffron, Cream, White & Gold Light Mode */
+    html:not(.dark) body {
+      background-color: #FFF9EE;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(234, 179, 8, 0.16) 0%, transparent 45%);
+      color: #3D180B;
+    }
+
+    html:not(.dark) header {
+      background-color: rgba(255, 250, 240, 0.92) !important;
+      border-bottom-color: rgba(217, 119, 6, 0.25) !important;
+    }
+
+    html:not(.dark) .temple-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 245, 225, 0.96) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      box-shadow: 0 10px 28px -10px rgba(146, 64, 14, 0.18);
+    }
+
+    html:not(.dark) .sacred-paper-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7E4 100%) !important;
+      border-color: rgba(217, 119, 6, 0.32) !important;
+    }
+
+    html:not(.dark) .text-gold-300,
+    html:not(.dark) .text-gold-400 {
+      color: #9A3412 !important;
+    }
+
+    html:not(.dark) .text-saffron-300,
+    html:not(.dark) .text-saffron-400 {
+      color: #C2410C !important;
+    }
+
+    html:not(.dark) .text-sandalwood-100,
+    html:not(.dark) .text-sandalwood-200 {
+      color: #431A0C !important;
+    }
+
+    html:not(.dark) .text-sandalwood-300,
+    html:not(.dark) .text-sandalwood-400 {
+      color: #78350F !important;
+    }
+
+    html:not(.dark) .bg-temple-950,
+    html:not(.dark) .bg-temple-950\/90,
+    html:not(.dark) .bg-temple-950\/85,
+    html:not(.dark) .bg-temple-950\/80,
+    html:not(.dark) .bg-temple-950\/75,
+    html:not(.dark) .bg-temple-950\/60,
+    html:not(.dark) .bg-temple-950\/95 {
+      background-color: rgba(255, 251, 242, 0.95) !important;
+    }
+
+    html:not(.dark) .bg-white\/5 {
+      background-color: rgba(217, 119, 6, 0.08) !important;
+    }
+
+    html:not(.dark) .bg-white\/5:hover,
+    html:not(.dark) .hover\:bg-white\/10:hover {
+      background-color: rgba(217, 119, 6, 0.16) !important;
+    }
+
+    html:not(.dark) .sacred-verse-box {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(217, 119, 6, 0.25) !important;
+      color: #3D180B !important;
+    }
+
+    /* Clean Print & PDF Output */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1F1209 !important;
+        padding: 0 !important;
+      }
+      header,
+      .no-print,
+      #toast-container,
+      #btn-back-to-top,
+      #live-tracker-section,
+      #settings-modal,
+      #manual-modal,
+      #backup-modal {
+        display: none !important;
+      }
+      .temple-card,
+      .sacred-paper-card,
+      .sacred-verse-box {
+        background: #FFFFFF !important;
+        border: 1px solid #D97706 !important;
+        box-shadow: none !important;
+        color: #1F1209 !important;
+        break-inside: avoid;
+      }
+      .text-gold-300,
+      .text-gold-400,
+      .text-saffron-300,
+      .text-saffron-400,
+      .text-sandalwood-100,
+      .text-sandalwood-200,
+      .text-sandalwood-300,
+      .text-sandalwood-400 {
+        color: #1F1209 !important;
+      }
     }
 
     .ring-progress {
@@ -242,6 +360,11 @@
           <span id="header-streak-count">0</span><span>d</span>
         </div>
 
+        <!-- Dark / Royal Cream Theme Toggle -->
+        <button id="btn-theme-toggle" type="button" onclick="toggleDarkMode()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-gold-300 transition active:scale-95" title="Toggle Dark / Royal Cream Mode">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
         <!-- Ambient Sacred Music On/Off Toggle -->
         <button id="btn-music-toggle" type="button" onclick="toggleSacredMusic()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95" title="Sacred Music: OFF">
           <i id="music-icon" data-lucide="music" class="w-4 h-4"></i>
@@ -272,6 +395,28 @@
 
   <!-- Main Content Container -->
   <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Quick Sacred Navigation Bar -->
+    <nav aria-label="Sacred Sections Navigation" class="no-print temple-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 border border-gold-500/25">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="scrollToSacredSection('shri-ram-stuti-section')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-saffron-400 via-gold-400 to-saffron-500 text-temple-950 shadow-md shadow-saffron-500/20 hover:brightness-105 transition active:scale-95">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Shri Ram Stuti</span>
+        </button>
+        <button type="button" onclick="scrollToSacredSection('shri-hanuman-chalisa-section')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-saffron-500/15 hover:bg-saffron-500/25 border border-gold-400/35 text-gold-300 transition active:scale-95">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Hanuman Chalisa</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="adjustReadingFont(-1)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-bold text-sandalwood-200 transition" title="Decrease Font Size">A-</button>
+        <button type="button" onclick="adjustReadingFont(1)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-bold text-sandalwood-200 transition" title="Increase Font Size">A+</button>
+        <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-gold-300 transition" title="Print / Save PDF">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Print / PDF</span>
+        </button>
+      </div>
+    </nav>
 
     <!-- ========================================================= -->
     <!-- 0. DAILY SHRI RAM PRERNA (RAMCHARITMANAS QUOTE BANNER)    -->
@@ -814,7 +959,189 @@
       </div>
     </section>
 
+    <!-- ========================================================= -->
+    <!-- 7. DEVOTIONAL READING TOOLBAR (FONT, THEME, PRINT & PDF)  -->
+    <!-- ========================================================= -->
+    <section id="sacred-texts-toolbar" class="no-print temple-card rounded-3xl p-4 sm:p-5 border border-gold-500/30">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="font-sacred text-xs sm:text-sm font-bold text-gold-300 tracking-wider uppercase">
+            ॥ श्री राम दरबार पाठ ॥ Sacred Texts &amp; Controls
+          </p>
+          <p class="text-[11px] text-sandalwood-300 mt-0.5">
+            Adjust Hinglish font size, switch Royal Cream / Dark Mode, Print or Save PDF
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Font Size Controls -->
+          <div class="inline-flex items-center rounded-xl bg-temple-950/85 border border-gold-500/25 p-1">
+            <button type="button" onclick="adjustReadingFont(-1)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-sandalwood-200 hover:bg-white/10 transition" title="Decrease Font">A-</button>
+            <span id="reading-font-label" class="px-2 font-mono text-[11px] font-bold text-gold-300">16px</span>
+            <button type="button" onclick="adjustReadingFont(1)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-sandalwood-200 hover:bg-white/10 transition" title="Increase Font">A+</button>
+          </div>
+
+          <!-- Dark / Royal Cream Toggle -->
+          <button id="toolbar-theme-btn" type="button" onclick="toggleDarkMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-xs font-semibold text-gold-300 transition active:scale-95">
+            <i id="toolbar-theme-icon" data-lucide="sun" class="w-3.5 h-3.5"></i>
+            <span id="toolbar-theme-label">Royal Cream Mode</span>
+          </button>
+
+          <!-- Print & Save PDF -->
+          <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-saffron-400 to-amber-500 text-temple-950 text-xs font-bold shadow transition active:scale-95">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. SECTION 1: ॥ SHRI RAM STUTI ॥ (COMPLETE HINGLISH)      -->
+    <!-- ========================================================= -->
+    <section id="shri-ram-stuti-section" class="temple-card sacred-paper-card rounded-3xl p-5 sm:p-7 border border-gold-400/35 relative overflow-hidden">
+      <!-- Royal Ram Darbar Header -->
+      <div class="text-center pb-5 mb-5 border-b border-gold-500/25 relative">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-saffron-400 via-gold-400 to-amber-600 flex items-center justify-center shadow-lg shadow-saffron-500/30 border-2 border-gold-200/70 mb-3">
+          <!-- Devotional Dhanush-Baan & Surya Emblem -->
+          <svg class="w-8 h-8 text-temple-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19L19 5"/>
+            <path d="M15 5h4v4"/>
+            <path d="M4 13c4-7 10-9 15-8"/>
+            <path d="M11 20c7-4 9-10 8-15"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold">
+          ॥ श्री रामचन्द्र कृपालु भजमन ॥
+        </p>
+        <h2 class="font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide">
+          ॥ Shri Ram Stuti ॥
+        </h2>
+        <p class="text-xs text-sandalwood-300 mt-1">
+          Composed by Goswami Tulsidas Ji • Complete Traditional Stuti (Hinglish)
+        </p>
+
+        <!-- Action Buttons: Copy, WhatsApp, Print/PDF -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-2 mt-4">
+          <button type="button" onclick="copySacredText('ram_stuti')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-xs font-semibold text-gold-300 transition active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Stuti</span>
+          </button>
+          <button type="button" onclick="shareSacredWhatsApp('ram_stuti')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tulsi-500/15 hover:bg-tulsi-500/25 border border-tulsi-500/40 text-xs font-semibold text-tulsi-400 transition active:scale-95">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Share on WhatsApp</span>
+          </button>
+          <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-xs font-semibold text-saffron-300 transition active:scale-95">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+
+        <!-- Optional Audio Playback Bar -->
+        <div class="no-print mt-4 p-3 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="volume-2" class="w-4 h-4 text-saffron-400"></i>
+              <span class="text-xs font-bold text-gold-300">Shri Ram Stuti Audio</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-speak-ram_stuti" type="button" onclick="toggleSacredRecitation('ram_stuti')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-[11px] font-bold text-gold-300 transition">
+                <i data-lucide="play" class="w-3 h-3"></i>
+                <span>Voice Recite</span>
+              </button>
+              <button type="button" onclick="stopSacredRecitation()" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
+                <i data-lucide="square" class="w-3 h-3"></i>
+                <span>Stop</span>
+              </button>
+              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 cursor-pointer transition" title="Load optional local MP3/Audio file">
+                <i data-lucide="music" class="w-3 h-3"></i>
+                <span>Load Audio</span>
+                <input type="file" accept="audio/*" onchange="loadLocalSacredAudio(event, 'audio-ram-stuti')" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <audio id="audio-ram-stuti" controls preload="none" src="./audio/shri-ram-stuti.mp3" onerror="handleMissingAudioFallback(this)" class="w-full h-8 mt-2.5 rounded-lg"></audio>
+        </div>
+      </div>
+
+      <!-- Rendered Complete Shri Ram Stuti Verses -->
+      <div id="ram-stuti-verses" class="space-y-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 9. SECTION 2: ॥ SHRI HANUMAN CHALISA ॥ (COMPLETE HINGLISH)-->
+    <!-- ========================================================= -->
+    <section id="shri-hanuman-chalisa-section" class="temple-card sacred-paper-card rounded-3xl p-5 sm:p-7 border border-gold-400/35 relative overflow-hidden">
+      <!-- Devotional Header -->
+      <div class="text-center pb-5 mb-5 border-b border-gold-500/25 relative">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 via-saffron-500 to-amber-700 flex items-center justify-center shadow-lg shadow-saffron-500/30 border-2 border-gold-200/70 mb-3">
+          <i data-lucide="flame" class="w-7 h-7 text-temple-950 fill-gold-300"></i>
+        </div>
+        <p class="font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold">
+          ॥ जय बजरंगबली • संकट मोचन ॥
+        </p>
+        <h2 class="font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide">
+          ॥ Shri Hanuman Chalisa ॥
+        </h2>
+        <p class="text-xs text-sandalwood-300 mt-1">
+          Opening Doha • All 40 Chaupais • Closing Doha (Hinglish)
+        </p>
+
+        <!-- Action Buttons: Copy, WhatsApp, Print/PDF -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-2 mt-4">
+          <button type="button" onclick="copySacredText('hanuman_chalisa')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-xs font-semibold text-gold-300 transition active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Chalisa</span>
+          </button>
+          <button type="button" onclick="shareSacredWhatsApp('hanuman_chalisa')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tulsi-500/15 hover:bg-tulsi-500/25 border border-tulsi-500/40 text-xs font-semibold text-tulsi-400 transition active:scale-95">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Share on WhatsApp</span>
+          </button>
+          <button type="button" onclick="printSacredTexts()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-xs font-semibold text-saffron-300 transition active:scale-95">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+
+        <!-- Optional Audio Playback Bar -->
+        <div class="no-print mt-4 p-3 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="volume-2" class="w-4 h-4 text-saffron-400"></i>
+              <span class="text-xs font-bold text-gold-300">Hanuman Chalisa Audio</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-speak-hanuman_chalisa" type="button" onclick="toggleSacredRecitation('hanuman_chalisa')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-[11px] font-bold text-gold-300 transition">
+                <i data-lucide="play" class="w-3 h-3"></i>
+                <span>Voice Recite</span>
+              </button>
+              <button type="button" onclick="stopSacredRecitation()" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
+                <i data-lucide="square" class="w-3 h-3"></i>
+                <span>Stop</span>
+              </button>
+              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 cursor-pointer transition" title="Load optional local MP3/Audio file">
+                <i data-lucide="music" class="w-3 h-3"></i>
+                <span>Load Audio</span>
+                <input type="file" accept="audio/*" onchange="loadLocalSacredAudio(event, 'audio-hanuman-chalisa')" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <audio id="audio-hanuman-chalisa" controls preload="none" src="./audio/hanuman-chalisa.mp3" onerror="handleMissingAudioFallback(this)" class="w-full h-8 mt-2.5 rounded-lg"></audio>
+        </div>
+      </div>
+
+      <!-- Rendered Complete Shri Hanuman Chalisa Verses -->
+      <div id="hanuman-chalisa-verses" class="space-y-4"></div>
+    </section>
+
   </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btn-back-to-top" type="button" onclick="scrollToTopSmooth()" class="no-print fixed bottom-5 right-4 z-40 hidden items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-saffron-400 via-gold-400 to-saffron-500 text-temple-950 font-bold text-xs shadow-xl shadow-saffron-500/35 border border-gold-200/70 transition-all hover:brightness-105 active:scale-95" title="Back to Top">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    <span>Top</span>
+  </button>
 
   <!-- ========================================================= -->
   <!-- MODAL 1: GOALS, SANKALPA & JAAP PACE SETTINGS             -->
@@ -1033,7 +1360,9 @@
       sankalpaYears: 1,
       bellEnabled: true,
       musicEnabled: false,
-      vibrationEnabled: true
+      vibrationEnabled: true,
+      darkMode: true,
+      readingFontSize: 16
     };
 
     const SHRI_RAM_QUOTES = [
@@ -1106,10 +1435,13 @@
       initDailyRamQuote();
       renderMalaRingBeads();
       await loadState();
+      applyReadingFontAndTheme();
+      renderSacredDevotionalTexts();
       syncAudioVibeHeaderUI();
       await restoreActiveTimerIfAny();
       setDefaultManualDate();
       updateAllUI();
+      initScrollBackToTop();
       lucide.createIcons();
 
       // Auto-save every 10 seconds while active
@@ -2783,6 +3115,7 @@
           if (parsed.settings) {
             settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
             persistSettings();
+            applyReadingFontAndTheme();
             syncAudioVibeHeaderUI();
           }
           for (const rec of importedList) {
@@ -2926,6 +3259,368 @@
         toast.style.transform = 'translateY(-8px)';
         setTimeout(() => toast.remove(), 300);
       }, 3000);
+    }
+
+    // ---------------------------------------------------------
+    // SHRI RAM STUTI & SHRI HANUMAN CHALISA (AUTHENTIC HINGLISH)
+    // ---------------------------------------------------------
+    const SHRI_RAM_STUTI_DATA = [
+      {
+        label: 'Verse 1',
+        lines: [
+          'Shri Ramachandra Kripalu Bhajumana Harana Bhavabhaya Daarunam',
+          'Nava Kanja Lochana Kanja Mukha Kara Kanja Pada Kanjaarunam'
+        ]
+      },
+      {
+        label: 'Verse 2',
+        lines: [
+          'Kandarpa Aganita Amita Chhavi Nava Neela Neerada Sundaram',
+          'Patapeeta Maanahum Tadita Ruchi Shuchi Naumi Janaka Sutaavaram'
+        ]
+      },
+      {
+        label: 'Verse 3',
+        lines: [
+          'Bhaju Deena Bandhu Dinesh Daanav Daityavansha Nikandanam',
+          'Raghunanda Aananda Kanda Kaushala Chanda Dasharatha Nandanam'
+        ]
+      },
+      {
+        label: 'Verse 4',
+        lines: [
+          'Sira Mukuta Kundala Tilaka Chaaru Udaaru Anga Vibhooshanam',
+          'Aajaanu Bhuja Shara Chaapadhara Sangraama-jita-khara Dooshanam'
+        ]
+      },
+      {
+        label: 'Verse 5',
+        lines: [
+          'Iti Vadati Tulsidas Shankar Shesha Muni Manaranjanam',
+          'Mama Hridayakanja Nivaas Kuru Kaamaadi Khaladal Ganjanam'
+        ]
+      },
+      {
+        label: 'Chhanda',
+        lines: [
+          'Mana Jaahi Raachyo Milahi So Varu Sahaja Sundara Saamvaro',
+          'Karuna Nidhaana Sujaana Sheelu Sneha Jaanata Raavaro',
+          'Ehi Bhaanti Gouri Aaseesa Suna Siya Sahita Hiya Harshita Ali',
+          'Tulasi Bhavaanihi Pooji Puni-Puni Mudita Mana Mandira Chali'
+        ]
+      },
+      {
+        label: 'Soratha',
+        lines: [
+          'Jaani Gouri Anukoola Siya Hiya Harshu Na Jaai Kahi',
+          'Manjula Mangala Moola Vaam Anga Farkan Lage'
+        ]
+      }
+    ];
+
+    const HANUMAN_CHALISA_DATA = {
+      openingDoha: [
+        'Shri Guru Charan Saroj Raj, Nij Manu Mukuru Sudhari',
+        'Baranau Raghuvar Bimal Jasu, Jo Dayaku Phal Chari',
+        'Buddhiheen Tanu Janike, Sumirau Pavan-Kumar',
+        'Bal Budhi Vidya Dehu Mohi, Harahu Kalesh Bikar'
+      ],
+      chaupais: [
+        ['Jai Hanuman Gyan Gun Sagar', 'Jai Kapis Tihun Lok Ujagar'],
+        ['Ram Doot Atulit Bal Dhama', 'Anjani-Putra Pavansut Nama'],
+        ['Mahabir Vikram Bajrangi', 'Kumati Nivar Sumati Ke Sangi'],
+        ['Kanchan Varan Viraj Subesa', 'Kanan Kundal Kunchit Kesha'],
+        ['Hath Vajra Aur Dhwaja Viraje', 'Kaandhe moonj janeu saaje'],
+        ['Sankar suvan kesri Nandan', 'Tej prataap maha jag vandan'],
+        ['Vidyavaan guni ati chatur', 'Ram kaj karibe ko aatur'],
+        ['Prabhu charitra sunibe ko rasiya', 'Ram Lakhan Sita man Basiya'],
+        ['Sukshma roop dhari Siyahi dikhava', 'Vikat roop dhari lank jalava'],
+        ['Bhim roop dhari asur sanhare', 'Ramachandra ke kaj sanvare'],
+        ['Laye Sanjivan Lakhan Jiyaye', 'Shri Raghuvir Harashi ur laye'],
+        ['Raghupati Kinhi bahut badai', 'Tum mama priya Bharat-hi-sam bhai'],
+        ['Sahas badan tumharo yash gaave', 'As kahi Shripati kanth lagaave'],
+        ['Sankadhik Brahmaadi Muneesa', 'Narad Sarad sahit Aheesa'],
+        ['Yam Kuber Dikpaal Jahan te', 'Kavi kovid kahi sake kahan te'],
+        ['Tum upkar Sugreevahin keenha', 'Ram milaye rajpad deenha'],
+        ['Tumhro mantra Vibheeshan maana', 'Lankeshwar Bhaye Sab jag jana'],
+        ['Yug sahasra yojan par Bhanu', 'Leelyo tahi madhur phal janu'],
+        ['Prabhu mudrika meli mukh mahee', 'Jaladhi langhi gaye achraj nahee'],
+        ['Durgam kaj jagat ke jete', 'Sugam anugraha tumhre tete'],
+        ['Ram duwaare tum rakhvare', 'Hot na agya binu paisare'],
+        ['Sab sukh lahai tumhari sarna', 'Tum rakshak kahu ko darna'],
+        ['Aapan tej samharo aapai', 'Teenon lok hank te kanpai'],
+        ['Bhoot pisaach Nikat nahin aavai', 'Mahavir jab naam sunavai'],
+        ['Nase rog harae sab peera', 'Japat nirantar Hanumat beera'],
+        ['Sankat se Hanuman chhudavai', 'Man Kram Vachan dhyan jo lavai'],
+        ['Sab par Ram tapasvee raja', 'Tin ke kaj sakal Tum saja'],
+        ['Aur manorath jo koi lavai', 'Soi amit jeevan phal pavai'],
+        ['Charon jug partap tumhara', 'Hai parsiddh jagat ujiyara'],
+        ['Sadhu sant ke tum rakhware', 'Asur nikandan Ram dulare'],
+        ['Asht siddhi nau nidhi ke data', 'As bar deen Janki mata'],
+        ['Ram rasayan tumhre pasa', 'Sada raho Raghupati ke dasa'],
+        ['Tumhre bhajan Ram ko pavai', 'Janam janam ke dukh bisravai'],
+        ['Antakaal Raghuvarpur jaayi', 'Jahan janm Hari-bhakt kahaayi'],
+        ['Aur devta chitt na dharai', 'Hanumat seyi sarv sukh karai'],
+        ['Sankat katai mitai sab peera', 'Jo sumirai Hanumat balbeera'],
+        ['Jai Jai Jai Hanuman Gosain', 'Kripa karahu Gurudev ki naai'],
+        ['Jo sat baar paath kar koi', 'Chhootahin bandhi maha sukh hoi'],
+        ['Jo yah padhe Hanuman Chalisa', 'Hoye siddh saakhi Gaureesa'],
+        ['Tulsidas sada hari chera', 'Keejai Naath hridaya mein dera']
+      ],
+      closingDoha: [
+        'Pavan Tanay Sankat Haran, Mangal Murti Roop',
+        'Ram Lakhan Sita Sahit, Hriday Basahu Sur Bhoop'
+      ]
+    };
+
+    let activeSpeechSection = null;
+
+    function renderSacredDevotionalTexts() {
+      const ramEl = document.getElementById('ram-stuti-verses');
+      if (ramEl) {
+        ramEl.innerHTML = SHRI_RAM_STUTI_DATA.map((item, idx) => `
+          <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-center">
+            <span class="inline-block font-sacred text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-saffron-500/15 border border-gold-400/30 text-gold-300 font-bold mb-2">
+              ${item.label}
+            </span>
+            <p class="sacred-verse-text font-medium text-sandalwood-100 whitespace-pre-line">${item.lines.join('\n')}</p>
+          </div>
+        `).join('');
+      }
+
+      const chalisaEl = document.getElementById('hanuman-chalisa-verses');
+      if (chalisaEl) {
+        const openingHtml = `
+          <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-saffron-500/10 to-temple-950/85 border border-gold-400/30 text-center">
+            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5">
+              ॥ Doha (Opening) ॥
+            </span>
+            <p class="sacred-verse-text font-medium text-sandalwood-100">${HANUMAN_CHALISA_DATA.openingDoha.slice(0, 2).join('<br/>')}</p>
+            <p class="sacred-verse-text font-medium text-sandalwood-100 mt-3">${HANUMAN_CHALISA_DATA.openingDoha.slice(2, 4).join('<br/>')}</p>
+          </div>
+        `;
+
+        const chaupaisHeading = `
+          <div class="text-center pt-2">
+            <span class="font-sacred text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-300 uppercase">
+              ॥ Chaupai (1 to 40) ॥
+            </span>
+          </div>
+        `;
+
+        const chaupaisHtml = HANUMAN_CHALISA_DATA.chaupais.map((pair, idx) => `
+          <div class="sacred-verse-box p-4 rounded-2xl bg-temple-950/75 border border-gold-500/15 flex items-start gap-3">
+            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-saffron-500/15 border border-gold-400/25 text-saffron-300 flex-shrink-0 mt-1">
+              ${idx + 1}
+            </span>
+            <p class="sacred-verse-text font-medium text-sandalwood-100 flex-1">${pair[0]}<br/>${pair[1]}</p>
+          </div>
+        `).join('');
+
+        const closingHtml = `
+          <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-saffron-500/10 to-temple-950/85 border border-gold-400/30 text-center">
+            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5">
+              ॥ Doha (Closing) ॥
+            </span>
+            <p class="sacred-verse-text font-medium text-sandalwood-100">${HANUMAN_CHALISA_DATA.closingDoha[0]}<br/>${HANUMAN_CHALISA_DATA.closingDoha[1]}</p>
+          </div>
+        `;
+
+        chalisaEl.innerHTML = openingHtml + chaupaisHeading + chaupaisHtml + closingHtml;
+      }
+    }
+
+    function scrollToSacredSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initScrollBackToTop() {
+      const btn = document.getElementById('btn-back-to-top');
+      if (!btn) return;
+      const updateVis = () => {
+        if (window.scrollY > 320) {
+          btn.classList.remove('hidden');
+          btn.classList.add('inline-flex');
+        } else {
+          btn.classList.add('hidden');
+          btn.classList.remove('inline-flex');
+        }
+      };
+      window.addEventListener('scroll', updateVis, { passive: true });
+      updateVis();
+    }
+
+    function applyReadingFontAndTheme() {
+      const fontSize = Math.min(24, Math.max(13, Number(settings.readingFontSize) || 16));
+      settings.readingFontSize = fontSize;
+      document.documentElement.style.setProperty('--sacred-font-size', `${fontSize}px`);
+      setText('reading-font-label', `${fontSize}px`);
+
+      const isDark = settings.darkMode !== false;
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#120705' : '#FFF9EE');
+      }
+
+      const headerIcon = document.getElementById('theme-icon');
+      const tbIcon = document.getElementById('toolbar-theme-icon');
+      const tbLabel = document.getElementById('toolbar-theme-label');
+      if (headerIcon) headerIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      if (tbIcon) tbIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      if (tbLabel) tbLabel.textContent = isDark ? 'Royal Cream Mode' : 'Dark Temple Mode';
+      lucide.createIcons();
+    }
+
+    function adjustReadingFont(delta) {
+      const next = Math.min(24, Math.max(13, (Number(settings.readingFontSize) || 16) + delta));
+      settings.readingFontSize = next;
+      persistSettings();
+      applyReadingFontAndTheme();
+    }
+
+    function toggleDarkMode() {
+      settings.darkMode = settings.darkMode === false;
+      persistSettings();
+      applyReadingFontAndTheme();
+      showToast(settings.darkMode ? 'Dark Temple Mode enabled' : 'Royal Saffron & Cream Mode enabled', 'info');
+    }
+
+    function getFormattedSacredText(key) {
+      if (key === 'ram_stuti') {
+        const body = SHRI_RAM_STUTI_DATA.map(v => `${v.label}:\n${v.lines.join('\n')}`).join('\n\n');
+        return `॥ Shri Ram Stuti ॥\n\n${body}\n\n॥ Jai Siya Ram ॥`;
+      }
+      const open = `॥ Doha (Opening) ॥\n${HANUMAN_CHALISA_DATA.openingDoha.join('\n')}`;
+      const body = HANUMAN_CHALISA_DATA.chaupais.map((p, i) => `${i + 1}. ${p[0]}\n${p[1]}`).join('\n\n');
+      const close = `॥ Doha (Closing) ॥\n${HANUMAN_CHALISA_DATA.closingDoha.join('\n')}`;
+      return `॥ Shri Hanuman Chalisa ॥\n\n${open}\n\n॥ Chaupai (1 to 40) ॥\n\n${body}\n\n${close}\n\n॥ Jai Shri Ram • Jai Hanuman ॥`;
+    }
+
+    async function copySacredText(key) {
+      const text = getFormattedSacredText(key);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(key === 'ram_stuti' ? 'Shri Ram Stuti copied!' : 'Shri Hanuman Chalisa copied!', 'success');
+      } catch (e) {
+        showToast('Could not copy text in this browser.', 'error');
+      }
+    }
+
+    function shareSacredWhatsApp(key) {
+      const text = getFormattedSacredText(key);
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function printSacredTexts() {
+      showToast('Opening Print / Save as PDF dialog...', 'info');
+      setTimeout(() => {
+        try { window.print(); } catch (e) {}
+      }, 150);
+    }
+
+    function toggleSacredRecitation(key) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Voice recitation not supported in this browser. You can load an audio file.', 'info');
+        return;
+      }
+
+      if (activeSpeechSection === key && window.speechSynthesis.speaking) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          updateSpeechButtonsUI(key, 'playing');
+        } else {
+          window.speechSynthesis.pause();
+          updateSpeechButtonsUI(key, 'paused');
+        }
+        return;
+      }
+
+      stopSacredRecitation();
+      const text = getFormattedSacredText(key).replace(/॥/g, '');
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices() || [];
+      const preferred = voices.find(v => /hi-IN|en-IN/i.test(v.lang)) || voices[0];
+      if (preferred) utter.voice = preferred;
+      utter.lang = preferred ? preferred.lang : 'en-IN';
+      utter.rate = 0.88;
+      utter.pitch = 0.96;
+
+      utter.onend = () => {
+        activeSpeechSection = null;
+        updateSpeechButtonsUI(key, 'stopped');
+      };
+      utter.onerror = () => {
+        activeSpeechSection = null;
+        updateSpeechButtonsUI(key, 'stopped');
+      };
+
+      activeSpeechSection = key;
+      updateSpeechButtonsUI(key, 'playing');
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSacredRecitation() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      activeSpeechSection = null;
+      updateSpeechButtonsUI('ram_stuti', 'stopped');
+      updateSpeechButtonsUI('hanuman_chalisa', 'stopped');
+    }
+
+    function updateSpeechButtonsUI(key, state) {
+      const btn = document.getElementById(`btn-speak-${key}`);
+      if (!btn) return;
+      if (state === 'playing') {
+        btn.innerHTML = '<i data-lucide="pause" class="w-3 h-3"></i><span>Pause Voice</span>';
+      } else if (state === 'paused') {
+        btn.innerHTML = '<i data-lucide="play" class="w-3 h-3"></i><span>Resume Voice</span>';
+      } else {
+        btn.innerHTML = '<i data-lucide="play" class="w-3 h-3"></i><span>Voice Recite</span>';
+      }
+      lucide.createIcons();
+    }
+
+    function loadLocalSacredAudio(event, audioId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const audioEl = document.getElementById(audioId);
+      if (!audioEl) return;
+      const url = URL.createObjectURL(file);
+      audioEl.dataset.localLoaded = '1';
+      audioEl.src = url;
+      audioEl.play().catch(() => {});
+      showToast(`Loaded audio: ${file.name}`, 'success');
+    }
+
+    function handleMissingAudioFallback(audioEl) {
+      if (audioEl && audioEl.dataset.localLoaded === '1') return;
+      showToast('Use "Voice Recite" or tap "Load Audio" to select an MP3 file.', 'info');
     }
   </script>
 </body>
