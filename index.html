@@ -661,6 +661,18 @@
             <div id="dhyana-progress-bar" class="h-full rounded-full bg-gradient-to-r from-dhyana-400 via-indigo-400 to-gold-400 transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
+
+        <!-- Dhyana Music Control (Shree Ram Dhun Lofi) -->
+        <div class="mt-4 pt-3 border-t border-white/10 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 text-sandalwood-300">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400"></i>
+            <span>Dhyana Music: <strong class="text-gold-300">Shree Ram Dhun (Lofi)</strong></span>
+          </span>
+          <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/40 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
+            <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
+            <span id="dhyana-music-status-label">Music: ON</span>
+          </button>
+        </div>
       </div>
 
       <!-- Interactive 27-Bead Tulsi & Gold Mala Tap Sanctuary (Visible in Mala Tap Mode) -->
@@ -744,7 +756,7 @@
           </div>
           <div class="flex items-center gap-1.5 flex-shrink-0">
             <a href="https://youtu.be/tQ9-1cxLw9Y" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[10px] font-semibold text-sandalwood-300 transition">YouTube</a>
-            <button type="button" onclick="toggleSacredMusic()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
+            <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
           </div>
         </div>
         <div class="w-full h-44 sm:h-48 rounded-xl overflow-hidden bg-black border border-gold-500/20">
@@ -1317,6 +1329,7 @@
       sankalpaYears: 1,
       bellEnabled: true,
       musicEnabled: false,
+      dhyanaMusicEnabled: true,
       vibrationEnabled: true,
       darkMode: true,
       readingFontSize: 16
@@ -2222,12 +2235,19 @@
     // ---------------------------------------------------------
     // TIMER CONTROLS & REAL-TIME TELEMETRY
     // ---------------------------------------------------------
+    function shouldPlayMusicNow() {
+      if (currentMode === 'meditation_only') {
+        return settings.dhyanaMusicEnabled !== false || settings.musicEnabled;
+      }
+      return settings.musicEnabled;
+    }
+
     function toggleTimer() {
       if (!isRunning) {
         isRunning = true;
         sessionStartEpochMs = Date.now();
         requestScreenWakeLock();
-        if (settings.musicEnabled) startSacredMusicEngine();
+        if (shouldPlayMusicNow()) startSacredMusicEngine();
         timerInterval = setInterval(updateLiveTelemetry, 250);
         if (currentMode === 'meditation_only') {
           startDhyanaAnimationLoop();
@@ -2434,11 +2454,28 @@
 
       const ytBar = document.getElementById('yt-music-bar');
       if (ytBar) {
-        if (settings.musicEnabled && !customJaapAudioUrl && !ytEmbedFailed) {
+        const showBar = (isAmbientPlaying || settings.musicEnabled) && !customJaapAudioUrl && !ytEmbedFailed;
+        if (showBar) {
           ytBar.classList.remove('hidden');
-        } else if (!settings.musicEnabled) {
+        } else {
           ytBar.classList.add('hidden');
         }
+      }
+
+      const dhyanaMusicBtn = document.getElementById('btn-dhyana-music-toggle');
+      const dhyanaMusicIcon = document.getElementById('dhyana-music-icon');
+      const dhyanaMusicLbl = document.getElementById('dhyana-music-status-label');
+      const dhyanaOn = settings.dhyanaMusicEnabled !== false;
+      if (dhyanaMusicBtn) {
+        dhyanaMusicBtn.className = dhyanaOn
+          ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/40 text-dhyana-400 font-bold text-[11px] transition active:scale-95'
+          : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-sandalwood-400 font-semibold text-[11px] transition active:scale-95';
+      }
+      if (dhyanaMusicIcon) {
+        dhyanaMusicIcon.setAttribute('data-lucide', dhyanaOn ? 'volume-2' : 'volume-x');
+      }
+      if (dhyanaMusicLbl) {
+        dhyanaMusicLbl.textContent = dhyanaOn ? 'Music: ON' : 'Music: OFF';
       }
 
       if (vibeBtn) {
@@ -2500,7 +2537,8 @@
           events: {
             onReady: () => {
               ytPlayerReady = true;
-              if (pendingYtPlay && settings.musicEnabled && !customJaapAudioUrl) {
+              const wantsPlay = isRunning ? shouldPlayMusicNow() : settings.musicEnabled;
+              if (pendingYtPlay && wantsPlay && !customJaapAudioUrl) {
                 pendingYtPlay = false;
                 try { ytPlayer.playVideo(); } catch (e) {}
               }
@@ -2533,6 +2571,36 @@
         stopSacredMusicEngine();
         showToast('Shree Ram Dhun Music: OFF', 'info');
       }
+    }
+
+    function toggleDhyanaMusic() {
+      const next = settings.dhyanaMusicEnabled === false;
+      settings.dhyanaMusicEnabled = next;
+      persistSettings();
+      syncAudioVibeHeaderUI();
+      lucide.createIcons();
+      if (isRunning && currentMode === 'meditation_only') {
+        if (next || settings.musicEnabled) {
+          startSacredMusicEngine();
+        } else {
+          stopSacredMusicEngine();
+        }
+      }
+      showToast(next ? 'Dhyana Shree Ram Dhun: ON' : 'Dhyana Music: OFF', next ? 'success' : 'info');
+    }
+
+    function turnOffActiveMusicBar() {
+      if (currentMode === 'meditation_only' && settings.dhyanaMusicEnabled !== false) {
+        settings.dhyanaMusicEnabled = false;
+      }
+      if (settings.musicEnabled) {
+        settings.musicEnabled = false;
+      }
+      persistSettings();
+      stopSacredMusicEngine();
+      syncAudioVibeHeaderUI();
+      lucide.createIcons();
+      showToast('Shree Ram Dhun Music: OFF', 'info');
     }
 
     function updateCustomAudioSettingsUI() {
