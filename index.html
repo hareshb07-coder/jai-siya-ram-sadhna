@@ -677,16 +677,29 @@
           </div>
         </div>
 
-        <!-- Dhyana Music Control (Shuffled Playlist for first 11m, Silent Ram Tattva Deep Dhyana after) -->
-        <div class="mt-4 pt-3 border-t border-white/10 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="inline-flex items-center gap-1.5 text-sandalwood-300">
-            <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400"></i>
-            <span>Dhyana Music (First 11m): <strong id="dhyana-music-track-name" class="text-gold-300">MEDITATION SIT RAM (Shuffle)</strong></span>
-          </span>
-          <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/40 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
-            <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
-            <span id="dhyana-music-status-label">Music: ON</span>
-          </button>
+        <!-- Dhyana Meditation Audio Only Control (Custom MP3 for first 11m, Silent Ram Tattva Deep Dhyana after) -->
+        <div class="mt-4 pt-3 border-t border-white/10 relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div class="flex items-center gap-1.5 text-sandalwood-300 min-w-0">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400 flex-shrink-0"></i>
+            <span class="truncate">Dhyana Meditation Audio (First 11m): <strong id="dhyana-music-track-name" class="text-gold-300">No MP3 Added (Silent)</strong></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 flex-shrink-0">
+            <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-400/40 text-gold-300 font-bold text-[11px] cursor-pointer transition active:scale-95" title="Upload MP3 Meditation Audio">
+              <i data-lucide="upload" class="w-3 h-3"></i>
+              <span id="dhyana-upload-btn-label">Add MP3</span>
+              <input id="dhyana-mp3-input" type="file" accept="audio/*,.mp3,audio/mpeg" onchange="handleCustomDhyanaAudioUpload(event)" class="hidden" />
+            </label>
+            <button id="btn-dhyana-mp3-preview" type="button" onclick="toggleDhyanaAudioPreview()" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/35 text-gold-300 font-bold text-[11px] transition active:scale-95" title="Preview Meditation Audio">
+              <span id="dhyana-preview-label">Play</span>
+            </button>
+            <button id="btn-dhyana-mp3-clear" type="button" onclick="clearCustomDhyanaAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-red-300 font-semibold text-[11px] transition active:scale-95" title="Remove Meditation MP3">
+              <span>Remove</span>
+            </button>
+            <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/20 border border-dhyana-400/40 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
+              <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
+              <span id="dhyana-music-status-label">Music: ON</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1203,6 +1216,26 @@
           </div>
         </div>
 
+        <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-dhyana-400/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-dhyana-400">Dhyana Meditation Audio Only (MP3)</span>
+            <span id="dhyana-settings-audio-status" class="font-mono text-[10px] text-sandalwood-300">No MP3 Added</span>
+          </div>
+          <p class="text-[11px] text-sandalwood-300 leading-relaxed">
+            Dhyana plays <strong>only your uploaded meditation MP3</strong> (separate from Jaap playlist; stops at 11m for silent Ram Tattva Deep Meditation).
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dhyana-400/20 hover:bg-dhyana-400/30 border border-dhyana-400/40 text-xs font-bold text-dhyana-400 cursor-pointer transition">
+              <i data-lucide="music" class="w-3.5 h-3.5"></i>
+              <span>Choose Meditation MP3</span>
+              <input type="file" accept="audio/*,.mp3,audio/mpeg" onchange="handleCustomDhyanaAudioUpload(event)" class="hidden" />
+            </label>
+            <button id="btn-clear-dhyana-settings" type="button" onclick="clearCustomDhyanaAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[11px] font-semibold text-red-300 transition">
+              <span>Remove Dhyana MP3</span>
+            </button>
+          </div>
+        </div>
+
         <button type="button" onclick="saveSettings()" class="w-full py-3 rounded-2xl text-xs font-bold bg-gradient-to-r from-saffron-400 to-amber-600 text-temple-950 shadow-lg shadow-saffron-500/20 transition mt-2">
           Save Niyama &amp; Sankalpa
         </button>
@@ -1426,6 +1459,9 @@
     let customJaapAudioPlayer = null;
     let customJaapAudioUrl = null;
     let customJaapAudioName = '';
+    let customDhyanaAudioPlayer = null;
+    let customDhyanaAudioUrl = null;
+    let customDhyanaAudioName = '';
 
     // Dhyana Pranayama (11m: 9s Breath In "RAM" + 9s Breath Out "Jai Siya Ram") + 19m Deep Meditation = 30m Total
     const DHYANA_INHALE_SEC = 9;
@@ -1449,6 +1485,7 @@
       if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
       await loadState();
       await loadCustomJaapAudioFromIDB();
+      await loadCustomDhyanaAudioFromIDB();
       applyReadingFontAndTheme();
       renderSacredDevotionalTexts();
       syncAudioVibeHeaderUI();
@@ -1995,6 +2032,10 @@
         updateDhyanaGuidedVisuals(getElapsedSeconds());
       }
 
+      if (!isRunning) {
+        stopSacredMusicEngine();
+      }
+      syncAudioVibeHeaderUI();
       updateTimerControlsUI();
       updateLiveTelemetry();
       saveActiveTimerSnapshot();
@@ -2280,7 +2321,7 @@
     function shouldPlayMusicNow() {
       if (currentMode === 'meditation_only') {
         if (getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) return false;
-        return settings.dhyanaMusicEnabled !== false || settings.musicEnabled;
+        return settings.dhyanaMusicEnabled !== false && Boolean(customDhyanaAudioUrl);
       }
       return settings.musicEnabled;
     }
@@ -2497,8 +2538,7 @@
 
       const ytBar = document.getElementById('yt-music-bar');
       if (ytBar) {
-        const inDhyanaSilentStage = currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC;
-        const showBar = !inDhyanaSilentStage && (isAmbientPlaying || settings.musicEnabled) && !customJaapAudioUrl && !ytEmbedFailed;
+        const showBar = currentMode !== 'meditation_only' && (isAmbientPlaying || settings.musicEnabled) && !customJaapAudioUrl && !ytEmbedFailed;
         if (showBar) {
           ytBar.classList.remove('hidden');
         } else {
@@ -2578,7 +2618,6 @@
     function syncTrackTitleDisplay(trackTitle) {
       const label = `${YT_PLAYLIST_NAME} • ${trackTitle || 'Shuffle'}`;
       setText('yt-track-title', label);
-      setText('dhyana-music-track-name', label);
     }
 
     function applyYtMiniPlayerVisibility() {
@@ -2676,7 +2715,7 @@
                 if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
                 if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
               } catch (e) {}
-              const wantsPlay = isRunning ? shouldPlayMusicNow() : settings.musicEnabled;
+              const wantsPlay = isRunning ? shouldPlayMusicNow() : (currentMode !== 'meditation_only' && settings.musicEnabled);
               if (pendingYtPlay && wantsPlay && !customJaapAudioUrl) {
                 pendingYtPlay = false;
                 playRandomShuffledTrack();
@@ -2745,11 +2784,11 @@
       settings.musicEnabled = !settings.musicEnabled;
       persistSettings();
       syncAudioVibeHeaderUI();
+      if (currentMode === 'meditation_only') {
+        showToast(customDhyanaAudioUrl ? `Dhyana plays Meditation MP3 only (${customDhyanaAudioName}).` : 'Dhyana uses Meditation MP3 only — click Add MP3 in Dhyana.', 'info');
+        return;
+      }
       if (settings.musicEnabled) {
-        if (currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) {
-          showToast('Deep Meditation active — music stays silent after 11 mins.', 'info');
-          return;
-        }
         startSacredMusicEngine();
         showToast(customJaapAudioUrl ? `Sacred Audio: ON (${customJaapAudioName})` : `${YT_PLAYLIST_NAME} Playlist: ON`, 'success');
       } else {
@@ -2764,8 +2803,12 @@
       persistSettings();
       syncAudioVibeHeaderUI();
       lucide.createIcons();
+      if (next && !customDhyanaAudioUrl) {
+        showToast('Dhyana Music ON — click Add MP3 in Dhyana to select your meditation audio.', 'info');
+        return;
+      }
       if (isRunning && currentMode === 'meditation_only') {
-        if ((next || settings.musicEnabled) && getElapsedSeconds() < DHYANA_PRANAYAMA_TOTAL_SEC) {
+        if (next && getElapsedSeconds() < DHYANA_PRANAYAMA_TOTAL_SEC) {
           startSacredMusicEngine();
         } else {
           stopSacredMusicEngine();
@@ -2775,7 +2818,7 @@
         showToast('Dhyana Music ON for first 11m (silent in Deep Meditation).', 'info');
         return;
       }
-      showToast(next ? 'Dhyana Shuffled Playlist: ON' : 'Dhyana Music: OFF', next ? 'success' : 'info');
+      showToast(next ? `Dhyana Meditation Audio: ON (${customDhyanaAudioName})` : 'Dhyana Music: OFF', next ? 'success' : 'info');
     }
 
     function turnOffActiveMusicBar() {
@@ -2802,6 +2845,113 @@
         if (customJaapAudioUrl) clearBtn.classList.remove('hidden');
         else clearBtn.classList.add('hidden');
       }
+      updateDhyanaAudioUI();
+    }
+
+    function syncCustomDhyanaPreviewUI(isPlaying) {
+      setText('dhyana-preview-label', isPlaying ? 'Pause' : 'Play');
+    }
+
+    function updateDhyanaAudioUI() {
+      const hasDhyanaAudio = Boolean(customDhyanaAudioUrl);
+      setText('dhyana-music-track-name', hasDhyanaAudio ? customDhyanaAudioName : 'No MP3 Added (Silent)');
+      setText('dhyana-upload-btn-label', hasDhyanaAudio ? 'Change MP3' : 'Add MP3');
+      setText('dhyana-settings-audio-status', hasDhyanaAudio ? customDhyanaAudioName : 'No MP3 Added');
+
+      const previewBtn = document.getElementById('btn-dhyana-mp3-preview');
+      const clearBtn = document.getElementById('btn-dhyana-mp3-clear');
+      const settingsClearBtn = document.getElementById('btn-clear-dhyana-settings');
+      if (previewBtn) previewBtn.classList.toggle('hidden', !hasDhyanaAudio);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasDhyanaAudio);
+      if (settingsClearBtn) settingsClearBtn.classList.toggle('hidden', !hasDhyanaAudio);
+
+      const playing = Boolean(customDhyanaAudioPlayer && !customDhyanaAudioPlayer.paused);
+      syncCustomDhyanaPreviewUI(playing);
+    }
+
+    async function loadCustomDhyanaAudioFromIDB() {
+      try {
+        const stored = await readKVFromIDB('custom_dhyana_audio');
+        if (stored && stored.blob) {
+          if (customDhyanaAudioUrl) URL.revokeObjectURL(customDhyanaAudioUrl);
+          customDhyanaAudioUrl = URL.createObjectURL(stored.blob);
+          customDhyanaAudioName = stored.name || 'Meditation Audio.mp3';
+        }
+      } catch (e) {}
+      updateDhyanaAudioUI();
+    }
+
+    async function handleCustomDhyanaAudioUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        if (customDhyanaAudioPlayer) {
+          try { customDhyanaAudioPlayer.pause(); } catch (e) {}
+        }
+        if (customDhyanaAudioUrl) URL.revokeObjectURL(customDhyanaAudioUrl);
+        customDhyanaAudioUrl = URL.createObjectURL(file);
+        customDhyanaAudioName = file.name;
+        settings.dhyanaMusicEnabled = true;
+        persistSettings();
+        await writeKVToIDB('custom_dhyana_audio', { name: file.name, blob: file });
+        updateDhyanaAudioUI();
+        syncAudioVibeHeaderUI();
+        lucide.createIcons();
+        if (currentMode === 'meditation_only' && isRunning && getElapsedSeconds() < DHYANA_PRANAYAMA_TOTAL_SEC) {
+          stopSacredMusicEngine();
+          startSacredMusicEngine();
+        }
+        showToast(`Saved Dhyana Meditation MP3: ${file.name}`, 'success');
+      } catch (e) {
+        showToast('Could not load meditation MP3 file.', 'error');
+      }
+      event.target.value = '';
+    }
+
+    function toggleDhyanaAudioPreview() {
+      if (!customDhyanaAudioUrl) {
+        showToast('Please add a meditation MP3 first.', 'info');
+        return;
+      }
+      if (!customDhyanaAudioPlayer) {
+        customDhyanaAudioPlayer = new Audio();
+        customDhyanaAudioPlayer.loop = true;
+      }
+      if (!customDhyanaAudioPlayer.paused) {
+        customDhyanaAudioPlayer.pause();
+        syncCustomDhyanaPreviewUI(false);
+        return;
+      }
+      if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
+      if (customDhyanaAudioPlayer.src !== customDhyanaAudioUrl) {
+        customDhyanaAudioPlayer.src = customDhyanaAudioUrl;
+      }
+      customDhyanaAudioPlayer.play().then(() => {
+        syncCustomDhyanaPreviewUI(true);
+      }).catch(() => {
+        syncCustomDhyanaPreviewUI(false);
+        showToast('Tap Play again to start audio.', 'info');
+      });
+    }
+
+    async function clearCustomDhyanaAudio() {
+      if (currentMode === 'meditation_only') {
+        stopSacredMusicEngine();
+      }
+      if (customDhyanaAudioPlayer) {
+        try { customDhyanaAudioPlayer.pause(); } catch (e) {}
+        customDhyanaAudioPlayer.src = '';
+      }
+      if (customDhyanaAudioUrl) {
+        URL.revokeObjectURL(customDhyanaAudioUrl);
+        customDhyanaAudioUrl = null;
+      }
+      customDhyanaAudioName = '';
+      await deleteKVFromIDB('custom_dhyana_audio');
+      updateDhyanaAudioUI();
+      showToast('Removed Dhyana meditation MP3 (Dhyana is now silent).', 'info');
     }
 
     async function loadCustomJaapAudioFromIDB() {
@@ -2920,6 +3070,42 @@
     function startSacredMusicEngine() {
       if (isAmbientPlaying) return;
       const ytBar = document.getElementById('yt-music-bar');
+
+      // Dhyana Mode: Meditation MP3 Only (never plays YouTube playlist or Jaap voice)
+      if (currentMode === 'meditation_only') {
+        if (ytBar) ytBar.classList.add('hidden');
+        if (ytMiniPlayerOpen) {
+          ytMiniPlayerOpen = false;
+          applyYtMiniPlayerVisibility();
+        }
+        if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
+        if (!customDhyanaAudioUrl || settings.dhyanaMusicEnabled === false) {
+          return;
+        }
+        try {
+          if (!customDhyanaAudioPlayer) {
+            customDhyanaAudioPlayer = new Audio();
+            customDhyanaAudioPlayer.loop = true;
+          }
+          if (customDhyanaAudioPlayer.src !== customDhyanaAudioUrl) {
+            customDhyanaAudioPlayer.src = customDhyanaAudioUrl;
+          }
+          isAmbientPlaying = true;
+          customDhyanaAudioPlayer.play().then(() => {
+            syncCustomDhyanaPreviewUI(true);
+          }).catch(() => {
+            syncCustomDhyanaPreviewUI(false);
+          });
+        } catch (e) {}
+        return;
+      }
+
+      if (customDhyanaAudioPlayer) {
+        try { customDhyanaAudioPlayer.pause(); } catch (e) {}
+        syncCustomDhyanaPreviewUI(false);
+      }
       if (customJaapAudioUrl) {
         if (ytBar) ytBar.classList.add('hidden');
         if (ytMiniPlayerOpen) {
@@ -2983,6 +3169,10 @@
       }
       if (customJaapAudioPlayer) {
         try { customJaapAudioPlayer.pause(); } catch (e) {}
+      }
+      if (customDhyanaAudioPlayer) {
+        try { customDhyanaAudioPlayer.pause(); } catch (e) {}
+        syncCustomDhyanaPreviewUI(false);
       }
       if (!keepGuidanceSpeech && 'speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
