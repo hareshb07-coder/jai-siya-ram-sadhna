@@ -241,15 +241,19 @@
 
     @keyframes dhyanaIdleBreathe {
       0%, 100% {
-        transform: scale(0.95);
-        filter: blur(0.9px) brightness(0.93);
-        box-shadow: 0 0 38px rgba(250, 204, 21, 0.24), inset 0 0 24px rgba(250, 204, 21, 0.16);
+        transform: scale(0.97);
+        box-shadow: 0 0 42px rgba(250, 204, 21, 0.28), inset 0 0 22px rgba(250, 204, 21, 0.14);
       }
       50% {
-        transform: scale(1.04);
-        filter: blur(0px) brightness(1.08);
-        box-shadow: 0 0 74px rgba(250, 204, 21, 0.48), inset 0 0 38px rgba(251, 146, 60, 0.28);
+        transform: scale(1.035);
+        box-shadow: 0 0 82px rgba(250, 204, 21, 0.55), inset 0 0 36px rgba(251, 146, 60, 0.24);
       }
+    }
+
+    #dhyana-hanuman-img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
+      transform: translateZ(0);
     }
 
     @keyframes dhyanaMandalaSpin {
@@ -647,36 +651,39 @@
           </div>
         </div>
 
-        <!-- Sacred Immersion Stage: Unclipped 500x500 Mantra Halos + Big Optical Focus Hanuman Ji -->
-        <div class="relative w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] max-w-full mx-auto my-1 flex items-center justify-center">
+        <!-- Sacred Immersion Stage: Retina HD Canvas + 560x560 Unclipped Mantra Halos + Big Crisp Hanuman Ji -->
+        <div id="dhyana-hd-stage" class="relative w-[340px] h-[340px] sm:w-[450px] sm:h-[450px] max-w-full mx-auto my-1 flex items-center justify-center">
           <!-- Soft Ambient Divine Halo Behind Everything -->
-          <div id="dhyana-outer-aura" class="dhyana-idle-breathe absolute inset-4 rounded-full bg-gradient-to-tr from-amber-500/20 via-gold-400/25 to-sky-400/20 blur-2xl pointer-events-none"></div>
+          <div id="dhyana-outer-aura" class="absolute inset-3 rounded-full bg-gradient-to-tr from-amber-500/20 via-gold-400/28 to-saffron-400/22 blur-2xl pointer-events-none"></div>
+
+          <!-- Retina HD / 4K 60fps Light Rays, Inward Ram Energy & Outward Peace Prana Canvas -->
+          <canvas id="dhyana-hd-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-[1]"></canvas>
 
           <!-- Expanding Breath-Out Prana Wave Rings (3 Smooth Staggered Ripples) -->
-          <div id="dhyana-exhale-wave-1" class="dhyana-idle-wave pointer-events-none absolute w-[250px] h-[250px] sm:w-[325px] sm:h-[325px] rounded-full border-2 border-saffron-400/65 shadow-[0_0_32px_rgba(251,146,60,0.45)]" style="opacity: 0;"></div>
-          <div id="dhyana-exhale-wave-2" class="pointer-events-none absolute w-[250px] h-[250px] sm:w-[325px] sm:h-[325px] rounded-full border border-gold-300/55 shadow-[0_0_24px_rgba(250,204,21,0.38)]" style="opacity: 0;"></div>
-          <div id="dhyana-exhale-wave-3" class="pointer-events-none absolute w-[250px] h-[250px] sm:w-[325px] sm:h-[325px] rounded-full border border-amber-300/45 shadow-[0_0_20px_rgba(245,158,11,0.3)]" style="opacity: 0;"></div>
+          <div id="dhyana-exhale-wave-1" class="pointer-events-none absolute w-[264px] h-[264px] sm:w-[340px] sm:h-[340px] rounded-full border-2 border-saffron-400/65 shadow-[0_0_32px_rgba(251,146,60,0.45)] z-[2]" style="opacity: 0;"></div>
+          <div id="dhyana-exhale-wave-2" class="pointer-events-none absolute w-[264px] h-[264px] sm:w-[340px] sm:h-[340px] rounded-full border border-gold-300/55 shadow-[0_0_24px_rgba(250,204,21,0.38)] z-[2]" style="opacity: 0;"></div>
+          <div id="dhyana-exhale-wave-3" class="pointer-events-none absolute w-[264px] h-[264px] sm:w-[340px] sm:h-[340px] rounded-full border border-amber-300/45 shadow-[0_0_20px_rgba(245,158,11,0.3)] z-[2]" style="opacity: 0;"></div>
 
           <!-- Exhale Breath-Out Mantra Halo: "॥ जय सिया राम ॥ • JAI SIYA RAM" radiating outward from behind photo -->
-          <svg id="dhyana-exhale-mantra-ring" class="pointer-events-none absolute inset-0 w-full h-full z-[2]" viewBox="0 0 500 500" style="opacity: 0; transform-origin: 50% 50%;">
+          <svg id="dhyana-exhale-mantra-ring" class="pointer-events-none absolute inset-0 w-full h-full z-[3]" viewBox="0 0 560 560" style="opacity: 0; transform-origin: 50% 50%; filter: drop-shadow(0 0 8px rgba(251,146,60,0.55));">
             <defs>
-              <path id="dhyana-exhale-path" d="M 250, 46 A 204,204 0 1,1 249.9,46 Z" />
+              <path id="dhyana-exhale-path" d="M 280, 32 A 248,248 0 1,1 279.9,32 Z" />
             </defs>
-            <circle cx="250" cy="250" r="204" fill="none" stroke="rgba(251, 146, 60, 0.26)" stroke-width="1" stroke-dasharray="4 8" />
-            <text fill="#FDBA74" font-family="'Cinzel', 'Noto Sans Devanagari', serif" font-size="14" font-weight="800" letter-spacing="2.6">
+            <circle cx="280" cy="280" r="248" fill="none" stroke="rgba(251, 146, 60, 0.28)" stroke-width="1.2" stroke-dasharray="4 8" />
+            <text fill="#FDBA74" font-family="'Cinzel', 'Noto Sans Devanagari', serif" font-size="14.5" font-weight="800" letter-spacing="3.2">
               <textPath href="#dhyana-exhale-path" startOffset="0%">
                 ॥ जय सिया राम ॥  •  JAI SIYA RAM  •  ॥ जय सिया राम ॥  •  JAI SIYA RAM  •  ॥ जय सिया राम ॥  •  JAI SIYA RAM  • 
               </textPath>
             </text>
           </svg>
 
-          <!-- Inhale Rotating Mantra Halo: "॥ राम ॥ • RAM" rotating from behind photo -->
-          <svg id="dhyana-inhale-mantra-ring" class="dhyana-mandala-ring pointer-events-none absolute inset-0 w-full h-full z-[3]" viewBox="0 0 500 500" style="opacity: 0.78; transform-origin: 50% 50%;">
+          <!-- Inhale Rotating Mantra Halo: "॥ राम ॥ • RAM" emerging from behind photo into heart & mind -->
+          <svg id="dhyana-inhale-mantra-ring" class="pointer-events-none absolute inset-0 w-full h-full z-[4]" viewBox="0 0 560 560" style="opacity: 0.85; transform-origin: 50% 50%; filter: drop-shadow(0 0 8px rgba(250,204,21,0.5));">
             <defs>
-              <path id="dhyana-inhale-path" d="M 250, 62 A 188,188 0 1,1 249.9,62 Z" />
+              <path id="dhyana-inhale-path" d="M 280, 52 A 228,228 0 1,1 279.9,52 Z" />
             </defs>
-            <circle cx="250" cy="250" r="188" fill="none" stroke="rgba(250, 204, 21, 0.30)" stroke-width="1" stroke-dasharray="3 6" />
-            <text fill="#FDE68A" font-family="'Cinzel', 'Noto Sans Devanagari', serif" font-size="14.5" font-weight="800" letter-spacing="3.6">
+            <circle cx="280" cy="280" r="228" fill="none" stroke="rgba(250, 204, 21, 0.34)" stroke-width="1.2" stroke-dasharray="3 6" />
+            <text fill="#FEF08A" font-family="'Cinzel', 'Noto Sans Devanagari', serif" font-size="15.5" font-weight="800" letter-spacing="4.2">
               <textPath href="#dhyana-inhale-path" startOffset="0%">
                 ॥ राम ॥  •  RAM  •  ॥ राम ॥  •  RAM  •  ॥ राम ॥  •  RAM  •  ॥ राम ॥  •  RAM  •  ॥ राम ॥  •  RAM  •  ॥ राम ॥  • 
               </textPath>
@@ -684,8 +691,8 @@
           </svg>
 
           <!-- Subtle Lotus Aura Framing Behind Image -->
-          <svg id="dhyana-lotus-svg" class="dhyana-mandala-reverse absolute inset-6 w-[calc(100%-3rem)] h-[calc(100%-3rem)] text-gold-300/35 pointer-events-none z-[4]" viewBox="0 0 200 200" fill="none">
-            <g stroke="currentColor" stroke-width="0.9" fill="rgba(250, 204, 21, 0.04)">
+          <svg id="dhyana-lotus-svg" class="dhyana-mandala-reverse absolute inset-7 w-[calc(100%-3.5rem)] h-[calc(100%-3.5rem)] text-gold-300/38 pointer-events-none z-[5]" viewBox="0 0 200 200" fill="none">
+            <g stroke="currentColor" stroke-width="0.9" fill="rgba(250, 204, 21, 0.05)">
               <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" />
               <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(30 100 100)" />
               <path d="M100 10 C114 42 114 72 100 94 C86 72 86 42 100 10 Z" transform="rotate(60 100 100)" />
@@ -701,10 +708,10 @@
             </g>
           </svg>
 
-          <!-- Large Optical-Focus Meditating Shri Hanuman Ji Centerpiece -->
-          <div id="dhyana-breath-orb" class="dhyana-idle-breathe relative z-10 w-[224px] h-[224px] sm:w-[276px] sm:h-[276px] rounded-full border-2 border-gold-300/85 shadow-[0_0_52px_rgba(250,204,21,0.34)] overflow-hidden bg-[#0a0f0a] will-change-transform">
+          <!-- Large Crisp HD Heart-Connecting Shri Hanuman Ji Centerpiece (Zero Blur) -->
+          <div id="dhyana-breath-orb" class="relative z-10 w-[252px] h-[252px] sm:w-[316px] sm:h-[316px] rounded-full border-2 border-gold-300/90 shadow-[0_0_64px_rgba(250,204,21,0.4)] overflow-hidden bg-[#0a0f0a] will-change-transform">
             <img id="dhyana-hanuman-img" src="./hanuman-dhyana.jpg" alt="Meditating Shri Hanuman Ji" class="w-full h-full object-cover object-center select-none pointer-events-none" />
-            <div class="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-gold-200/45 bg-[radial-gradient(circle,transparent_58%,rgba(8,6,4,0.45)_100%)]"></div>
+            <div class="pointer-events-none absolute inset-0 rounded-full ring-2 ring-inset ring-gold-200/50 bg-[radial-gradient(circle,transparent_72%,rgba(12,8,4,0.28)_100%)]"></div>
           </div>
         </div>
 
@@ -2031,6 +2038,7 @@
         if (malaPad) malaPad.classList.add('hidden');
         if (paceText) paceText.textContent = 'Hanuman Dhyana Visualization';
         updateDhyanaGuidedVisuals(getElapsedSeconds());
+        startDhyanaAnimationLoop();
       }
 
       updateTimerControlsUI();
@@ -2176,8 +2184,9 @@
     function startDhyanaAnimationLoop() {
       stopDhyanaAnimationLoop();
       const tick = () => {
-        if (!isRunning || currentMode !== 'meditation_only') return;
-        updateDhyanaGuidedVisuals(getElapsedSeconds());
+        if (currentMode !== 'meditation_only') return;
+        const sec = isRunning ? getElapsedSeconds() : accumulatedSeconds;
+        updateDhyanaGuidedVisuals(sec);
         dhyanaAnimFrame = requestAnimationFrame(tick);
       };
       dhyanaAnimFrame = requestAnimationFrame(tick);
@@ -2190,7 +2199,7 @@
       }
     }
 
-    let dhyanaGuideDismissed = false;
+    let dhyanaAutoCollapsed = false;
 
     function toggleDhyanaGuideCard() {
       const guide = document.getElementById('dhyana-intro-guide');
@@ -2198,8 +2207,118 @@
       if (!guide) return;
       const isHidden = guide.classList.contains('hidden');
       guide.classList.toggle('hidden', !isHidden);
-      dhyanaGuideDismissed = !isHidden;
       if (lbl) lbl.textContent = isHidden ? 'Hide Guide' : 'Meditation Guide';
+    }
+
+    function renderDhyanaHdCanvas(simSec, isInhale, phaseProgress, focusLvl, isDeep) {
+      const canvas = document.getElementById('dhyana-hd-canvas');
+      const stage = document.getElementById('dhyana-hd-stage');
+      if (!canvas || !stage) return;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (!w || !h) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxR = Math.min(w, h) * 0.49;
+
+      // 1. Surya-Prabha Divine Golden Rays Rotating Behind Hanuman Ji
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(simSec * 0.08);
+      const rayCount = 24;
+      const rayBaseAlpha = isDeep ? 0.14 : (0.10 + 0.14 * focusLvl);
+      for (let i = 0; i < rayCount; i++) {
+        const ang = (i / rayCount) * Math.PI * 2;
+        const nextAng = ang + (Math.PI / rayCount) * 0.65;
+        const grad = ctx.createRadialGradient(0, 0, maxR * 0.35, 0, 0, maxR * 0.98);
+        grad.addColorStop(0, `rgba(253, 224, 71, ${rayBaseAlpha.toFixed(3)})`);
+        grad.addColorStop(0.6, `rgba(251, 146, 60, ${(rayBaseAlpha * 0.45).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, maxR * 0.98, ang, nextAng);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 2. Heart & Mind Connecting Mantra Particles (Breath In = Inward peace/Ram energy; Breath Out = Releasing stress outward)
+      const particleCount = 32;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < particleCount; i++) {
+        const seed = i * 1.6180339;
+        const speed = 0.22 + (i % 5) * 0.04;
+        const t = ((simSec * speed + seed) % 1 + 1) % 1;
+
+        let radius;
+        let alpha;
+        let angle;
+        if (isDeep) {
+          radius = maxR * (0.68 + 0.28 * ((i * 0.37) % 1));
+          alpha = 0.28 + 0.32 * Math.sin(simSec * 1.4 + seed);
+          angle = seed * 3.1 + simSec * 0.12;
+        } else if (isInhale) {
+          radius = maxR * (0.98 - t * 0.42);
+          alpha = Math.sin(t * Math.PI) * 0.85;
+          angle = seed * 4.2 + t * 1.1 + simSec * 0.25;
+        } else {
+          radius = maxR * (0.56 + t * 0.44);
+          alpha = Math.sin(t * Math.PI) * 0.78;
+          angle = seed * 4.2 - t * 0.9 - simSec * 0.18;
+        }
+
+        const px = cx + Math.cos(angle) * radius;
+        const py = cy + Math.sin(angle) * radius;
+        const dotR = 1.4 + (i % 3) * 0.9;
+
+        const glowGrad = ctx.createRadialGradient(px, py, 0, px, py, dotR * 4.2);
+        const rgb = isInhale || isDeep ? '254, 240, 138' : '253, 186, 116';
+        glowGrad.addColorStop(0, `rgba(${rgb}, ${Math.max(0, alpha).toFixed(3)})`);
+        glowGrad.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = glowGrad;
+        ctx.beginPath();
+        ctx.arc(px, py, dotR * 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (i % 8 === 0 && alpha > 0.25) {
+          ctx.fillStyle = `rgba(${rgb}, ${(alpha * 0.88).toFixed(3)})`;
+          ctx.font = `700 ${Math.round(w * 0.032)}px 'Noto Sans Devanagari', serif`;
+          ctx.fillText(isInhale || isDeep ? 'राम' : 'जय सिया राम', px, py);
+        }
+      }
+
+      // 3. Soft Retina Anti-Aliased Outward Breath Wave Rings during Exhale
+      if (!isInhale && !isDeep) {
+        for (let r = 0; r < 2; r++) {
+          const rp = (phaseProgress + r * 0.5) % 1;
+          const waveRad = maxR * (0.64 + rp * 0.35);
+          const waveAlpha = Math.sin(rp * Math.PI) * 0.42;
+          ctx.strokeStyle = `rgba(251, 146, 60, ${Math.max(0, waveAlpha).toFixed(3)})`;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.arc(cx, cy, waveRad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
     }
 
     function updateDhyanaGuidedVisuals(elapsedSec) {
@@ -2223,107 +2342,72 @@
         progBar.style.width = `${pct.toFixed(1)}%`;
       }
 
-      // Auto-show guide before starting; fold cleanly away once meditation begins
+      // Auto-show guide at start; fold away once meditation starts (user toggle still works anytime)
       if (guide) {
         if (!isRunning && elapsedSec === 0) {
-          if (!dhyanaGuideDismissed) {
-            guide.classList.remove('hidden');
-            if (guideLbl) guideLbl.textContent = 'Hide Guide';
-          }
-        } else if (isRunning && !dhyanaGuideDismissed) {
+          dhyanaAutoCollapsed = false;
+        } else if (isRunning && !dhyanaAutoCollapsed) {
           guide.classList.add('hidden');
-          dhyanaGuideDismissed = true;
+          dhyanaAutoCollapsed = true;
           if (guideLbl) guideLbl.textContent = 'Meditation Guide';
         }
       }
 
-      // Idle meditative presence before timer starts
-      if (!isRunning && elapsedSec === 0) {
-        orb.classList.add('dhyana-idle-breathe');
-        if (aura) aura.classList.add('dhyana-idle-breathe');
-        if (inhaleRing) {
-          inhaleRing.classList.add('dhyana-mandala-ring');
-          inhaleRing.style.transform = '';
-          inhaleRing.style.opacity = '0.78';
-        }
-        if (exhaleRing) {
-          exhaleRing.style.opacity = '0';
-          exhaleRing.style.transform = 'scale(0.84)';
-        }
-        if (wave1) {
-          wave1.classList.add('dhyana-idle-wave');
-          wave1.style.opacity = '';
-          wave1.style.transform = '';
-        }
-        if (wave2) wave2.style.opacity = '0';
-        if (wave3) wave3.style.opacity = '0';
-        orb.style.transform = '';
-        orb.style.filter = '';
-        orb.style.boxShadow = '';
-        if (img) img.style.filter = '';
-        if (lotus) lotus.style.transform = '';
-        return;
-      }
+      const simSec = isRunning ? elapsedSec : (performance.now() / 1000);
+      const isActiveDeep = isRunning && elapsedSec >= DHYANA_PRANAYAMA_TOTAL_SEC;
 
-      orb.classList.remove('dhyana-idle-breathe');
-      if (aura) aura.classList.remove('dhyana-idle-breathe');
-      if (inhaleRing) inhaleRing.classList.remove('dhyana-mandala-ring');
-      if (wave1) wave1.classList.remove('dhyana-idle-wave');
-
-      if (elapsedSec < DHYANA_PRANAYAMA_TOTAL_SEC) {
-        const cycleIdx = Math.floor(elapsedSec / DHYANA_CYCLE_SEC) + 1;
-        const withinCycle = elapsedSec % DHYANA_CYCLE_SEC;
+      if (!isActiveDeep) {
+        const effectiveSec = isRunning ? elapsedSec : simSec;
+        const cycleIdx = Math.floor(effectiveSec / DHYANA_CYCLE_SEC) + 1;
+        const withinCycle = effectiveSec % DHYANA_CYCLE_SEC;
         const isInhale = withinCycle < DHYANA_INHALE_SEC;
         const phaseElapsed = isInhale ? withinCycle : (withinCycle - DHYANA_INHALE_SEC);
 
         const progress = Math.min(1, Math.max(0, phaseElapsed / 9));
         const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
 
-        // Smooth optical focus: Hanuman Ji gently sharpens forward on Breath In, settles peacefully on Breath Out
+        // Crystal-sharp HD 4K Hanuman Ji (0px blur always) gliding smoothly into luminous focus
         const focusLvl = isInhale ? eased : (1 - eased);
-        const orbScale = 0.92 + 0.15 * focusLvl;
-        const blurPx = (1 - focusLvl) * 1.1;
-        const brightVal = 0.91 + 0.19 * focusLvl;
-        const satVal = 0.98 + 0.16 * focusLvl;
-        const haloSpread = Math.round(34 + 48 * focusLvl);
+        const orbScale = 0.96 + 0.085 * focusLvl;
+        const brightVal = 0.98 + 0.11 * focusLvl;
+        const satVal = 1.04 + 0.12 * focusLvl;
+        const haloSpread = Math.round(44 + 46 * focusLvl);
 
         orb.style.transform = `scale(${orbScale.toFixed(3)})`;
-        orb.style.boxShadow = `0 0 ${haloSpread}px rgba(250, 204, 21, ${(0.24 + 0.34 * focusLvl).toFixed(2)}), inset 0 0 28px rgba(251, 146, 60, ${(0.12 + 0.18 * focusLvl).toFixed(2)})`;
+        orb.style.boxShadow = `0 0 ${haloSpread}px rgba(250, 204, 21, ${(0.32 + 0.34 * focusLvl).toFixed(2)}), inset 0 0 28px rgba(251, 146, 60, ${(0.12 + 0.18 * focusLvl).toFixed(2)})`;
         if (img) {
-          img.style.filter = `blur(${blurPx.toFixed(2)}px) brightness(${brightVal.toFixed(2)}) saturate(${satVal.toFixed(2)})`;
+          img.style.filter = `contrast(1.04) brightness(${brightVal.toFixed(2)}) saturate(${satVal.toFixed(2)})`;
         }
         if (aura) {
-          aura.style.transform = `scale(${(0.92 + 0.20 * focusLvl).toFixed(3)})`;
-          aura.style.opacity = (0.48 + 0.46 * focusLvl).toFixed(2);
+          aura.style.transform = `scale(${(0.95 + 0.16 * focusLvl).toFixed(3)})`;
+          aura.style.opacity = (0.55 + 0.42 * focusLvl).toFixed(2);
         }
         if (lotus) {
-          lotus.style.transform = `scale(${(0.90 + 0.14 * focusLvl).toFixed(3)}) rotate(${(-elapsedSec * 7).toFixed(1)}deg)`;
+          lotus.style.transform = `scale(${(0.94 + 0.10 * focusLvl).toFixed(3)}) rotate(${(-effectiveSec * 6).toFixed(1)}deg)`;
         }
 
-        // Continuous seamless rotation tied to total elapsedSec (zero jitter between cycles!)
-        const continuousRamRot = (elapsedSec * 20) % 360;
-        const continuousExhaleRot = (-elapsedSec * 14) % 360;
+        renderDhyanaHdCanvas(effectiveSec, isInhale, progress, focusLvl, false);
 
-        // Smooth organic crossfade envelopes
+        const continuousRamRot = (effectiveSec * 18) % 360;
+        const continuousExhaleRot = (-effectiveSec * 12) % 360;
         const inhaleWeight = isInhale ? Math.sin(Math.min(1, progress * 1.15) * Math.PI * 0.5) : Math.max(0, 1 - progress * 1.4);
         const exhaleWeight = !isInhale ? Math.sin(progress * Math.PI) : 0;
 
         if (inhaleRing) {
-          const ramScale = 0.88 + 0.14 * focusLvl;
-          const ramOpacity = 0.16 + 0.82 * inhaleWeight;
+          const ramScale = 0.93 + 0.09 * focusLvl;
+          const ramOpacity = 0.24 + 0.74 * inhaleWeight;
           inhaleRing.style.transform = `scale(${ramScale.toFixed(3)}) rotate(${continuousRamRot.toFixed(1)}deg)`;
           inhaleRing.style.opacity = ramOpacity.toFixed(2);
         }
 
         if (exhaleRing) {
           const outProgress = isInhale ? 0 : progress;
-          const outScale = 0.82 + 0.30 * Math.pow(outProgress, 0.72);
-          const outOp = isInhale ? 0 : Math.pow(Math.sin(outProgress * Math.PI), 0.7) * 0.96;
+          const outScale = 0.88 + 0.21 * Math.pow(outProgress, 0.72);
+          const outOp = isInhale ? 0 : Math.pow(Math.sin(outProgress * Math.PI), 0.7) * 0.95;
           exhaleRing.style.transform = `scale(${outScale.toFixed(3)}) rotate(${continuousExhaleRot.toFixed(1)}deg)`;
           exhaleRing.style.opacity = Math.max(0, outOp).toFixed(2);
         }
 
-        // 3 smooth staggered Breath-Out Prana waves
         const setWave = (el, offset) => {
           if (!el) return;
           if (isInhale) {
@@ -2331,8 +2415,8 @@
             return;
           }
           const wp = (progress + offset) % 1;
-          const wScale = 0.76 + 0.44 * wp;
-          const wOp = Math.sin(wp * Math.PI) * 0.65 * Math.min(1, exhaleWeight * 1.4);
+          const wScale = 0.82 + 0.36 * wp;
+          const wOp = Math.sin(wp * Math.PI) * 0.62 * Math.min(1, exhaleWeight * 1.4);
           el.style.transform = `scale(${wScale.toFixed(3)})`;
           el.style.opacity = Math.max(0, wOp).toFixed(2);
         };
@@ -2340,34 +2424,37 @@
         setWave(wave2, 0.33);
         setWave(wave3, 0.66);
 
-        const phaseKey = `${cycleIdx}-${isInhale ? 'in' : 'out'}`;
-        if (dhyanaLastPhaseKey && dhyanaLastPhaseKey !== phaseKey) {
-          playTempleBellChime(true);
-          triggerHapticPulse([45, 40, 45]);
+        if (isRunning) {
+          const phaseKey = `${cycleIdx}-${isInhale ? 'in' : 'out'}`;
+          if (dhyanaLastPhaseKey && dhyanaLastPhaseKey !== phaseKey) {
+            playTempleBellChime(true);
+            triggerHapticPulse([45, 40, 45]);
+          }
+          dhyanaLastPhaseKey = phaseKey;
         }
-        dhyanaLastPhaseKey = phaseKey;
       } else {
-        // Stage 2 (11m -> 30m): Deep Silent Ram Tattva Focus (crystal clear image + serene golden glow)
         const deepElapsed = elapsedSec - DHYANA_PRANAYAMA_TOTAL_SEC;
         const deepRemaining = Math.max(0, DHYANA_DEEP_MED_SEC - deepElapsed);
 
-        const gentleWave = 1.00 + 0.04 * Math.sin(deepElapsed * 0.55);
+        const gentleWave = 1.00 + 0.03 * Math.sin(deepElapsed * 0.55);
         orb.style.transform = `scale(${gentleWave.toFixed(3)})`;
-        orb.style.boxShadow = '0 0 64px rgba(250, 204, 21, 0.45), inset 0 0 32px rgba(251, 146, 60, 0.22)';
-        if (img) img.style.filter = 'blur(0px) brightness(1.06) saturate(1.1)';
+        orb.style.boxShadow = '0 0 72px rgba(250, 204, 21, 0.48), inset 0 0 32px rgba(251, 146, 60, 0.22)';
+        if (img) img.style.filter = 'contrast(1.04) brightness(1.06) saturate(1.1)';
         if (aura) {
-          aura.style.transform = `scale(${(gentleWave * 1.06).toFixed(3)})`;
-          aura.style.opacity = '0.85';
+          aura.style.transform = `scale(${(gentleWave * 1.05).toFixed(3)})`;
+          aura.style.opacity = '0.88';
         }
         if (lotus) {
-          lotus.style.transform = `rotate(${(-deepElapsed * 5).toFixed(1)}deg)`;
+          lotus.style.transform = `rotate(${(-deepElapsed * 4).toFixed(1)}deg)`;
         }
+        renderDhyanaHdCanvas(deepElapsed, true, 0.5, 0.8, true);
+
         if (inhaleRing) {
-          inhaleRing.style.transform = `scale(0.98) rotate(${(deepElapsed * 9).toFixed(1)}deg)`;
-          inhaleRing.style.opacity = '0.42';
+          inhaleRing.style.transform = `scale(0.99) rotate(${(deepElapsed * 9).toFixed(1)}deg)`;
+          inhaleRing.style.opacity = '0.45';
         }
         if (exhaleRing) {
-          exhaleRing.style.transform = `scale(1.04) rotate(${(-deepElapsed * 7).toFixed(1)}deg)`;
+          exhaleRing.style.transform = `scale(1.03) rotate(${(-deepElapsed * 6).toFixed(1)}deg)`;
           exhaleRing.style.opacity = '0.32';
         }
         if (wave1) wave1.style.opacity = '0';
@@ -2424,7 +2511,7 @@
         sessionStartEpochMs = null;
         clearInterval(timerInterval);
         timerInterval = null;
-        stopDhyanaAnimationLoop();
+        if (currentMode !== 'meditation_only') stopDhyanaAnimationLoop();
         stopSacredMusicEngine();
         releaseScreenWakeLock();
         updateTimerControlsUI();
@@ -2578,13 +2665,18 @@
       lastAutoJaapVibeCount = 0;
       activeLiveSessionId = null;
       dhyanaLastPhaseKey = '';
-      dhyanaGuideDismissed = false;
+      dhyanaAutoCollapsed = false;
+      const introGuideEl = document.getElementById('dhyana-intro-guide');
+      const guideLblEl = document.getElementById('dhyana-guide-btn-lbl');
+      if (introGuideEl) introGuideEl.classList.remove('hidden');
+      if (guideLblEl) guideLblEl.textContent = 'Hide Guide';
 
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
-      stopDhyanaAnimationLoop();
+      if (currentMode === 'meditation_only') startDhyanaAnimationLoop();
+      else stopDhyanaAnimationLoop();
       stopSacredMusicEngine();
       releaseScreenWakeLock();
       clearActiveTimerSnapshot();
