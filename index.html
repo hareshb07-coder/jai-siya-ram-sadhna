@@ -618,11 +618,11 @@
         <!-- Stage & Cycle Strip + Guide Toggle -->
         <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs relative z-10 mb-3">
           <span id="dhyana-stage-badge" class="px-2.5 sm:px-3 py-1 rounded-full bg-dhyana-400/15 border border-dhyana-400/30 text-dhyana-400 font-semibold tracking-wide">
-            Stage 1 of 2 • Pranayama (11 Times)
+            Stage 1 of 2 • Pranayama (22 Times)
           </span>
           <div class="flex items-center gap-1.5">
             <span id="dhyana-cycle-counter" class="font-mono px-2.5 sm:px-3 py-1 rounded-full bg-gold-500/10 border border-gold-400/25 text-gold-300 font-semibold">
-              Cycle 1 / 11 • 03:18
+              Cycle 1 / 22 • 06:36
             </span>
             <button id="btn-dhyana-guide-toggle" type="button" onclick="toggleDhyanaGuideCard()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-gold-400/25 text-[10px] font-semibold text-sandalwood-200 transition">
               <span id="dhyana-guide-btn-lbl">Hide Guide</span>
@@ -1403,14 +1403,14 @@
     let customJaapAudioUrl = null;
     let customJaapAudioName = '';
 
-    // Dhyana Pranayama (11 times: 9s Breath In + 9s Breath Out = 198s) + Deep Meditation = 30m 00s Total Video Meditation
+    // Dhyana Pranayama (22 times = 11 + 11: 9s Breath In + 9s Breath Out = 396s / 06:36) + Deep Meditation = 30m 00s Total Video Meditation
     const DHYANA_INHALE_SEC = 9;
     const DHYANA_EXHALE_SEC = 9;
     const DHYANA_CYCLE_SEC = 18;
-    const DHYANA_CYCLES = 11;
-    const DHYANA_PRANAYAMA_TOTAL_SEC = DHYANA_CYCLES * DHYANA_CYCLE_SEC; // 198s (11 times)
+    const DHYANA_CYCLES = 22;
+    const DHYANA_PRANAYAMA_TOTAL_SEC = DHYANA_CYCLES * DHYANA_CYCLE_SEC; // 396s (22 times)
     const DHYANA_FULL_GUIDED_SEC = 30 * 60; // 1800s (30m 00s full video session)
-    const DHYANA_DEEP_MED_SEC = DHYANA_FULL_GUIDED_SEC - DHYANA_PRANAYAMA_TOTAL_SEC; // 1602s (26m 42s)
+    const DHYANA_DEEP_MED_SEC = DHYANA_FULL_GUIDED_SEC - DHYANA_PRANAYAMA_TOTAL_SEC; // 1404s (23m 24s)
     let dhyanaAnimFrame = null;
     let dhyanaLastPhaseKey = '';
 
@@ -2192,7 +2192,7 @@
 
       if (!isRunning && elapsedSec === 0) {
         if (stageBadge) stageBadge.textContent = `Stage 1 of 2 • Pranayama (${DHYANA_CYCLES} Times)`;
-        if (cycleCounter) cycleCounter.textContent = `Cycle 1 / ${DHYANA_CYCLES} • 03:18`;
+        if (cycleCounter) cycleCounter.textContent = `Cycle 1 / ${DHYANA_CYCLES} • ${padZero(Math.floor(DHYANA_PRANAYAMA_TOTAL_SEC / 60))}:${padZero(DHYANA_PRANAYAMA_TOTAL_SEC % 60)}`;
         if (secEl) secEl.textContent = '9s';
         if (phaseLbl) {
           phaseLbl.textContent = 'BREATH IN';
@@ -2245,7 +2245,7 @@
         const dSecs = Math.floor(deepRemaining % 60);
 
         if (stageBadge) stageBadge.textContent = 'Stage 2 of 2 • Deep Meditation (All Music OFF)';
-        if (cycleCounter) cycleCounter.textContent = '11 / 11 Done • Silent Video';
+        if (cycleCounter) cycleCounter.textContent = `${DHYANA_CYCLES} / ${DHYANA_CYCLES} Done • Silent Video`;
         if (secEl) secEl.textContent = `${padZero(dMins)}:${padZero(dSecs)}`;
         if (phaseLbl) {
           phaseLbl.textContent = 'DEEP DHYANA';
@@ -2260,7 +2260,7 @@
           playTempleBellChime(false);
           triggerHapticPulse([80, 60, 80, 60, 120]);
           speakDeepDhyanaHindiGuidance('start');
-          showToast('11-Round Pranayama complete! All music stopped for Deep Meditation...', 'info');
+          showToast(`${DHYANA_CYCLES}-Round Pranayama complete! All music stopped for Deep Meditation...`, 'info');
         }
 
         if (isRunning && deepRemaining === 0 && dhyanaLastPhaseKey !== 'deep_done') {
@@ -2624,7 +2624,7 @@
         }
       }
       if (next && currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) {
-        showToast('Dhyana Music ON for 11 breath rounds (silent in Deep Meditation).', 'info');
+        showToast(`Dhyana Music ON for ${DHYANA_CYCLES} breath rounds (silent in Deep Meditation).`, 'info');
         return;
       }
       showToast(next ? `Apple Music (${APPLE_MUSIC_PLAYLIST_NAME}): ON` : 'Dhyana Music: OFF', next ? 'success' : 'info');
@@ -2711,7 +2711,7 @@
         const hiVoice = voices.find(v => /^hi[-_]?IN/i.test(v.lang)) || voices.find(v => /^hi/i.test(v.lang)) || voices.find(v => /^en[-_]?IN/i.test(v.lang)) || voices[0] || null;
         const msg = phase === 'complete'
           ? 'गहरा ध्यान पूर्ण हुआ। जय सिया राम।'
-          : 'ग्यारह बार प्राणायाम पूर्ण हुआ। अब उन्नीस मिनट गहरे ध्यान के लिए सभी संगीत बंद है। अपनी आँखें बंद रखें, मन को शांत करें, और राम तत्व की दिव्य ऊर्जा को अनुभव करें। जय सिया राम।';
+          : 'बाईस बार प्राणायाम पूर्ण हुआ। अब गहरे ध्यान के लिए सभी संगीत बंद है। अपनी आँखें बंद रखें, मन को शांत करें, और राम तत्व की दिव्य ऊर्जा को अनुभव करें। जय सिया राम।';
         const utter = new SpeechSynthesisUtterance(msg);
         if (hiVoice) {
           utter.voice = hiVoice;
