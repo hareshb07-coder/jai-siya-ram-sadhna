@@ -670,16 +670,22 @@
           </div>
         </div>
 
-        <!-- Dhyana Music Control (Apple Music during Pranayama; Stops in Deep Meditation) -->
+        <!-- Dhyana Music Control (Apple Music or YouTube Playlist during Pranayama; Stops in Deep Meditation) -->
         <div class="mt-3.5 pt-3 border-t border-white/10 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="inline-flex items-center gap-1.5 text-sandalwood-300 min-w-0">
+          <span class="inline-flex items-center gap-1.5 text-sandalwood-300 min-w-0 flex-1">
             <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400 flex-shrink-0"></i>
             <strong id="dhyana-music-track-name" class="text-gold-300 truncate">Apple Music • MEDITATION SIT RAM</strong>
           </span>
-          <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/15 border border-dhyana-400/35 text-dhyana-400 font-bold text-[11px] transition active:scale-95 flex-shrink-0">
-            <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
-            <span id="dhyana-music-status-label">Music: ON</span>
-          </button>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <div class="inline-flex rounded-full bg-black/40 border border-gold-400/25 p-0.5 text-[10px]">
+              <button id="btn-dhyana-src-apple" type="button" onclick="setSacredMusicSource('apple')" class="px-2 py-0.5 rounded-full font-bold bg-gold-400 text-temple-950 transition">Apple</button>
+              <button id="btn-dhyana-src-youtube" type="button" onclick="setSacredMusicSource('youtube')" class="px-2 py-0.5 rounded-full font-semibold text-sandalwood-300 hover:text-gold-300 transition">YouTube</button>
+            </div>
+            <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/15 border border-dhyana-400/35 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
+              <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
+              <span id="dhyana-music-status-label">Music: ON</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -755,7 +761,7 @@
         </button>
       </div>
 
-      <!-- Apple Music MEDITATION SIT RAM Embed Player (Shown when Music is ON) -->
+      <!-- Unified MEDITATION SIT RAM Playlist Dock (Apple Music OR YouTube Playlist) -->
       <div id="apple-music-panel" class="hidden mt-3 p-3 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -763,14 +769,31 @@
             <i data-lucide="music" class="w-3.5 h-3.5 text-gold-300 flex-shrink-0"></i>
             <span id="apple-track-title" class="text-xs font-bold text-gold-300 truncate">Apple Music • MEDITATION SIT RAM</span>
           </div>
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            <a href="https://music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition">Open App</a>
-            <button id="btn-apple-collapse" type="button" onclick="toggleAppleMusicCollapse()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-sandalwood-200 transition">Hide</button>
+          <div class="flex flex-wrap items-center gap-1.5 flex-shrink-0">
+            <div class="inline-flex rounded-lg bg-black/50 border border-gold-500/25 p-0.5 text-[10px]">
+              <button id="btn-src-apple" type="button" onclick="setSacredMusicSource('apple')" class="px-2 py-0.5 rounded-md font-bold bg-gold-400 text-temple-950 transition">Apple</button>
+              <button id="btn-src-youtube" type="button" onclick="setSacredMusicSource('youtube')" class="px-2 py-0.5 rounded-md font-semibold text-sandalwood-300 hover:text-gold-300 transition">YouTube</button>
+            </div>
+            <!-- Apple-specific bar buttons -->
+            <div id="apple-controls-row" class="flex items-center gap-1.5">
+              <a href="https://music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition">Open App</a>
+              <button id="btn-apple-collapse" type="button" onclick="toggleAppleMusicCollapse()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-sandalwood-200 transition">Hide</button>
+            </div>
+            <!-- YouTube-specific bar buttons -->
+            <div id="yt-controls-row" class="hidden flex items-center gap-1.5">
+              <button type="button" onclick="retryYtAudioPlay()" class="px-2 py-1 rounded-lg bg-saffron-500/15 hover:bg-saffron-500/25 border border-saffron-500/35 text-[10px] font-bold text-saffron-300 transition" title="Play / Resume YouTube Audio">Play</button>
+              <button type="button" onclick="playNextShuffledTrack()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition" title="Next Shuffled Track">Next</button>
+              <button id="btn-yt-mini-toggle" type="button" onclick="toggleYtMiniPlayer()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-sandalwood-200 transition" title="Show/Hide YouTube Mini Player">Player</button>
+            </div>
             <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
           </div>
         </div>
         <div id="apple-music-iframe-wrap" class="w-full overflow-hidden rounded-xl border border-gold-500/20 bg-black/50">
           <iframe id="apple-music-iframe" title="Apple Music - MEDITATION SIT RAM" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" class="w-full h-[380px] sm:h-[420px] block mx-auto" style="max-width: 660px; overflow: hidden; border-radius: 10px; background: transparent;"></iframe>
+        </div>
+        <!-- YouTube Playlist Container (Hidden Off-Screen by Default when YouTube Selected; Toggleable via Player) -->
+        <div id="yt-sacred-player-wrap" aria-hidden="true" class="no-print fixed -left-[9999px] top-0 w-[220px] h-[220px] opacity-0 pointer-events-none overflow-hidden">
+          <iframe id="yt-sacred-music-iframe" tabindex="-1" class="w-full h-full" title="YouTube - MEDITATION SIT RAM" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </div>
 
@@ -1175,22 +1198,26 @@
           <input id="setting-med-goal-slider" type="range" min="10" max="480" step="5" value="360" oninput="document.getElementById('setting-med-goal-val').textContent = this.value" class="w-full" />
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2">
+        <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-gold-300">Sacred Playlist Music (Apple Music / MP3)</span>
+            <span class="text-xs font-bold text-gold-300">Sacred Playlist Music (Apple / YouTube / MP3)</span>
             <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">Apple Music: MEDITATION SIT RAM</span>
           </div>
           <p class="text-[11px] text-sandalwood-300 leading-relaxed">
-            Plays your <strong>MEDITATION SIT RAM</strong> Apple Music playlist (6 tracks, ad-free with Apple Music — stops automatically in Deep Meditation), or pick an MP3/M4A file saved on your phone.
+            Choose between <strong>Apple Music</strong> (6 tracks) or <strong>YouTube Playlist</strong> (9 tracks shuffled) for <strong>MEDITATION SIT RAM</strong> — or pick an offline MP3/M4A file. Music stops automatically in Deep Meditation.
           </p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-settings-src-apple" type="button" onclick="setSacredMusicSource('apple')" class="px-2.5 py-1.5 rounded-xl bg-gold-400 text-temple-950 text-[11px] font-bold transition">Apple Music</button>
+            <button id="btn-settings-src-youtube" type="button" onclick="setSacredMusicSource('youtube')" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[11px] font-semibold text-sandalwood-200 transition">YouTube Playlist</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-saffron-500/40 text-xs font-bold text-gold-300 cursor-pointer transition">
               <i data-lucide="music" class="w-3.5 h-3.5"></i>
               <span>Choose Audio File</span>
               <input type="file" accept="audio/*" onchange="handleCustomJaapAudioUpload(event)" class="hidden" />
             </label>
             <button id="btn-clear-custom-audio" type="button" onclick="clearCustomJaapAudio()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-sandalwood-300 transition">
-              <span>Use Apple Music Playlist</span>
+              <span>Use Playlist Instead</span>
             </button>
           </div>
         </div>
@@ -1342,6 +1369,7 @@
       bellEnabled: true,
       musicEnabled: false,
       dhyanaMusicEnabled: true,
+      musicSource: 'apple',
       vibrationEnabled: true,
       darkMode: true,
       readingFontSize: 16
@@ -1392,10 +1420,30 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Apple Music Playlist (MEDITATION SIT RAM) & Custom Audio Engine State
+    // Apple Music & Shuffled YouTube Playlist (MEDITATION SIT RAM) State
     const APPLE_MUSIC_PLAYLIST_URL = 'https://music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz';
     const APPLE_MUSIC_EMBED_URL = 'https://embed.music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz?theme=dark';
     const APPLE_MUSIC_PLAYLIST_NAME = 'MEDITATION SIT RAM';
+    const YT_RAM_PLAYLIST_ID = 'PLFI6OwcLGNvs';
+    const YT_PLAYLIST_TRACKS = [
+      { id: 'SIT1hxgoeG4', title: 'Shri Ram Naam Jaap (Mystical & Meditative)' },
+      { id: 'xURhMzeLGhc', title: 'Vijay Mantra | Shree Ram Jai Ram Sita Ram (35 Mins)' },
+      { id: '1XoIYoPAR9k', title: 'Sita Ram Sita Ram | Peaceful Ram Dhun (108 Times)' },
+      { id: 'PYZQGztPt7U', title: 'Neeb Karori Baba Chanting Ram Ram Kirtan' },
+      { id: 'A45VErCakxo', title: 'Baba Hanuman' },
+      { id: 'Ir3AqCTe-6c', title: 'Sita Ram — Radhika Das (LIVE Kirtan)' },
+      { id: 'lGjfLg4QzrY', title: 'Shree Ram Stuti (Diwali & Ram Navami Bhajan)' },
+      { id: 'YYa6Wun2lbQ', title: 'Shrimad Ramayan - Shri Ram Chandra (Short)' },
+      { id: 'ycC0UIDAJX4', title: 'Jai Hanumant - Lord Hanuman Bhajan' }
+    ];
+    let ytShuffledOrder = [];
+    let ytCurrentTrackIdx = 0;
+    let ytMiniPlayerOpen = false;
+    let ytPlayer = null;
+    let ytPlayerReady = false;
+    let ytInitStarted = false;
+    let ytEmbedFailed = false;
+    let pendingYtPlay = false;
     let applePlayerCollapsed = false;
     let ramChantTimer = null;
     let isAmbientPlaying = false;
@@ -2490,8 +2538,12 @@
     }
 
     // ---------------------------------------------------------
-    // APPLE MUSIC (MEDITATION SIT RAM), VIBRATION & TEMPLE BELL
+    // APPLE MUSIC & YOUTUBE PLAYLIST ENGINE, VIBRATION & BELL
     // ---------------------------------------------------------
+    function getActiveMusicSource() {
+      return settings.musicSource === 'youtube' ? 'youtube' : 'apple';
+    }
+
     function ensureAppleMusicLoaded() {
       const iframe = document.getElementById('apple-music-iframe');
       if (!iframe) return;
@@ -2518,17 +2570,275 @@
       if (btn) btn.textContent = applePlayerCollapsed ? 'Show' : 'Hide';
     }
 
+    function pickNextShuffledTrackIdx() {
+      if (!ytShuffledOrder.length) {
+        const indices = YT_PLAYLIST_TRACKS.map((_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        if (indices.length > 1 && indices[0] === ytCurrentTrackIdx) {
+          const swap = indices[indices.length - 1];
+          indices[indices.length - 1] = indices[0];
+          indices[0] = swap;
+        }
+        ytShuffledOrder = indices;
+      }
+      ytCurrentTrackIdx = ytShuffledOrder.shift();
+      return ytCurrentTrackIdx;
+    }
+
+    function syncTrackTitleDisplay(trackTitle) {
+      if (getActiveMusicSource() !== 'youtube') return;
+      const label = `YouTube • ${trackTitle || APPLE_MUSIC_PLAYLIST_NAME}`;
+      setText('apple-track-title', label);
+      setText('dhyana-music-track-name', label);
+    }
+
+    function applyYtMiniPlayerVisibility() {
+      const wrap = document.getElementById('yt-sacred-player-wrap');
+      const btn = document.getElementById('btn-yt-mini-toggle');
+      if (!wrap) return;
+      if (ytMiniPlayerOpen) {
+        wrap.setAttribute('aria-hidden', 'false');
+        wrap.className = 'no-print relative z-10 mt-2.5 w-full max-w-[340px] mx-auto aspect-video rounded-xl overflow-hidden border border-gold-400/35 shadow-lg bg-black';
+        if (btn) btn.textContent = 'Hide';
+      } else {
+        wrap.setAttribute('aria-hidden', 'true');
+        wrap.className = 'no-print fixed -left-[9999px] top-0 w-[220px] h-[220px] opacity-0 pointer-events-none overflow-hidden';
+        if (btn) btn.textContent = 'Player';
+      }
+    }
+
+    function toggleYtMiniPlayer() {
+      ytMiniPlayerOpen = !ytMiniPlayerOpen;
+      applyYtMiniPlayerVisibility();
+    }
+
+    function initYouTubeMusicPlayer() {
+      if (ytInitStarted) return;
+      const iframe = document.getElementById('yt-sacred-music-iframe');
+      if (!iframe) return;
+      ytInitStarted = true;
+      const startIdx = pickNextShuffledTrackIdx();
+      const startTrack = YT_PLAYLIST_TRACKS[startIdx];
+      syncTrackTitleDisplay(startTrack.title);
+
+      const originParam = window.location.protocol.startsWith('http')
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
+      iframe.src = `https://www.youtube.com/embed/${startTrack.id}?list=${YT_RAM_PLAYLIST_ID}&enablejsapi=1&playsinline=1&loop=1&rel=0${originParam}`;
+
+      if (!window.YT || !window.YT.Player) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      } else {
+        createYTPlayerInstance();
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (ytInitStarted) createYTPlayerInstance();
+    };
+
+    function playTrackByObj(track) {
+      if (!ytPlayerReady || !ytPlayer || !track) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
+        if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
+        syncTrackTitleDisplay(track.title);
+        const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
+        const playlistPos = Array.isArray(list) ? list.indexOf(track.id) : -1;
+        if (playlistPos >= 0 && typeof ytPlayer.playVideoAt === 'function') {
+          ytPlayer.playVideoAt(playlistPos);
+        } else if (typeof ytPlayer.loadVideoById === 'function') {
+          ytPlayer.loadVideoById({ videoId: track.id });
+        } else if (typeof ytPlayer.playVideo === 'function') {
+          ytPlayer.playVideo();
+        }
+      } catch (e) {}
+    }
+
+    function playRandomShuffledTrack() {
+      if (!ytPlayerReady || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
+        if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
+        const state = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+        const currentTrack = YT_PLAYLIST_TRACKS[ytCurrentTrackIdx];
+        if ((state === -1 || state === 5) && typeof ytPlayer.playVideo === 'function') {
+          if (currentTrack) syncTrackTitleDisplay(currentTrack.title);
+          ytPlayer.playVideo();
+          return;
+        }
+        const nextIdx = pickNextShuffledTrackIdx();
+        playTrackByObj(YT_PLAYLIST_TRACKS[nextIdx]);
+      } catch (e) {}
+    }
+
+    function createYTPlayerInstance() {
+      if (ytPlayer || !window.YT || !window.YT.Player) return;
+      try {
+        ytPlayer = new window.YT.Player('yt-sacred-music-iframe', {
+          events: {
+            onReady: () => {
+              ytPlayerReady = true;
+              try {
+                if (typeof ytPlayer.setShuffle === 'function') ytPlayer.setShuffle(true);
+                if (typeof ytPlayer.setLoop === 'function') ytPlayer.setLoop(true);
+              } catch (e) {}
+              const wantsPlay = isRunning ? shouldPlayMusicNow() : (currentMode === 'meditation_only' ? settings.dhyanaMusicEnabled !== false : settings.musicEnabled);
+              if (pendingYtPlay && wantsPlay && getActiveMusicSource() === 'youtube' && !customJaapAudioUrl) {
+                pendingYtPlay = false;
+                playRandomShuffledTrack();
+              }
+            },
+            onStateChange: (e) => {
+              if (!e) return;
+              if (e.data === 1 && typeof ytPlayer.getVideoData === 'function') {
+                try {
+                  const data = ytPlayer.getVideoData();
+                  if (data && data.video_id) {
+                    const matchedIdx = YT_PLAYLIST_TRACKS.findIndex(t => t.id === data.video_id);
+                    if (matchedIdx >= 0) {
+                      ytCurrentTrackIdx = matchedIdx;
+                      syncTrackTitleDisplay(data.title || YT_PLAYLIST_TRACKS[matchedIdx].title);
+                    } else if (data.title) {
+                      syncTrackTitleDisplay(data.title);
+                    }
+                  }
+                } catch (err) {}
+              } else if (e.data === 0 && isAmbientPlaying && getActiveMusicSource() === 'youtube' && !customJaapAudioUrl) {
+                const nextIdx = pickNextShuffledTrackIdx();
+                playTrackByObj(YT_PLAYLIST_TRACKS[nextIdx]);
+              }
+            },
+            onError: () => {
+              if (isAmbientPlaying && getActiveMusicSource() === 'youtube' && !customJaapAudioUrl && ytShuffledOrder.length > 0) {
+                const fallbackIdx = pickNextShuffledTrackIdx();
+                playTrackByObj(YT_PLAYLIST_TRACKS[fallbackIdx]);
+                return;
+              }
+              ytEmbedFailed = true;
+              if (isAmbientPlaying && getActiveMusicSource() === 'youtube' && !customJaapAudioUrl) {
+                showToast('YouTube embed blocked — using Apple Music or voice chant.', 'info');
+                speakRamChantCycle();
+              }
+            }
+          }
+        });
+      } catch (e) {}
+    }
+
+    function retryYtAudioPlay() {
+      if (customJaapAudioUrl && customJaapAudioPlayer) {
+        customJaapAudioPlayer.play().catch(() => {});
+        return;
+      }
+      initYouTubeMusicPlayer();
+      if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
+        playRandomShuffledTrack();
+        showToast(`Playing YouTube: ${APPLE_MUSIC_PLAYLIST_NAME} (shuffled)...`, 'success');
+      } else {
+        pendingYtPlay = true;
+        showToast('Loading YouTube MEDITATION SIT RAM playlist...', 'info');
+      }
+    }
+
+    function playNextShuffledTrack() {
+      if (customJaapAudioUrl || !ytPlayerReady || !ytPlayer) return;
+      const nextIdx = pickNextShuffledTrackIdx();
+      const nextTrack = YT_PLAYLIST_TRACKS[nextIdx];
+      playTrackByObj(nextTrack);
+      showToast(`Next: ${nextTrack.title}`, 'info');
+    }
+
+    function setSacredMusicSource(source) {
+      const nextSrc = source === 'youtube' ? 'youtube' : 'apple';
+      if (getActiveMusicSource() === nextSrc) return;
+      settings.musicSource = nextSrc;
+      isAmbientPlaying = false;
+      pendingYtPlay = false;
+      persistSettings();
+
+      if (nextSrc === 'youtube') {
+        stopAppleMusicEmbed();
+        if (currentMode !== 'meditation_only') settings.musicEnabled = true;
+        else settings.dhyanaMusicEnabled = true;
+        persistSettings();
+        initYouTubeMusicPlayer();
+        syncAudioVibeHeaderUI();
+        updateCustomAudioSettingsUI();
+        if (currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) {
+          showToast('Switched to YouTube Playlist (silent during Deep Meditation).', 'info');
+        } else {
+          pendingYtPlay = true;
+          startSacredMusicEngine();
+          showToast('Switched to YouTube: MEDITATION SIT RAM (Shuffle)', 'success');
+        }
+      } else {
+        if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
+        ytMiniPlayerOpen = false;
+        applyYtMiniPlayerVisibility();
+        if (currentMode !== 'meditation_only') settings.musicEnabled = true;
+        else settings.dhyanaMusicEnabled = true;
+        persistSettings();
+        syncAudioVibeHeaderUI();
+        updateCustomAudioSettingsUI();
+        if (currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) {
+          showToast('Switched to Apple Music (silent during Deep Meditation).', 'info');
+        } else {
+          startSacredMusicEngine();
+          showToast('Switched to Apple Music: MEDITATION SIT RAM', 'success');
+        }
+      }
+    }
+
     function syncAudioVibeHeaderUI() {
       const musicBtn = document.getElementById('btn-music-toggle');
       const vibeBtn = document.getElementById('btn-vibe-toggle');
       const bellIcon = document.getElementById('bell-icon');
+      const src = getActiveMusicSource();
 
       if (musicBtn) {
         musicBtn.className = settings.musicEnabled
           ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
           : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
-        musicBtn.title = settings.musicEnabled ? 'Apple Music: MEDITATION SIT RAM (ON)' : 'Apple Music: MEDITATION SIT RAM (OFF)';
+        const srcName = src === 'youtube' ? 'YouTube Playlist' : 'Apple Music';
+        musicBtn.title = `${srcName}: ${APPLE_MUSIC_PLAYLIST_NAME} (${settings.musicEnabled ? 'ON' : 'OFF'})`;
       }
+
+      const activeBtnCls = 'px-2 py-0.5 rounded-md font-bold bg-gold-400 text-temple-950 transition';
+      const inactiveBtnCls = 'px-2 py-0.5 rounded-md font-semibold text-sandalwood-300 hover:text-gold-300 transition';
+      const srcAppleBtn = document.getElementById('btn-src-apple');
+      const srcYtBtn = document.getElementById('btn-src-youtube');
+      if (srcAppleBtn) srcAppleBtn.className = src === 'apple' ? activeBtnCls : inactiveBtnCls;
+      if (srcYtBtn) srcYtBtn.className = src === 'youtube' ? activeBtnCls : inactiveBtnCls;
+
+      const dActiveCls = 'px-2 py-0.5 rounded-full font-bold bg-gold-400 text-temple-950 transition';
+      const dInactiveCls = 'px-2 py-0.5 rounded-full font-semibold text-sandalwood-300 hover:text-gold-300 transition';
+      const dSrcApple = document.getElementById('btn-dhyana-src-apple');
+      const dSrcYt = document.getElementById('btn-dhyana-src-youtube');
+      if (dSrcApple) dSrcApple.className = src === 'apple' ? dActiveCls : dInactiveCls;
+      if (dSrcYt) dSrcYt.className = src === 'youtube' ? dActiveCls : dInactiveCls;
+
+      const sActiveCls = 'px-2.5 py-1.5 rounded-xl bg-gold-400 text-temple-950 text-[11px] font-bold transition';
+      const sInactiveCls = 'px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[11px] font-semibold text-sandalwood-200 transition';
+      const sSrcApple = document.getElementById('btn-settings-src-apple');
+      const sSrcYt = document.getElementById('btn-settings-src-youtube');
+      if (sSrcApple) sSrcApple.className = src === 'apple' ? sActiveCls : sInactiveCls;
+      if (sSrcYt) sSrcYt.className = src === 'youtube' ? sActiveCls : sInactiveCls;
+
+      const appleControls = document.getElementById('apple-controls-row');
+      const appleWrap = document.getElementById('apple-music-iframe-wrap');
+      const ytControls = document.getElementById('yt-controls-row');
 
       const applePanel = document.getElementById('apple-music-panel');
       if (applePanel) {
@@ -2537,12 +2847,38 @@
           ? (settings.dhyanaMusicEnabled !== false || settings.musicEnabled)
           : settings.musicEnabled;
         const showPanel = !inDhyanaSilentStage && (isAmbientPlaying || modeWantsMusic) && !customJaapAudioUrl;
+
         if (showPanel) {
           applePanel.classList.remove('hidden');
-          ensureAppleMusicLoaded();
+          if (src === 'youtube') {
+            if (appleControls) appleControls.classList.add('hidden');
+            if (appleWrap) appleWrap.classList.add('hidden');
+            if (ytControls) ytControls.classList.remove('hidden');
+            stopAppleMusicEmbed();
+            const ytTrack = YT_PLAYLIST_TRACKS[ytCurrentTrackIdx];
+            const ytLabel = `YouTube • ${ytTrack ? ytTrack.title : APPLE_MUSIC_PLAYLIST_NAME}`;
+            setText('apple-track-title', ytLabel);
+            setText('dhyana-music-track-name', ytLabel);
+            initYouTubeMusicPlayer();
+            applyYtMiniPlayerVisibility();
+          } else {
+            if (ytControls) ytControls.classList.add('hidden');
+            if (appleControls) appleControls.classList.remove('hidden');
+            if (appleWrap) appleWrap.classList.toggle('hidden', applePlayerCollapsed);
+            if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+              try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+            ytMiniPlayerOpen = false;
+            applyYtMiniPlayerVisibility();
+            setText('apple-track-title', `Apple Music • ${APPLE_MUSIC_PLAYLIST_NAME}`);
+            setText('dhyana-music-track-name', `Apple Music • ${APPLE_MUSIC_PLAYLIST_NAME}`);
+            ensureAppleMusicLoaded();
+          }
         } else {
           applePanel.classList.add('hidden');
           stopAppleMusicEmbed();
+          ytMiniPlayerOpen = false;
+          applyYtMiniPlayerVisibility();
         }
       }
 
@@ -2603,7 +2939,8 @@
           return;
         }
         startSacredMusicEngine();
-        showToast(customJaapAudioUrl ? `Sacred Audio: ON (${customJaapAudioName})` : `Apple Music: ${APPLE_MUSIC_PLAYLIST_NAME} ON`, 'success');
+        const srcLbl = getActiveMusicSource() === 'youtube' ? 'YouTube Playlist' : 'Apple Music';
+        showToast(customJaapAudioUrl ? `Sacred Audio: ON (${customJaapAudioName})` : `${srcLbl}: ${APPLE_MUSIC_PLAYLIST_NAME} ON`, 'success');
       } else {
         stopSacredMusicEngine();
         showToast('Playlist Music: OFF', 'info');
@@ -2627,7 +2964,8 @@
         showToast(`Dhyana Music ON for ${DHYANA_CYCLES} breath rounds (silent in Deep Meditation).`, 'info');
         return;
       }
-      showToast(next ? `Apple Music (${APPLE_MUSIC_PLAYLIST_NAME}): ON` : 'Dhyana Music: OFF', next ? 'success' : 'info');
+      const srcLbl = getActiveMusicSource() === 'youtube' ? 'YouTube' : 'Apple Music';
+      showToast(next ? `${srcLbl} (${APPLE_MUSIC_PLAYLIST_NAME}): ON` : 'Dhyana Music: OFF', next ? 'success' : 'info');
     }
 
     function turnOffActiveMusicBar() {
@@ -2641,14 +2979,15 @@
       stopSacredMusicEngine();
       syncAudioVibeHeaderUI();
       lucide.createIcons();
-      showToast('Apple Music: OFF', 'info');
+      showToast('Playlist Music: OFF', 'info');
     }
 
     function updateCustomAudioSettingsUI() {
       const statusEl = document.getElementById('custom-audio-status');
       const clearBtn = document.getElementById('btn-clear-custom-audio');
       if (statusEl) {
-        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : 'Apple Music: MEDITATION SIT RAM';
+        const srcText = getActiveMusicSource() === 'youtube' ? 'YouTube: MEDITATION SIT RAM' : 'Apple Music: MEDITATION SIT RAM';
+        statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : srcText;
       }
       if (clearBtn) {
         if (customJaapAudioUrl) clearBtn.classList.remove('hidden');
@@ -2775,6 +3114,11 @@
       if (customJaapAudioUrl) {
         if (applePanel) applePanel.classList.add('hidden');
         stopAppleMusicEmbed();
+        if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
+        ytMiniPlayerOpen = false;
+        applyYtMiniPlayerVisibility();
         try {
           if (!customJaapAudioPlayer) {
             customJaapAudioPlayer = new Audio();
@@ -2790,12 +3134,41 @@
       }
 
       isAmbientPlaying = true;
+      const src = getActiveMusicSource();
       if (applePanel) applePanel.classList.remove('hidden');
+
+      if (src === 'youtube') {
+        stopAppleMusicEmbed();
+        initYouTubeMusicPlayer();
+        if (!ytEmbedFailed) {
+          if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
+            playRandomShuffledTrack();
+          } else {
+            pendingYtPlay = true;
+          }
+          return;
+        }
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          if (ramChantTimer) {
+            clearTimeout(ramChantTimer);
+            ramChantTimer = null;
+          }
+          speakRamChantCycle();
+        } catch (e) {}
+        return;
+      }
+
+      if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
       ensureAppleMusicLoaded();
     }
 
     function stopSacredMusicEngine(keepGuidanceSpeech = false) {
       isAmbientPlaying = false;
+      pendingYtPlay = false;
       if (ramChantTimer) {
         clearTimeout(ramChantTimer);
         ramChantTimer = null;
@@ -2808,6 +3181,13 @@
       if (applePanel && (!modeWantsMusic || inDhyanaSilentStage || !isRunning)) {
         applePanel.classList.add('hidden');
         stopAppleMusicEmbed();
+        if (ytMiniPlayerOpen) {
+          ytMiniPlayerOpen = false;
+          applyYtMiniPlayerVisibility();
+        }
+      }
+      if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
       }
       if (customJaapAudioPlayer) {
         try { customJaapAudioPlayer.pause(); } catch (e) {}
