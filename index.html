@@ -110,11 +110,24 @@
     }
 
     .font-hindi {
-      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     }
 
     .font-gujarati {
-      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    .sacred-verse-text.font-hindi,
+    .sacred-verse-text.font-gujarati {
+      font-size: calc(var(--sacred-font-size) * 1.12) !important;
+      line-height: 1.9 !important;
+      font-weight: 500;
     }
 
     .sacred-lang-pillbar {
@@ -1076,7 +1089,7 @@
             ॥ श्री राम दरबार पाठ ॥ Sacred Texts &amp; Controls
           </p>
           <p class="text-[11px] text-sandalwood-300 mt-0.5">
-            Adjust Hinglish font size or switch Royal Cream / Dark Mode
+            Adjust English, Hindi &amp; Gujarati font size or switch Royal Cream / Dark Mode
           </p>
         </div>
 
@@ -4699,6 +4712,32 @@
       const ramScriptClass = ramLang === 'hindi' ? 'font-hindi' : (ramLang === 'gujarati' ? 'font-gujarati' : '');
       const chalisaScriptClass = chalisaLang === 'hindi' ? 'font-hindi' : (chalisaLang === 'gujarati' ? 'font-gujarati' : '');
 
+      const applyPrayerHeaderTypography = (eyebrowId, titleId, subtitleId, lang) => {
+        const eyebrowEl = document.getElementById(eyebrowId);
+        const titleEl = document.getElementById(titleId);
+        const subtitleEl = document.getElementById(subtitleId);
+        const scriptCls = lang === 'hindi' ? 'font-hindi' : (lang === 'gujarati' ? 'font-gujarati' : '');
+
+        if (eyebrowEl) {
+          eyebrowEl.className = scriptCls
+            ? `${scriptCls} text-xs text-saffron-400 font-semibold`
+            : 'font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold';
+        }
+        if (titleEl) {
+          titleEl.className = scriptCls
+            ? `${scriptCls} text-2xl sm:text-3xl font-bold text-gold-300 mt-1`
+            : 'font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide';
+        }
+        if (subtitleEl) {
+          subtitleEl.className = scriptCls
+            ? `${scriptCls} text-xs text-sandalwood-300 mt-1.5`
+            : 'text-xs text-sandalwood-300 mt-1';
+        }
+      };
+
+      applyPrayerHeaderTypography('ram-stuti-eyebrow', 'ram-stuti-title', 'ram-stuti-subtitle', ramLang);
+      applyPrayerHeaderTypography('chalisa-eyebrow', 'chalisa-title', 'chalisa-subtitle', chalisaLang);
+
       // Update Ram Stuti Header Text
       const ramMeta = {
         english: {
@@ -4722,6 +4761,10 @@
       setText('ram-stuti-title', ramMeta.title);
       setText('ram-stuti-subtitle', ramMeta.subtitle);
 
+      const ramBadgeClass = ramScriptClass
+        ? `inline-block ${ramScriptClass} text-xs px-3 py-0.5 rounded-full bg-saffron-500/15 border border-gold-400/30 text-gold-300 font-semibold mb-2`
+        : 'inline-block font-sacred text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-saffron-500/15 border border-gold-400/30 text-gold-300 font-bold mb-2';
+
       const ramEl = document.getElementById('ram-stuti-verses');
       if (ramEl) {
         ramEl.innerHTML = SHRI_RAM_STUTI_DATA.map((item) => {
@@ -4732,7 +4775,7 @@
             : '';
           return `
             <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-center">
-              <span class="inline-block font-sacred text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-saffron-500/15 border border-gold-400/30 text-gold-300 font-bold mb-2 ${ramScriptClass}">
+              <span class="${ramBadgeClass}">
                 ${badgeLabel}
               </span>
               <p class="sacred-verse-text font-medium text-sandalwood-100 whitespace-pre-line ${ramScriptClass}">${lines.join('\n')}</p>
@@ -4774,6 +4817,18 @@
       setText('chalisa-title', chalisaMeta.title);
       setText('chalisa-subtitle', chalisaMeta.subtitle);
 
+      const chalisaDohaBadgeClass = chalisaScriptClass
+        ? `inline-block ${chalisaScriptClass} text-xs px-3.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-semibold mb-2.5`
+        : 'inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5';
+
+      const chalisaHeadingClass = chalisaScriptClass
+        ? `${chalisaScriptClass} text-sm sm:text-base font-bold text-gold-300`
+        : 'font-sacred text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-300 uppercase';
+
+      const chalisaNumBadgeClass = chalisaScriptClass
+        ? `${chalisaScriptClass} text-xs font-bold px-2.5 py-0.5 rounded-lg bg-saffron-500/15 border border-gold-400/25 text-saffron-300 flex-shrink-0 mt-1`
+        : 'font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-saffron-500/15 border border-gold-400/25 text-saffron-300 flex-shrink-0 mt-1';
+
       const chalisaEl = document.getElementById('hanuman-chalisa-verses');
       if (chalisaEl) {
         const openingLines = HANUMAN_CHALISA_DATA.openingDoha[chalisaLang] || HANUMAN_CHALISA_DATA.openingDoha.english;
@@ -4783,7 +4838,7 @@
 
         const openingHtml = `
           <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-saffron-500/10 to-temple-950/85 border border-gold-400/30 text-center">
-            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5 ${chalisaScriptClass}">
+            <span class="${chalisaDohaBadgeClass}">
               ${chalisaMeta.openingBadge}
             </span>
             <p class="sacred-verse-text font-medium text-sandalwood-100 ${chalisaScriptClass}">${openingLines.slice(0, 2).join('<br/>')}</p>
@@ -4794,7 +4849,7 @@
 
         const chaupaisHeading = `
           <div class="text-center pt-2">
-            <span class="font-sacred text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-300 uppercase ${chalisaScriptClass}">
+            <span class="${chalisaHeadingClass}">
               ${chalisaMeta.chaupaisTitle}
             </span>
           </div>
@@ -4807,7 +4862,7 @@
             : '';
           return `
             <div class="sacred-verse-box p-4 rounded-2xl bg-temple-950/75 border border-gold-500/15 flex items-start gap-3">
-              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-saffron-500/15 border border-gold-400/25 text-saffron-300 flex-shrink-0 mt-1 ${chalisaScriptClass}">
+              <span class="${chalisaNumBadgeClass}">
                 ${toLocalizedNumber(idx + 1, chalisaLang)}
               </span>
               <div class="flex-1">
@@ -4825,7 +4880,7 @@
 
         const closingHtml = `
           <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-saffron-500/10 to-temple-950/85 border border-gold-400/30 text-center">
-            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5 ${chalisaScriptClass}">
+            <span class="${chalisaDohaBadgeClass}">
               ${chalisaMeta.closingBadge}
             </span>
             <p class="sacred-verse-text font-medium text-sandalwood-100 ${chalisaScriptClass}">${closingLines[0]}<br/>${closingLines[1]}</p>
