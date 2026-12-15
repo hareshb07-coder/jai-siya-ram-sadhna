@@ -327,6 +327,52 @@
       animation: dhyanaMandalaSpin 42s linear infinite reverse;
     }
 
+    #dhyana-guided-panel.dhyana-fullscreen-active,
+    #dhyana-guided-panel:fullscreen,
+    #dhyana-guided-panel:-webkit-full-screen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 95 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      background: #040302 !important;
+      padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(0.85rem, env(safe-area-inset-bottom)) 1rem !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      overflow: hidden !important;
+    }
+
+    #dhyana-guided-panel.dhyana-fullscreen-active #dhyana-intro-guide,
+    #dhyana-guided-panel:fullscreen #dhyana-intro-guide,
+    #dhyana-guided-panel:-webkit-full-screen #dhyana-intro-guide {
+      display: none !important;
+    }
+
+    #dhyana-guided-panel.dhyana-fullscreen-active #dhyana-video-frame,
+    #dhyana-guided-panel:fullscreen #dhyana-video-frame,
+    #dhyana-guided-panel:-webkit-full-screen #dhyana-video-frame {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0.35rem auto !important;
+      aspect-ratio: auto !important;
+      border-color: rgba(250, 204, 21, 0.22) !important;
+    }
+
+    #dhyana-guided-panel.dhyana-fullscreen-active #dhyana-meditation-video,
+    #dhyana-guided-panel:fullscreen #dhyana-meditation-video,
+    #dhyana-guided-panel:-webkit-full-screen #dhyana-meditation-video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+    }
+
     @keyframes pranaFloat {
       0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.25; }
       50% { transform: translateY(-14px) scale(1.25); opacity: 0.85; }
@@ -675,6 +721,10 @@
             <button id="btn-dhyana-guide-toggle" type="button" onclick="toggleDhyanaGuideCard()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-gold-400/25 text-[10px] font-semibold text-sandalwood-200 transition">
               <span id="dhyana-guide-btn-lbl">Hide Guide</span>
             </button>
+            <button id="btn-dhyana-fullscreen" type="button" onclick="toggleDhyanaFullscreen()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/35 text-[10px] font-semibold text-gold-300 transition" title="Toggle Full Screen Meditation">
+              <i id="dhyana-fs-icon" data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span id="dhyana-fs-lbl">Full Screen</span>
+            </button>
           </div>
         </div>
 
@@ -691,7 +741,7 @@
         </div>
 
         <!-- 30-Minute Seamless Looping HD Meditation Video Frame -->
-        <div class="relative w-full max-w-2xl mx-auto my-2 rounded-2xl overflow-hidden border border-gold-400/35 shadow-2xl bg-black aspect-video">
+        <div id="dhyana-video-frame" class="relative w-full max-w-2xl mx-auto my-2 rounded-2xl overflow-hidden border border-gold-400/35 shadow-2xl bg-black aspect-video">
           <video id="dhyana-meditation-video" src="./hanuman-dhyana.mp4?v=2#t=0.05" loop muted playsinline webkit-playsinline preload="auto" style="filter: contrast(1.03) saturate(1.05); transform: translateZ(0);" class="w-full h-full object-contain bg-black"></video>
         </div>
         <audio id="deep-meditation-audio" src="./shri-ram-smaran.mp3?v=1" preload="auto" playsinline></audio>
@@ -734,6 +784,10 @@
             <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/15 border border-dhyana-400/35 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
               <i id="dhyana-music-icon" data-lucide="volume-2" class="w-3 h-3"></i>
               <span id="dhyana-music-status-label">Music: ON</span>
+            </button>
+            <button id="btn-dhyana-fs-playback" type="button" onclick="toggleTimer()" class="hidden items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-saffron-400 to-gold-400 text-temple-950 font-bold text-[11px] shadow transition active:scale-95">
+              <i id="dhyana-fs-play-icon" data-lucide="pause" class="w-3 h-3"></i>
+              <span id="dhyana-fs-play-lbl">Pause</span>
             </button>
           </div>
         </div>
@@ -2083,6 +2137,7 @@
         stopDhyanaAnimationLoop();
         stopDeepMeditationAudio(false);
         stopDeepEndingAudio(false);
+        exitDhyanaFullscreen();
         ensureAutoJaapVideoLoop();
       } else if (mode === 'manual_mala') {
         if (stdGrid) stdGrid.classList.remove('hidden');
@@ -2095,6 +2150,7 @@
         stopDhyanaAnimationLoop();
         stopDeepMeditationAudio(false);
         stopDeepEndingAudio(false);
+        exitDhyanaFullscreen();
         pauseAutoJaapVideo();
       } else {
         if (stdGrid) stdGrid.classList.add('hidden');
@@ -2296,6 +2352,90 @@
       }
       syncDhyanaVideoPlayback(false);
     }
+
+    let dhyanaFullscreen = false;
+    let dhyanaNativeFsActive = false;
+
+    function syncDhyanaFullscreenUI() {
+      const lbl = document.getElementById('dhyana-fs-lbl');
+      const icon = document.getElementById('dhyana-fs-icon');
+      const fsPlayBtn = document.getElementById('btn-dhyana-fs-playback');
+      if (lbl) lbl.textContent = dhyanaFullscreen ? 'Exit Full' : 'Full Screen';
+      if (icon) icon.setAttribute('data-lucide', dhyanaFullscreen ? 'minimize-2' : 'maximize-2');
+      if (fsPlayBtn) {
+        if (dhyanaFullscreen) {
+          fsPlayBtn.classList.remove('hidden');
+          fsPlayBtn.classList.add('inline-flex');
+        } else {
+          fsPlayBtn.classList.add('hidden');
+          fsPlayBtn.classList.remove('inline-flex');
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function enterDhyanaFullscreen() {
+      const panel = document.getElementById('dhyana-guided-panel');
+      if (!panel || currentMode !== 'meditation_only') return;
+      dhyanaFullscreen = true;
+      panel.classList.add('dhyana-fullscreen-active');
+      document.body.classList.add('overflow-hidden');
+      syncDhyanaFullscreenUI();
+      try {
+        if (panel.requestFullscreen && !document.fullscreenElement) {
+          const p = panel.requestFullscreen();
+          if (p && typeof p.then === 'function') {
+            p.then(() => { dhyanaNativeFsActive = true; }).catch(() => {});
+          }
+        } else if (panel.webkitRequestFullscreen && !document.webkitFullscreenElement) {
+          panel.webkitRequestFullscreen();
+          dhyanaNativeFsActive = true;
+        }
+      } catch (e) {}
+    }
+
+    function exitDhyanaFullscreen() {
+      const panel = document.getElementById('dhyana-guided-panel');
+      if (!dhyanaFullscreen && !document.fullscreenElement && !document.webkitFullscreenElement) return;
+      dhyanaFullscreen = false;
+      dhyanaNativeFsActive = false;
+      if (panel) panel.classList.remove('dhyana-fullscreen-active');
+      document.body.classList.remove('overflow-hidden');
+      syncDhyanaFullscreenUI();
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    function toggleDhyanaFullscreen() {
+      if (dhyanaFullscreen) {
+        exitDhyanaFullscreen();
+      } else {
+        enterDhyanaFullscreen();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && dhyanaNativeFsActive) {
+        exitDhyanaFullscreen();
+      }
+    });
+
+    document.addEventListener('webkitfullscreenchange', () => {
+      if (!document.webkitFullscreenElement && dhyanaNativeFsActive) {
+        exitDhyanaFullscreen();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dhyanaFullscreen) {
+        exitDhyanaFullscreen();
+      }
+    });
 
     let dhyanaAutoCollapsed = false;
 
@@ -2501,6 +2641,7 @@
             unlockDeepMeditationAudio();
           }
           startDhyanaAnimationLoop();
+          enterDhyanaFullscreen();
         } else if (currentMode === 'auto_jaap') {
           ensureAutoJaapVideoLoop();
         }
@@ -2625,6 +2766,9 @@
       if (isRunning) {
         if (btnText) btnText.textContent = 'Pause Sadhana';
         if (iconEl) iconEl.setAttribute('data-lucide', 'pause');
+        setText('dhyana-fs-play-lbl', 'Pause');
+        const fsPlayIcon = document.getElementById('dhyana-fs-play-icon');
+        if (fsPlayIcon) fsPlayIcon.setAttribute('data-lucide', 'pause');
         if (haloEl) haloEl.classList.remove('hidden');
         if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-tulsi-400 animate-ping';
         if (statusEl) {
@@ -2639,6 +2783,9 @@
             : (currentMode === 'meditation_only' ? 'Start Dhyana' : 'Start Jaap Session');
         }
         if (iconEl) iconEl.setAttribute('data-lucide', 'play');
+        setText('dhyana-fs-play-lbl', hasElapsed ? 'Resume' : 'Start');
+        const fsPlayIcon = document.getElementById('dhyana-fs-play-icon');
+        if (fsPlayIcon) fsPlayIcon.setAttribute('data-lucide', 'play');
         if (haloEl) haloEl.classList.add('hidden');
         if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-sandalwood-400/50';
         if (statusEl) {
@@ -2689,6 +2836,7 @@
       stopSacredMusicEngine();
       stopDeepMeditationAudio(true);
       stopDeepEndingAudio(true);
+      exitDhyanaFullscreen();
       releaseScreenWakeLock();
       clearActiveTimerSnapshot();
 
