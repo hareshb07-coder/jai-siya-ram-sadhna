@@ -618,18 +618,18 @@
           </p>
         </div>
 
-        <!-- 108 Radiating JAI SIYA RAM Spokes Mandala + Big Centered Ram Darbar -->
-        <div class="relative w-[330px] h-[330px] sm:w-[420px] sm:h-[420px] max-w-full mx-auto my-2 flex items-center justify-center">
+        <!-- 108 Radiating JAI SIYA RAM Spokes Mandala + Centered Shri Ram Darbar Video -->
+        <div class="relative w-full max-w-[332px] sm:max-w-[440px] aspect-square mx-auto my-2 flex items-center justify-center">
           <svg id="auto-jaap-sitaram-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 420 420">
-            <circle cx="210" cy="210" r="200" fill="none" stroke="rgba(250, 204, 21, 0.16)" stroke-width="1" />
-            <circle cx="210" cy="210" r="134" fill="none" stroke="rgba(250, 204, 21, 0.28)" stroke-width="1" stroke-dasharray="3 4" />
+            <circle cx="210" cy="210" r="204" fill="none" stroke="rgba(250, 204, 21, 0.20)" stroke-width="1" />
+            <circle cx="210" cy="210" r="136" fill="none" stroke="rgba(250, 204, 21, 0.30)" stroke-width="1" stroke-dasharray="3 4" />
             <g id="auto-jaap-sitaram-spokes"></g>
           </svg>
 
-          <!-- Big Centered Shri Ram Darbar Image Frame -->
-          <div id="auto-jaap-core-orb" class="relative z-10 w-[212px] h-[212px] sm:w-[272px] sm:h-[272px] rounded-full bg-[#070503] border-2 border-gold-400/75 shadow-[0_0_44px_rgba(234,179,8,0.34)] overflow-hidden flex items-center justify-center">
-            <img src="./ram-darbar.jpg" alt="Shri Ram Darbar" class="w-full h-full object-contain scale-[1.06] select-none pointer-events-none" style="-webkit-mask-image: radial-gradient(circle, #000 66%, transparent 100%); mask-image: radial-gradient(circle, #000 66%, transparent 100%);" />
-            <div class="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-gold-300/35"></div>
+          <!-- Centered Shri Ram Darbar Seamless Looping Video Frame -->
+          <div id="auto-jaap-core-orb" class="relative z-10 rounded-full bg-[#070503] border-2 border-gold-400/80 shadow-[0_0_46px_rgba(234,179,8,0.36)] overflow-hidden flex items-center justify-center" style="width: 63.5%; height: 63.5%;">
+            <video id="auto-jaap-video" src="./sitaram-auto-jaap.mp4?v=1" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="./ram-darbar.jpg" class="w-full h-full object-cover object-center scale-[1.09] select-none pointer-events-none" style="filter: contrast(1.04) saturate(1.06) brightness(1.02); transform: translateZ(0); -webkit-backface-visibility: hidden;"></video>
+            <div class="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-gold-300/40"></div>
           </div>
         </div>
 
@@ -1545,6 +1545,7 @@
       setDefaultManualDate();
       updateAllUI();
       initScrollBackToTop();
+      if (currentMode === 'auto_jaap') ensureAutoJaapVideoLoop();
       lucide.createIcons();
 
       // Auto-save every 10 seconds while active
@@ -1563,6 +1564,7 @@
             autoCommitLiveSession(true);
           }
         } else if (document.visibilityState === 'visible') {
+          if (currentMode === 'auto_jaap') ensureAutoJaapVideoLoop();
           if (isRunning) {
             requestScreenWakeLock();
             updateLiveTelemetry();
@@ -2067,6 +2069,7 @@
         if (jaapRatePill) jaapRatePill.textContent = `${(settings.jaapPerHour / 3600).toFixed(2)} / sec`;
         stopDhyanaAnimationLoop();
         stopDeepMeditationAudio(false);
+        ensureAutoJaapVideoLoop();
       } else if (mode === 'manual_mala') {
         if (stdGrid) stdGrid.classList.remove('hidden');
         if (autoJaapPanel) autoJaapPanel.classList.add('hidden');
@@ -2077,12 +2080,14 @@
         if (jaapRatePill) jaapRatePill.textContent = '1 Tap = 1 Jaap';
         stopDhyanaAnimationLoop();
         stopDeepMeditationAudio(false);
+        pauseAutoJaapVideo();
       } else {
         if (stdGrid) stdGrid.classList.add('hidden');
         if (autoJaapPanel) autoJaapPanel.classList.add('hidden');
         if (dhyanaPanel) dhyanaPanel.classList.remove('hidden');
         if (malaPad) malaPad.classList.add('hidden');
         if (paceText) paceText.textContent = '30m Guided Video Meditation';
+        pauseAutoJaapVideo();
         updateDhyanaGuidedVisuals(getElapsedSeconds());
         startDhyanaAnimationLoop();
       }
@@ -2107,16 +2112,34 @@
       }
     }
 
+    function ensureAutoJaapVideoLoop() {
+      const vid = document.getElementById('auto-jaap-video');
+      if (!vid) return;
+      try {
+        vid.loop = true;
+        vid.muted = true;
+        if (vid.paused) {
+          vid.play().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function pauseAutoJaapVideo() {
+      const vid = document.getElementById('auto-jaap-video');
+      if (!vid) return;
+      try { vid.pause(); } catch (e) {}
+    }
+
     function renderAutoJaapSitaramSpokes() {
       const group = document.getElementById('auto-jaap-sitaram-spokes');
       if (!group) return;
       const cx = 210;
       const cy = 210;
-      const radius = 166;
+      const radius = 170;
       let html = '';
       for (let i = 0; i < 108; i++) {
         const angleDeg = (i / 108) * 360 - 90;
-        html += `<text id="sitaram-spoke-${i}" x="${cx + radius}" y="${cy}" transform="rotate(${angleDeg.toFixed(2)} ${cx} ${cy})" fill="#A17E3A" fill-opacity="0.28" font-size="4.8" font-family="Cinzel, serif" font-weight="600" letter-spacing="0.25" dominant-baseline="middle" text-anchor="middle">JAI SIYA RAM</text>`;
+        html += `<text id="sitaram-spoke-${i}" x="${cx + radius}" y="${cy}" transform="rotate(${angleDeg.toFixed(2)} ${cx} ${cy})" fill="#A17E3A" fill-opacity="0.30" font-size="6.1" font-family="Cinzel, serif" font-weight="600" letter-spacing="0.45" dominant-baseline="middle" text-anchor="middle">JAI SIYA RAM</text>`;
       }
       group.innerHTML = html;
     }
@@ -2426,6 +2449,8 @@
             unlockDeepMeditationAudio();
           }
           startDhyanaAnimationLoop();
+        } else if (currentMode === 'auto_jaap') {
+          ensureAutoJaapVideoLoop();
         }
         updateTimerControlsUI();
         saveActiveTimerSnapshot();
