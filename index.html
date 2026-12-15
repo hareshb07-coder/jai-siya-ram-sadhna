@@ -695,6 +695,7 @@
           <video id="dhyana-meditation-video" src="./hanuman-dhyana.mp4?v=2#t=0.05" loop muted playsinline webkit-playsinline preload="auto" style="filter: contrast(1.03) saturate(1.05); transform: translateZ(0);" class="w-full h-full object-contain bg-black"></video>
         </div>
         <audio id="deep-meditation-audio" src="./shri-ram-smaran.mp3?v=1" preload="auto" playsinline></audio>
+        <audio id="deep-ending-audio" src="./deep-ending-shanti.mp3?v=1" preload="auto" playsinline></audio>
 
         <!-- Clean Breath Cue & Timer Pill Below Video -->
         <div class="relative z-10 flex items-center justify-center mt-3 mb-1.5">
@@ -1534,6 +1535,7 @@
     const DHYANA_PRANAYAMA_TOTAL_SEC = DHYANA_CYCLES * DHYANA_CYCLE_SEC; // 396s (22 times)
     const DHYANA_FULL_GUIDED_SEC = 30 * 60; // 1800s (30m 00s full video session)
     const DHYANA_DEEP_MED_SEC = DHYANA_FULL_GUIDED_SEC - DHYANA_PRANAYAMA_TOTAL_SEC; // 1404s (23m 24s)
+    const DHYANA_ENDING_AUDIO_SEC = 4 * 60 + 25; // 265s (final 4:25 of Deep Meditation)
     let dhyanaAnimFrame = null;
     let dhyanaLastPhaseKey = '';
 
@@ -2080,6 +2082,7 @@
         if (jaapRatePill) jaapRatePill.textContent = `${(settings.jaapPerHour / 3600).toFixed(2)} / sec`;
         stopDhyanaAnimationLoop();
         stopDeepMeditationAudio(false);
+        stopDeepEndingAudio(false);
         ensureAutoJaapVideoLoop();
       } else if (mode === 'manual_mala') {
         if (stdGrid) stdGrid.classList.remove('hidden');
@@ -2091,6 +2094,7 @@
         if (jaapRatePill) jaapRatePill.textContent = '1 Tap = 1 Jaap';
         stopDhyanaAnimationLoop();
         stopDeepMeditationAudio(false);
+        stopDeepEndingAudio(false);
         pauseAutoJaapVideo();
       } else {
         if (stdGrid) stdGrid.classList.add('hidden');
@@ -2358,6 +2362,10 @@
         if (deepAudioEl && !deepAudioEl.paused) {
           stopDeepMeditationAudio(true);
         }
+        const deepEndEl = getDeepEndingAudioEl();
+        if (deepEndEl && !deepEndEl.paused) {
+          stopDeepEndingAudio(true);
+        }
         const cycleIdx = Math.min(DHYANA_CYCLES, Math.floor(elapsedSec / DHYANA_CYCLE_SEC) + 1);
         const withinCycle = elapsedSec % DHYANA_CYCLE_SEC;
         const isInhale = withinCycle < DHYANA_INHALE_SEC;
@@ -2396,22 +2404,32 @@
       } else {
         const deepElapsed = elapsedSec - DHYANA_PRANAYAMA_TOTAL_SEC;
         const deepRemaining = Math.max(0, DHYANA_DEEP_MED_SEC - deepElapsed);
+        const inEndingWindow = deepRemaining > 0 && deepRemaining <= DHYANA_ENDING_AUDIO_SEC;
         const dMins = Math.floor(deepRemaining / 60);
         const dSecs = Math.floor(deepRemaining % 60);
 
         if (stageBadge) stageBadge.textContent = 'Stage 2 of 2 • Deep Meditation (All Music OFF)';
-        if (cycleCounter) cycleCounter.textContent = `${DHYANA_CYCLES} / ${DHYANA_CYCLES} Done • Shri Ram Smaran`;
+        if (cycleCounter) {
+          cycleCounter.textContent = inEndingWindow
+            ? `${DHYANA_CYCLES} / ${DHYANA_CYCLES} Done • Closing Audio (4:25)`
+            : `${DHYANA_CYCLES} / ${DHYANA_CYCLES} Done • Shri Ram Smaran`;
+        }
         if (secEl) secEl.textContent = `${padZero(dMins)}:${padZero(dSecs)}`;
         if (phaseLbl) {
-          phaseLbl.textContent = 'DEEP DHYANA';
+          phaseLbl.textContent = inEndingWindow ? 'DEEP SHANTI' : 'DEEP DHYANA';
           phaseLbl.className = 'text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-300 font-bold';
         }
-        if (promptEl) promptEl.textContent = 'आँखें बंद रखिए... अपने हृदय में प्रभु श्रीराम का स्मरण कीजिए';
-        syncDeepMeditationAudioUI(true);
+        if (promptEl) {
+          promptEl.textContent = inEndingWindow
+            ? 'सिर्फ शांति... दिव्य शान्ति के साथ 30 मिनट का ध्यान पूर्णता की ओर'
+            : 'आँखें बंद रखिए... अपने हृदय में प्रभु श्रीराम का स्मरण कीजिए';
+        }
+        syncDeepMeditationAudioUI(true, inEndingWindow);
 
-        if (isRunning && dhyanaLastPhaseKey !== 'deep_med' && dhyanaLastPhaseKey !== 'deep_done') {
+        if (isRunning && !inEndingWindow && deepRemaining > 0 && dhyanaLastPhaseKey !== 'deep_med' && dhyanaLastPhaseKey !== 'deep_ending' && dhyanaLastPhaseKey !== 'deep_done') {
           dhyanaLastPhaseKey = 'deep_med';
           stopSacredMusicEngine();
+          stopDeepEndingAudio(true);
           syncAudioVibeHeaderUI();
           playTempleBellChime(false);
           triggerHapticPulse([80, 60, 80, 60, 120]);
@@ -2419,9 +2437,20 @@
           showToast('Deep Meditation begun — all music stopped, playing Shri Ram Smaran.', 'info');
         }
 
+        if (isRunning && inEndingWindow && dhyanaLastPhaseKey !== 'deep_ending' && dhyanaLastPhaseKey !== 'deep_done') {
+          dhyanaLastPhaseKey = 'deep_ending';
+          stopSacredMusicEngine();
+          stopDeepMeditationAudio(false);
+          syncAudioVibeHeaderUI();
+          const offsetSec = Math.max(0, Math.min(DHYANA_ENDING_AUDIO_SEC - 1, DHYANA_ENDING_AUDIO_SEC - deepRemaining));
+          startDeepEndingAudio(true, offsetSec);
+          showToast('Final 4:25 of Deep Meditation — gentle closing Shanti audio playing.', 'info');
+        }
+
         if (isRunning && deepRemaining === 0 && dhyanaLastPhaseKey !== 'deep_done') {
           dhyanaLastPhaseKey = 'deep_done';
           stopDeepMeditationAudio(false);
+          stopDeepEndingAudio(false);
           playTempleBellChime(false);
           triggerHapticPulse([120, 80, 120]);
           showToast('30-Minute Deep Dhyana Complete! ॥ श्री सीताराम ॥', 'success');
@@ -2448,13 +2477,25 @@
         if (shouldPlayMusicNow()) startSacredMusicEngine();
         timerInterval = setInterval(updateLiveTelemetry, 250);
         if (currentMode === 'meditation_only') {
-          if (getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) {
+          const curElapsed = getElapsedSeconds();
+          if (curElapsed >= DHYANA_PRANAYAMA_TOTAL_SEC) {
             stopSacredMusicEngine();
-            const deepAudio = getDeepMeditationAudioEl();
-            if (!deepMedAudioStartedForSession) {
-              startDeepMeditationAudio(true);
-            } else if (deepAudio && deepAudio.paused && !deepAudio.ended) {
-              startDeepMeditationAudio(false);
+            const deepRemaining = Math.max(0, DHYANA_FULL_GUIDED_SEC - curElapsed);
+            if (deepRemaining > 0 && deepRemaining <= DHYANA_ENDING_AUDIO_SEC) {
+              const endAudio = getDeepEndingAudioEl();
+              const offsetSec = Math.max(0, Math.min(DHYANA_ENDING_AUDIO_SEC - 1, DHYANA_ENDING_AUDIO_SEC - deepRemaining));
+              if (!deepEndingAudioStartedForSession) {
+                startDeepEndingAudio(true, offsetSec);
+              } else if (endAudio && endAudio.paused && !endAudio.ended) {
+                startDeepEndingAudio(false);
+              }
+            } else if (deepRemaining > DHYANA_ENDING_AUDIO_SEC) {
+              const deepAudio = getDeepMeditationAudioEl();
+              if (!deepMedAudioStartedForSession) {
+                startDeepMeditationAudio(true);
+              } else if (deepAudio && deepAudio.paused && !deepAudio.ended) {
+                startDeepMeditationAudio(false);
+              }
             }
           } else {
             unlockDeepMeditationAudio();
@@ -2475,6 +2516,7 @@
         stopDhyanaAnimationLoop();
         stopSacredMusicEngine();
         pauseDeepMeditationAudio();
+        pauseDeepEndingAudio();
         releaseScreenWakeLock();
         updateTimerControlsUI();
         updateLiveTelemetry();
@@ -2646,6 +2688,7 @@
       }
       stopSacredMusicEngine();
       stopDeepMeditationAudio(true);
+      stopDeepEndingAudio(true);
       releaseScreenWakeLock();
       clearActiveTimerSnapshot();
 
@@ -3169,26 +3212,48 @@
 
     let deepMedAudioUnlocked = false;
     let deepMedAudioStartedForSession = false;
+    let deepEndingAudioStartedForSession = false;
 
     function getDeepMeditationAudioEl() {
       return document.getElementById('deep-meditation-audio');
     }
 
-    function syncDeepMeditationAudioUI(inDeepStage = false) {
+    function getDeepEndingAudioEl() {
+      return document.getElementById('deep-ending-audio');
+    }
+
+    function isInDhyanaEndingWindow() {
+      const elapsedSec = getElapsedSeconds();
+      if (elapsedSec < DHYANA_PRANAYAMA_TOTAL_SEC) return false;
+      const deepRemaining = Math.max(0, DHYANA_FULL_GUIDED_SEC - elapsedSec);
+      return deepRemaining > 0 && deepRemaining <= DHYANA_ENDING_AUDIO_SEC;
+    }
+
+    function syncDeepMeditationAudioUI(inDeepStage = false, inEndingWindow = isInDhyanaEndingWindow()) {
       const btn = document.getElementById('btn-deep-audio-toggle');
       const lbl = document.getElementById('deep-audio-toggle-lbl');
-      const audioEl = getDeepMeditationAudioEl();
+      const audioEl = inEndingWindow ? getDeepEndingAudioEl() : getDeepMeditationAudioEl();
       if (!btn) return;
       if (currentMode === 'meditation_only' && inDeepStage) {
         btn.classList.remove('hidden');
         btn.classList.add('inline-flex');
         if (lbl) {
-          if (audioEl && !audioEl.paused && !audioEl.ended) {
-            lbl.textContent = 'Shri Ram Smaran (Playing)';
-          } else if (audioEl && audioEl.ended) {
-            lbl.textContent = 'Replay Smaran';
+          if (inEndingWindow) {
+            if (audioEl && !audioEl.paused && !audioEl.ended) {
+              lbl.textContent = 'Closing Audio (Playing)';
+            } else if (audioEl && audioEl.ended) {
+              lbl.textContent = 'Replay Closing Audio';
+            } else {
+              lbl.textContent = 'Play Closing Audio';
+            }
           } else {
-            lbl.textContent = 'Play Shri Ram Smaran';
+            if (audioEl && !audioEl.paused && !audioEl.ended) {
+              lbl.textContent = 'Shri Ram Smaran (Playing)';
+            } else if (audioEl && audioEl.ended) {
+              lbl.textContent = 'Replay Smaran';
+            } else {
+              lbl.textContent = 'Play Shri Ram Smaran';
+            }
           }
         }
       } else {
@@ -3197,32 +3262,37 @@
       }
     }
 
-    function unlockDeepMeditationAudio() {
-      if (deepMedAudioUnlocked) return;
-      const audioEl = getDeepMeditationAudioEl();
-      if (!audioEl) return;
+    function unlockAudioElementSilent(el, onSuccess) {
+      if (!el) return;
       try {
-        audioEl.muted = true;
-        audioEl.volume = 0;
-        const p = audioEl.play();
+        el.muted = true;
+        el.volume = 0;
+        const p = el.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
             if (getElapsedSeconds() < DHYANA_PRANAYAMA_TOTAL_SEC || !isRunning) {
-              audioEl.pause();
-              audioEl.currentTime = 0;
+              el.pause();
+              el.currentTime = 0;
             }
-            audioEl.muted = false;
-            audioEl.volume = 1;
-            deepMedAudioUnlocked = true;
+            el.muted = false;
+            el.volume = 1;
+            if (onSuccess) onSuccess();
           }).catch(() => {
-            audioEl.muted = false;
-            audioEl.volume = 1;
+            el.muted = false;
+            el.volume = 1;
           });
         }
       } catch (e) {
-        audioEl.muted = false;
-        audioEl.volume = 1;
+        el.muted = false;
+        el.volume = 1;
       }
+    }
+
+    function unlockDeepMeditationAudio() {
+      if (deepMedAudioUnlocked) return;
+      deepMedAudioUnlocked = true;
+      unlockAudioElementSilent(getDeepMeditationAudioEl());
+      unlockAudioElementSilent(getDeepEndingAudioEl());
     }
 
     function startDeepMeditationAudio(restart = true) {
@@ -3255,8 +3325,46 @@
       } catch (e) {}
     }
 
+    function startDeepEndingAudio(restart = true, offsetSec = 0) {
+      const audioEl = getDeepEndingAudioEl();
+      if (!audioEl) return;
+      stopSacredMusicEngine();
+      stopDeepMeditationAudio(false);
+      syncAudioVibeHeaderUI();
+      try {
+        if (restart) {
+          audioEl.currentTime = Math.max(0, Number(offsetSec) || 0);
+        }
+        audioEl.muted = false;
+        audioEl.volume = 1;
+        audioEl.onended = () => syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC, true);
+        audioEl.onpause = () => syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC, true);
+        audioEl.onplay = () => syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC, true);
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            deepEndingAudioStartedForSession = true;
+            syncDeepMeditationAudioUI(true, true);
+          }).catch(() => {
+            syncDeepMeditationAudioUI(true, true);
+            showToast('Tap "Play Closing Audio" to start final 4:25 audio.', 'info');
+          });
+        } else {
+          deepEndingAudioStartedForSession = true;
+          syncDeepMeditationAudioUI(true, true);
+        }
+      } catch (e) {}
+    }
+
     function pauseDeepMeditationAudio() {
       const audioEl = getDeepMeditationAudioEl();
+      if (!audioEl) return;
+      try { audioEl.pause(); } catch (e) {}
+      syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC);
+    }
+
+    function pauseDeepEndingAudio() {
+      const audioEl = getDeepEndingAudioEl();
       if (!audioEl) return;
       try { audioEl.pause(); } catch (e) {}
       syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC);
@@ -3274,7 +3382,32 @@
       syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC);
     }
 
+    function stopDeepEndingAudio(resetFlag = true) {
+      const audioEl = getDeepEndingAudioEl();
+      if (resetFlag) deepEndingAudioStartedForSession = false;
+      if (audioEl) {
+        try {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } catch (e) {}
+      }
+      syncDeepMeditationAudioUI(getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC);
+    }
+
     function toggleDeepMeditationAudio() {
+      if (isInDhyanaEndingWindow()) {
+        const endEl = getDeepEndingAudioEl();
+        if (!endEl) return;
+        if (!endEl.paused && !endEl.ended) {
+          pauseDeepEndingAudio();
+        } else {
+          const curElapsed = getElapsedSeconds();
+          const deepRemaining = Math.max(0, DHYANA_FULL_GUIDED_SEC - curElapsed);
+          const offsetSec = Math.max(0, Math.min(DHYANA_ENDING_AUDIO_SEC - 1, DHYANA_ENDING_AUDIO_SEC - deepRemaining));
+          startDeepEndingAudio(endEl.ended || endEl.currentTime === 0, offsetSec);
+        }
+        return;
+      }
       const audioEl = getDeepMeditationAudioEl();
       if (!audioEl) return;
       if (!audioEl.paused && !audioEl.ended) {
