@@ -12,10 +12,10 @@
   <meta name="theme-color" content="#120705" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
 
-  <!-- Google Fonts: Cinzel, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Cinzel, Inter, Noto Sans Devanagari, Noto Sans Gujarati & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -102,6 +102,37 @@
     .sacred-verse-text {
       font-size: var(--sacred-font-size);
       line-height: 1.85;
+    }
+
+    .sacred-meaning-text {
+      font-size: calc(var(--sacred-font-size) * 0.84);
+      line-height: 1.65;
+    }
+
+    .font-hindi {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+
+    .font-gujarati {
+      font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+    }
+
+    .sacred-lang-pillbar {
+      background: rgba(18, 7, 5, 0.78);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+    }
+
+    html:not(.dark) .sacred-lang-pillbar {
+      background: rgba(255, 247, 228, 0.96) !important;
+      border-color: rgba(217, 119, 6, 0.35) !important;
+    }
+
+    html:not(.dark) .sacred-lang-btn-inactive {
+      color: #78350F !important;
+    }
+
+    html:not(.dark) .sacred-lang-btn-active {
+      color: #120705 !important;
     }
 
     /* Royal Saffron, Cream, White & Gold Light Mode */
@@ -1082,15 +1113,22 @@
             <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
           </svg>
         </div>
-        <p class="font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold">
-          ॥ श्री रामचन्द्र कृपालु भजमन ॥
+        <p id="ram-stuti-eyebrow" class="font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold">
+          ॥ Shri Ramachandra Kripalu Bhajumana ॥
         </p>
-        <h2 class="font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide">
+        <h2 id="ram-stuti-title" class="font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide">
           ॥ Shri Ram Stuti ॥
         </h2>
-        <p class="text-xs text-sandalwood-300 mt-1">
-          Composed by Goswami Tulsidas Ji • Complete Traditional Stuti (Hinglish)
+        <p id="ram-stuti-subtitle" class="text-xs text-sandalwood-300 mt-1">
+          Composed by Goswami Tulsidas Ji • Complete Traditional Stuti (English)
         </p>
+
+        <!-- 3-Language Chooser: English | हिन्दी | ગુજરાતી -->
+        <div class="sacred-lang-pillbar inline-flex items-center p-1 rounded-xl mt-3 gap-1" role="group" aria-label="Shri Ram Stuti Language">
+          <button type="button" id="ram-lang-btn-english" onclick="setRamStutiLanguage('english')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">English</button>
+          <button type="button" id="ram-lang-btn-hindi" onclick="setRamStutiLanguage('hindi')" class="px-3 py-1.5 rounded-lg text-xs font-bold font-hindi transition active:scale-95">हिन्दी</button>
+          <button type="button" id="ram-lang-btn-gujarati" onclick="setRamStutiLanguage('gujarati')" class="px-3 py-1.5 rounded-lg text-xs font-bold font-gujarati transition active:scale-95">ગુજરાતી</button>
+        </div>
       </div>
 
       <!-- Rendered Complete Shri Ram Stuti Verses -->
@@ -1106,15 +1144,22 @@
         <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 via-saffron-500 to-amber-700 flex items-center justify-center shadow-lg shadow-saffron-500/30 border-2 border-gold-200/70 mb-3">
           <i data-lucide="flame" class="w-7 h-7 text-temple-950 fill-gold-300"></i>
         </div>
-        <p class="font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold">
-          ॥ जय बजरंगबली • संकट मोचन ॥
+        <p id="chalisa-eyebrow" class="font-sacred text-[11px] uppercase tracking-[0.26em] text-saffron-400 font-bold">
+          ॥ Jai Bajrangbali • Sankat Mochan ॥
         </p>
-        <h2 class="font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide">
+        <h2 id="chalisa-title" class="font-sacred text-xl sm:text-2xl font-extrabold text-gold-300 mt-1 tracking-wide">
           ॥ Shri Hanuman Chalisa ॥
         </h2>
-        <p class="text-xs text-sandalwood-300 mt-1">
-          Opening Doha • All 40 Chaupais • Closing Doha (Hinglish)
+        <p id="chalisa-subtitle" class="text-xs text-sandalwood-300 mt-1">
+          Opening Doha • All 40 Chaupais • Closing Doha (English)
         </p>
+
+        <!-- 3-Language Chooser: English | हिन्दी | ગુજરાતી -->
+        <div class="sacred-lang-pillbar inline-flex items-center p-1 rounded-xl mt-3 gap-1" role="group" aria-label="Shri Hanuman Chalisa Language">
+          <button type="button" id="chalisa-lang-btn-english" onclick="setHanumanChalisaLanguage('english')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">English</button>
+          <button type="button" id="chalisa-lang-btn-hindi" onclick="setHanumanChalisaLanguage('hindi')" class="px-3 py-1.5 rounded-lg text-xs font-bold font-hindi transition active:scale-95">हिन्दी</button>
+          <button type="button" id="chalisa-lang-btn-gujarati" onclick="setHanumanChalisaLanguage('gujarati')" class="px-3 py-1.5 rounded-lg text-xs font-bold font-gujarati transition active:scale-95">ગુજરાતી</button>
+        </div>
       </div>
 
       <!-- Rendered Complete Shri Hanuman Chalisa Verses -->
@@ -1376,7 +1421,9 @@
       musicSource: 'apple',
       vibrationEnabled: true,
       darkMode: true,
-      readingFontSize: 16
+      readingFontSize: 16,
+      ramStutiLang: 'english',
+      chalisaLang: 'english'
     };
 
     const SHRI_RAM_QUOTES = [
@@ -4198,165 +4245,591 @@
     }
 
     // ---------------------------------------------------------
-    // SHRI RAM STUTI & SHRI HANUMAN CHALISA (AUTHENTIC HINGLISH)
+    // SHRI RAM STUTI & SHRI HANUMAN CHALISA (ENGLISH / HINDI / GUJARATI)
     // ---------------------------------------------------------
     const SHRI_RAM_STUTI_DATA = [
       {
-        label: 'Verse 1',
-        lines: [
+        label: { english: 'Verse 1 (Doha)', hindi: 'श्लोक १', gujarati: 'શ્લોક ૧' },
+        english: [
           'Shri Ramachandra Kripalu Bhajumana Harana Bhavabhaya Daarunam',
           'Nava Kanja Lochana Kanja Mukha Kara Kanja Pada Kanjaarunam'
+        ],
+        meaning: 'Worship the compassionate Shri Ramachandra, remover of the terrible fear of worldly existence; whose eyes are like fresh lotuses, face like a lotus, hands like lotuses, and feet like crimson lotuses.',
+        hindi: [
+          'श्रीरामचन्द्र कृपालु भजुमन हरण भवभय दारुणम् ।',
+          'नवकञ्ज लोचन कञ्ज मुख कर कञ्ज पद कञ्जारुणम् ॥'
+        ],
+        gujarati: [
+          'શ્રીરામચંદ્ર કૃપાલુ ભજુમન હરણ ભવભય દારુણમ્ ।',
+          'નવકંજ લોચન કંજ મુખ કર કંજ પદ કંજારુણમ્ ॥'
         ]
       },
       {
-        label: 'Verse 2',
-        lines: [
+        label: { english: 'Verse 2', hindi: 'श्लोक २', gujarati: 'શ્લોક ૨' },
+        english: [
           'Kandarpa Aganita Amita Chhavi Nava Neela Neerada Sundaram',
           'Patapeeta Maanahum Tadita Ruchi Shuchi Naumi Janaka Sutaavaram'
+        ],
+        meaning: 'A form more enchanting than millions of Cupids, dark and radiant like a beautiful fresh blue raincloud; clad in yellow garments gleaming like lightning—I bow to the pure Lord, beloved of Devi Sita, daughter of King Janaka.',
+        hindi: [
+          'कन्दर्प अगणित अमित छवि नवनील नीरद सुन्दरम् ।',
+          'पटपीत मानहुँ तडित रुचि शुचि नौमि जनक सुतावरम् ॥'
+        ],
+        gujarati: [
+          'કંદર્પ અગણિત અમિત છવિ નવનીલ નીરદ સુંદરમ્ ।',
+          'પટપીત માનહું તડિત રુચિ શુચિ નૌમિ જનક સુતાવરમ્ ॥'
         ]
       },
       {
-        label: 'Verse 3',
-        lines: [
+        label: { english: 'Verse 3', hindi: 'श्लोक ३', gujarati: 'શ્લોક ૩' },
+        english: [
           'Bhaju Deena Bandhu Dinesh Daanav Daityavansha Nikandanam',
           'Raghunanda Aananda Kanda Kaushala Chanda Dasharatha Nandanam'
+        ],
+        meaning: 'Worship the friend of the distressed, radiant like the Sun, destroyer of wicked demons; delight of the Raghu race, root of bliss, moon of Kosala, and beloved son of King Dasharatha.',
+        hindi: [
+          'भजु दीनबन्धु दिनेश दानव दैत्यवंशनिकन्दनम् ।',
+          'रघुनन्द आनन्दकन्द कोशलचन्द दशरथ नन्दनम् ॥'
+        ],
+        gujarati: [
+          'ભજુ દીનબંધુ દિનેશ દાનવ દૈત્યવંશનિકંદનમ્ ।',
+          'રઘુનંદ આનંદકંદ કોશલચંદ દશરથ નંદનમ્ ॥'
         ]
       },
       {
-        label: 'Verse 4',
-        lines: [
+        label: { english: 'Verse 4', hindi: 'श्लोक ४', gujarati: 'શ્લોક ૪' },
+        english: [
           'Sira Mukuta Kundala Tilaka Chaaru Udaaru Anga Vibhooshanam',
           'Aajaanu Bhuja Shara Chaapadhara Sangraama-jita-khara Dooshanam'
+        ],
+        meaning: 'Adorned with a crown upon His head, glowing earrings, graceful tilak, and noble jewels on every limb; mighty arms reaching His knees, holding bow and arrows, victorious in battle over Khara and Dushana.',
+        hindi: [
+          'सिर मुकुट कुण्डल तिलक चारु उदार अङ्ग विभूषणम् ।',
+          'आजानुभुज शर चापधर सङ्ग्राम जित खरदूषणम् ॥'
+        ],
+        gujarati: [
+          'સિર મુકુટ કુંડલ તિલક ચારુ ઉદાર અંગ વિભૂષણમ્ ।',
+          'આજાનુભુજ શર ચાપધર સંગ્રામ જિત ખરદૂષણમ્ ॥'
         ]
       },
       {
-        label: 'Verse 5',
-        lines: [
+        label: { english: 'Verse 5', hindi: 'श्लोक ५', gujarati: 'શ્લોક ૫' },
+        english: [
           'Iti Vadati Tulsidas Shankar Shesha Muni Manaranjanam',
           'Mama Hridayakanja Nivaas Kuru Kaamaadi Khaladal Ganjanam'
+        ],
+        meaning: 'Tulsidas says: O Lord Shiva, Shesha, and great sages delight in singing Your divine qualities; may You always reside in the lotus of my heart and destroy inner foes such as desire and anger.',
+        hindi: [
+          'इति वदति तुलसीदास शङ्कर शेष मुनि मन रञ्जनम् ।',
+          'मम हृदयकञ्ज निवास कुरु कामादि खलदल गञ्जनम् ॥'
+        ],
+        gujarati: [
+          'ઇતિ વદતિ તુલસીદાસ શંકર શેષ મુનિ મન રંજનમ્ ।',
+          'મમ હૃદયકંજ નિવાસ કુરુ કામાદિ ખલદલ ગંજનમ્ ॥'
         ]
       },
       {
-        label: 'Chhanda',
-        lines: [
+        label: { english: 'Chhanda', hindi: 'छन्द', gujarati: 'છંદ' },
+        english: [
           'Mana Jaahi Raachyo Milahi So Varu Sahaja Sundara Saamvaro',
           'Karuna Nidhaana Sujaana Sheelu Sneha Jaanata Raavaro',
           'Ehi Bhaanti Gouri Aaseesa Suna Siya Sahita Hiya Harshita Ali',
           'Tulasi Bhavaanihi Pooji Puni-Puni Mudita Mana Mandira Chali'
+        ],
+        meaning: 'He upon whom your heart is devoted—that naturally handsome, compassionate, all-knowing Lord is the root of all auspiciousness, protector of the virtuous, and source of joy for all. Hearing Gauri’s blessing, Devi Sita and Her companions rejoiced deeply and, worshipping Bhavani again and again, returned happily to the palace.',
+        hindi: [
+          'मन जाहि राच्यो मिलहि सो बरु सहज सुन्दर साँवरो ।',
+          'करुना निधान सुजान सीलु सनेहु जानत रावरो ॥',
+          'एहि भाँति गौरि असीस सुनि सिय सहित हियँ हरषीं अली ।',
+          'तुलसी भवानिहि पूजि पुनि पुनि मुदित मन मन्दिर चली ॥'
+        ],
+        gujarati: [
+          'મન જાહિ રાચ્યો મિલહિ સો બરુ સહજ સુંદર સાંવરો ।',
+          'કરુના નિધાન સુજાન સીલુ સનેહુ જાનત રાવરો ॥',
+          'એહિ ભાંતિ ગૌરિ અસીસ સુનિ સિય સહિત હિયં હરષીં અલી ।',
+          'તુલસી ભવાનિહિ પૂજિ પુનિ પુનિ મુદિત મન મંદિર ચલી ॥'
         ]
       },
       {
-        label: 'Soratha',
-        lines: [
+        label: { english: 'Soratha', hindi: 'सोरठा', gujarati: 'સોરઠા' },
+        english: [
           'Jaani Gouri Anukoola Siya Hiya Harshu Na Jaai Kahi',
           'Manjula Mangala Moola Vaam Anga Farkan Lage'
+        ],
+        meaning: 'To those whom Goddess Gauri (and Sita) is favorable, no sorrow ever comes near; Sita’s heart filled with indescribable joy, and by remembering the auspicious form of Shri Ramachandra all difficulties and dangers are removed.',
+        hindi: [
+          'जानि गौरि अनुकूल सिय हिय हरषु न जाइ कहि ।',
+          'मञ्जुल मङ्गल मूल बाम अङ्ग फरकन लगे ॥'
+        ],
+        gujarati: [
+          'જાનિ ગૌરિ અનુકૂલ સિય હિય હરષુ ન જાઇ કહિ ।',
+          'મંજુલ મંગલ મૂલ બામ અંગ ફરકન લગે ॥'
         ]
       }
     ];
 
     const HANUMAN_CHALISA_DATA = {
-      openingDoha: [
-        'Shri Guru Charan Saroj Raj, Nij Manu Mukuru Sudhari',
-        'Baranau Raghuvar Bimal Jasu, Jo Dayaku Phal Chari',
-        'Buddhiheen Tanu Janike, Sumirau Pavan-Kumar',
-        'Bal Budhi Vidya Dehu Mohi, Harahu Kalesh Bikar'
-      ],
+      openingDoha: {
+        english: [
+          'Shri Guru Charan Saroj Raj, Nij Manu Mukuru Sudhari',
+          'Baranau Raghuvar Bimal Jasu, Jo Dayaku Phal Chari',
+          'Buddhiheen Tanu Janike, Sumirau Pavan-Kumar',
+          'Bal Budhi Vidya Dehu Mohi, Harahu Kalesh Bikar'
+        ],
+        meaning: 'Cleansing the mirror of my mind with the sacred dust of Shri Guru’s lotus feet, I sing the spotless glory of Shri Raghuvira, bestower of the four fruits of life. Knowing myself lacking in wisdom, I remember Pavan-Kumar (Hanuman): grant me strength, wisdom, and true knowledge, and remove all my sorrows and imperfections.',
+        hindi: [
+          'श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि ।',
+          'बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि ॥',
+          'बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार ।',
+          'बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार ॥'
+        ],
+        gujarati: [
+          'શ્રીગુરુ ચરન સરોજ રજ, નિજ મનુ મુકુરુ સુધારિ ।',
+          'બરનઉં રઘુબર બિમલ જસુ, જો દાયકુ ફલ ચારિ ॥',
+          'બુદ્ધિહીન તનુ જાનિકે, સુમિરૌં પવન-કુમાર ।',
+          'બલ બુધિ બિદ્યા દેહુ મોહિં, હરહુ કલેસ બિકાર ॥'
+        ]
+      },
       chaupais: [
-        ['Jai Hanuman Gyan Gun Sagar', 'Jai Kapis Tihun Lok Ujagar'],
-        ['Ram Doot Atulit Bal Dhama', 'Anjani-Putra Pavansut Nama'],
-        ['Mahabir Vikram Bajrangi', 'Kumati Nivar Sumati Ke Sangi'],
-        ['Kanchan Varan Viraj Subesa', 'Kanan Kundal Kunchit Kesha'],
-        ['Hath Vajra Aur Dhwaja Viraje', 'Kaandhe moonj janeu saaje'],
-        ['Sankar suvan kesri Nandan', 'Tej prataap maha jag vandan'],
-        ['Vidyavaan guni ati chatur', 'Ram kaj karibe ko aatur'],
-        ['Prabhu charitra sunibe ko rasiya', 'Ram Lakhan Sita man Basiya'],
-        ['Sukshma roop dhari Siyahi dikhava', 'Vikat roop dhari lank jalava'],
-        ['Bhim roop dhari asur sanhare', 'Ramachandra ke kaj sanvare'],
-        ['Laye Sanjivan Lakhan Jiyaye', 'Shri Raghuvir Harashi ur laye'],
-        ['Raghupati Kinhi bahut badai', 'Tum mama priya Bharat-hi-sam bhai'],
-        ['Sahas badan tumharo yash gaave', 'As kahi Shripati kanth lagaave'],
-        ['Sankadhik Brahmaadi Muneesa', 'Narad Sarad sahit Aheesa'],
-        ['Yam Kuber Dikpaal Jahan te', 'Kavi kovid kahi sake kahan te'],
-        ['Tum upkar Sugreevahin keenha', 'Ram milaye rajpad deenha'],
-        ['Tumhro mantra Vibheeshan maana', 'Lankeshwar Bhaye Sab jag jana'],
-        ['Yug sahasra yojan par Bhanu', 'Leelyo tahi madhur phal janu'],
-        ['Prabhu mudrika meli mukh mahee', 'Jaladhi langhi gaye achraj nahee'],
-        ['Durgam kaj jagat ke jete', 'Sugam anugraha tumhre tete'],
-        ['Ram duwaare tum rakhvare', 'Hot na agya binu paisare'],
-        ['Sab sukh lahai tumhari sarna', 'Tum rakshak kahu ko darna'],
-        ['Aapan tej samharo aapai', 'Teenon lok hank te kanpai'],
-        ['Bhoot pisaach Nikat nahin aavai', 'Mahavir jab naam sunavai'],
-        ['Nase rog harae sab peera', 'Japat nirantar Hanumat beera'],
-        ['Sankat se Hanuman chhudavai', 'Man Kram Vachan dhyan jo lavai'],
-        ['Sab par Ram tapasvee raja', 'Tin ke kaj sakal Tum saja'],
-        ['Aur manorath jo koi lavai', 'Soi amit jeevan phal pavai'],
-        ['Charon jug partap tumhara', 'Hai parsiddh jagat ujiyara'],
-        ['Sadhu sant ke tum rakhware', 'Asur nikandan Ram dulare'],
-        ['Asht siddhi nau nidhi ke data', 'As bar deen Janki mata'],
-        ['Ram rasayan tumhre pasa', 'Sada raho Raghupati ke dasa'],
-        ['Tumhre bhajan Ram ko pavai', 'Janam janam ke dukh bisravai'],
-        ['Antakaal Raghuvarpur jaayi', 'Jahan janm Hari-bhakt kahaayi'],
-        ['Aur devta chitt na dharai', 'Hanumat seyi sarv sukh karai'],
-        ['Sankat katai mitai sab peera', 'Jo sumirai Hanumat balbeera'],
-        ['Jai Jai Jai Hanuman Gosain', 'Kripa karahu Gurudev ki naai'],
-        ['Jo sat baar paath kar koi', 'Chhootahin bandhi maha sukh hoi'],
-        ['Jo yah padhe Hanuman Chalisa', 'Hoye siddh saakhi Gaureesa'],
-        ['Tulsidas sada hari chera', 'Keejai Naath hridaya mein dera']
+        {
+          english: ['Jai Hanuman Gyan Gun Sagar', 'Jai Kapis Tihun Lok Ujagar'],
+          meaning: 'Victory to Lord Hanuman, ocean of wisdom and virtue; victory to the Lord of the Vanaras, illuminating all three worlds.',
+          hindi: ['जय हनुमान ज्ञान गुन सागर ।', 'जय कपीस तिहुँ लोक उजागर ॥'],
+          gujarati: ['જય હનુમાન જ્ઞાન ગુન સાગર ।', 'જય કપીસ તિહું લોક ઉજાગર ॥']
+        },
+        {
+          english: ['Ram Doot Atulit Bal Dhama', 'Anjani-Putra Pavansut Nama'],
+          meaning: 'Envoy of Lord Ram, abode of immeasurable strength; known as the son of Anjani and offspring of the Wind God.',
+          hindi: ['राम दूत अतुलित बल धामा ।', 'अंजनि-पुत्र पवनसुत नामा ॥'],
+          gujarati: ['રામ દૂત અતુલિત બલ ધામા ।', 'અંજનિ-પુત્ર પવનસુત નામા ॥']
+        },
+        {
+          english: ['Mahabir Vikram Bajrangi', 'Kumati Nivar Sumati Ke Sangi'],
+          meaning: 'Great hero, mighty and thunderbolt-bodied; dispeller of misguided thoughts and companion of pure wisdom.',
+          hindi: ['महाबीर बिक्रम बजरंगी ।', 'कुमति निवार सुमति के संगी ॥'],
+          gujarati: ['મહાબીર બિક્રમ બજરંગી ।', 'કુમતિ નિવાર સુમતિ કે સંગી ॥']
+        },
+        {
+          english: ['Kanchan Varan Viraj Subesa', 'Kanan Kundal Kunchit Kesha'],
+          meaning: 'Resplendent with a golden hue and noble attire, adorned with radiant earrings and graceful curling hair.',
+          hindi: ['कंचन बरन बिराज सुबेसा ।', 'कानन कुण्डल कुंचित केसा ॥'],
+          gujarati: ['કંચન બરન બિરાજ સુબેસા ।', 'કાનન કુંડલ કુંચિત કેસા ॥']
+        },
+        {
+          english: ['Hath Vajra Aur Dhwaja Viraje', 'Kaandhe moonj janeu saaje'],
+          meaning: 'In Your hands shine the thunderbolt mace and sacred banner, and across Your shoulder rests the sacred Munja thread.',
+          hindi: ['हाथ बज्र औ ध्वजा बिराजै ।', 'काँधे मूँज जनेऊ साजै ॥'],
+          gujarati: ['હાથ બજ્ર ઔ ધ્વજા બિરાજૈ ।', 'કાંધે મૂંજ જનેઊ સાજૈ ॥']
+        },
+        {
+          english: ['Sankar suvan kesri Nandan', 'Tej prataap maha jag vandan'],
+          meaning: 'Incarnation of Lord Shiva and beloved son of Kesari; Your radiant majesty is revered across the entire universe.',
+          hindi: ['संकर सुवन केसरीनन्दन ।', 'तेज प्रताप महा जग बन्दन ॥'],
+          gujarati: ['સંકર સુવન કેસરીનંદન ।', 'તેજ પ્રતાપ મહા જગ બંદન ॥']
+        },
+        {
+          english: ['Vidyavaan guni ati chatur', 'Ram kaj karibe ko aatur'],
+          meaning: 'Supremely learned, virtuous, and extraordinarily wise; ever eager to accomplish the sacred work of Lord Ram.',
+          hindi: ['बिद्यावान गुनी अति चातुर ।', 'राम काज करिबे को आतुर ॥'],
+          gujarati: ['બિદ્યાવાન ગુની અતિ ચાતુર ।', 'રામ કાજ કરિબે કો આતુર ॥']
+        },
+        {
+          english: ['Prabhu charitra sunibe ko rasiya', 'Ram Lakhan Sita man Basiya'],
+          meaning: 'Delighting deeply in listening to the Lord’s sacred stories; Shri Ram, Lakshman, and Mata Sita forever dwell in Your heart.',
+          hindi: ['प्रभु चरित्र सुनिबे को रसिया ।', 'राम लखन सीता मन बसिया ॥'],
+          gujarati: ['પ્રભુ ચરિત્ર સુનિબે કો રસિયા ।', 'રામ લખન સીતા મન બસિયા ॥']
+        },
+        {
+          english: ['Sukshma roop dhari Siyahi dikhava', 'Vikat roop dhari lank jalava'],
+          meaning: 'Assuming a tiny form You appeared before Mata Sita, and taking a fierce form You set Lanka ablaze.',
+          hindi: ['सूक्ष्म रूप धरि सियहिं दिखावा ।', 'बिकट रूप धरि लंक जरावा ॥'],
+          gujarati: ['સૂક્ષ્મ રૂપ ધરિ સિયહિં દિખાવા ।', 'બિકટ રૂપ ધરિ લંક જરાવા ॥']
+        },
+        {
+          english: ['Bhim roop dhari asur sanhare', 'Ramachandra ke kaj sanvare'],
+          meaning: 'Assuming a colossal form You vanquished the demons and fulfilled every mission of Lord Shri Ramachandra.',
+          hindi: ['भीम रूप धरि असुर सँहारे ।', 'रामचन्द्र के काज सँवारे ॥'],
+          gujarati: ['ભીમ રૂપ ધરિ અસુર સંહારે ।', 'રામચંદ્ર કે કાજ સંવારે ॥']
+        },
+        {
+          english: ['Laye Sanjivan Lakhan Jiyaye', 'Shri Raghuvir Harashi ur laye'],
+          meaning: 'Bringing the life-restoring Sanjivani herb You revived Lakshman, and Shri Raghuvira joyfully embraced You.',
+          hindi: ['लाय सजीवन लखन जियाये ।', 'श्रीरघुबीर हरषि उर लाये ॥'],
+          gujarati: ['લાય સજીવન લખન જિયાયે ।', 'શ્રીરઘુબીર હરષિ ઉર લાયે ॥']
+        },
+        {
+          english: ['Raghupati Kinhi bahut badai', 'Tum mama priya Bharat-hi-sam bhai'],
+          meaning: 'Lord Raghupati praised You highly, saying: “You are as dear to Me as My own brother Bharata.”',
+          hindi: ['रघुपति कीन्ही बहुत बड़ाई ।', 'तुम मम प्रिय भरतहि सम भाई ॥'],
+          gujarati: ['રઘુપતિ કીન્હી બહુત બડાઈ ।', 'તુમ મમ પ્રિય ભરતહિ સમ ભાઈ ॥']
+        },
+        {
+          english: ['Sahas badan tumharo yash gaave', 'As kahi Shripati kanth lagaave'],
+          meaning: '“A thousand mouths (Shesha) sing Your glory,” saying this, Lord Shripati clasped You to His heart.',
+          hindi: ['सहस बदन तुम्हरो जस गावैं ।', 'अस कहि श्रीपति कण्ठ लगावैं ॥'],
+          gujarati: ['સહસ બદન તુમ્હરો જસ ગાવૈં ।', 'અસ કહિ શ્રીપતિ કંઠ લગાવૈં ॥']
+        },
+        {
+          english: ['Sankadhik Brahmaadi Muneesa', 'Narad Sarad sahit Aheesa'],
+          meaning: 'Sanaka and the sages, Lord Brahma and great seers, Narada, Goddess Saraswati, and Shesha the serpent king—',
+          hindi: ['सनकादिक ब्रह्मादि मुनीसा ।', 'नारद सारद सहित अहीसा ॥'],
+          gujarati: ['સનકાદિક બ્રહ્માદિ મુનીસા ।', 'નારદ સારદ સહિત અહીસા ॥']
+        },
+        {
+          english: ['Yam Kuber Dikpaal Jahan te', 'Kavi kovid kahi sake kahan te'],
+          meaning: 'Yama, Kubera, the guardians of all directions, poets, and scholars—none can fully express Your boundless glory.',
+          hindi: ['जम कुबेर दिगपाल जहाँ ते ।', 'कबि कोबिद कहि सके कहाँ ते ॥'],
+          gujarati: ['જમ કુબેર દિગપાલ જહાં તે ।', 'કબિ કોબિદ કહિ સકે કહાં તે ॥']
+        },
+        {
+          english: ['Tum upkar Sugreevahin keenha', 'Ram milaye rajpad deenha'],
+          meaning: 'You did a great favor to Sugriva, uniting him with Lord Ram and restoring him to his royal throne.',
+          hindi: ['तुम उपकार सुग्रीवहिं कीन्हा ।', 'राम मिलाय राज पद दीन्हा ॥'],
+          gujarati: ['તુમ ઉપકાર સુગ્રીવહિં કીન્હા ।', 'રામ મિલાય રાજ પદ દીન્હા ॥']
+        },
+        {
+          english: ['Tumhro mantra Vibheeshan maana', 'Lankeshwar Bhaye Sab jag jana'],
+          meaning: 'Vibhishana heeded Your wise counsel and became King of Lanka—this is renowned throughout the whole world.',
+          hindi: ['तुम्हरो मन्त्र बिभीषन माना ।', 'लंकेस्वर भए सब जग जाना ॥'],
+          gujarati: ['તુમ્હરો મંત્ર બિભીષન માના ।', 'લંકેસ્વર ભએ સબ જગ જાના ॥']
+        },
+        {
+          english: ['Yug sahasra yojan par Bhanu', 'Leelyo tahi madhur phal janu'],
+          meaning: 'The Sun, situated at a distance of thousands of yojanas, was swallowed by You as a sweet fruit.',
+          hindi: ['जुग सहस्र जोजन पर भानू ।', 'लील्यो ताहि मधुर फल जानू ॥'],
+          gujarati: ['જુગ સહસ્ર જોજન પર ભાનૂ ।', 'લીલ્યો તાહિ મધુર ફલ જાનૂ ॥']
+        },
+        {
+          english: ['Prabhu mudrika meli mukh mahee', 'Jaladhi langhi gaye achraj nahee'],
+          meaning: 'Holding the Lord’s signet ring in Your mouth, it is no wonder You leaped effortlessly across the vast ocean.',
+          hindi: ['प्रभु मुद्रिका मेलि मुख माहीं ।', 'जलधि लाँघि गये अचरज नाहीं ॥'],
+          gujarati: ['પ્રભુ મુદ્રિકા મેલિ મુખ માહીં ।', 'જલધિ લાંઘિ ગયે અચરજ નાહીં ॥']
+        },
+        {
+          english: ['Durgam kaj jagat ke jete', 'Sugam anugraha tumhre tete'],
+          meaning: 'All arduous tasks in this world become easy and smooth by Your divine grace.',
+          hindi: ['दुर्गम काज जगत के जेते ।', 'सुगम अनुग्रह तुम्हरे तेते ॥'],
+          gujarati: ['દુર્ગમ કાજ જગત કે જેતે ।', 'સુગમ અનુગ્રહ તુમ્હરે તેતે ॥']
+        },
+        {
+          english: ['Ram duwaare tum rakhvare', 'Hot na agya binu paisare'],
+          meaning: 'You are the guardian at Lord Ram’s door; without Your permission none can enter His divine court.',
+          hindi: ['राम दुआरे तुम रखवारे ।', 'होत न आज्ञा बिनु पैसारे ॥'],
+          gujarati: ['રામ દુઆરે તુમ રખવારે ।', 'હોત ન આજ્ઞા બિનુ પૈસારે ॥']
+        },
+        {
+          english: ['Sab sukh lahai tumhari sarna', 'Tum rakshak kahu ko darna'],
+          meaning: 'All joy is attained by taking refuge in You; with You as protector, what fear can ever exist?',
+          hindi: ['सब सुख लहै तुम्हारी सरना ।', 'तुम रक्षक काहू को डर ना ॥'],
+          gujarati: ['સબ સુખ લહૈ તુમ્હારી સરના ।', 'તુમ રક્ષક કાહૂ કો ડર ના ॥']
+        },
+        {
+          english: ['Aapan tej samharo aapai', 'Teenon lok hank te kanpai'],
+          meaning: 'Only You Yourself can contain Your mighty radiance; at Your thunderous roar all three worlds tremble.',
+          hindi: ['आपन तेज सम्हारो आपै ।', 'तीनों लोक हाँक तें काँपै ॥'],
+          gujarati: ['આપન તેજ સમ્હારો આપૈ ।', 'તીનોં લોક હાંક તેં કાંપૈ ॥']
+        },
+        {
+          english: ['Bhoot pisaach Nikat nahin aavai', 'Mahavir jab naam sunavai'],
+          meaning: 'No negative spirits or dark forces dare approach when the sacred name of Mahavir Hanuman is recited.',
+          hindi: ['भूत पिसाच निकट नहिं आवै ।', 'महाबीर जब नाम सुनावै ॥'],
+          gujarati: ['ભૂત પિસાચ નિકટ નહિં આવૈ ।', 'મહાબીર જબ નામ સુનાવૈ ॥']
+        },
+        {
+          english: ['Nase rog harae sab peera', 'Japat nirantar Hanumat beera'],
+          meaning: 'All ailments vanish and every pain is removed by continuously repeating the name of heroic Hanuman.',
+          hindi: ['नासै रोग हरै सब पीरा ।', 'जपत निरन्तर हनुमत बीरा ॥'],
+          gujarati: ['નાસૈ રોગ હરૈ સબ પીરા ।', 'જપત નિરંતર હનુમત બીરા ॥']
+        },
+        {
+          english: ['Sankat se Hanuman chhudavai', 'Man Kram Vachan dhyan jo lavai'],
+          meaning: 'Lord Hanuman frees from every crisis those who meditate upon Him with sincerity in thought, deed, and word.',
+          hindi: ['संकट तें हनुमान छुड़ावै ।', 'मन क्रम बचन ध्यान जो लावै ॥'],
+          gujarati: ['સંકટ તેં હનુમાન છુડાવૈ ।', 'મન ક્રમ બચન ધ્યાન જો લાવૈ ॥']
+        },
+        {
+          english: ['Sab par Ram tapasvee raja', 'Tin ke kaj sakal Tum saja'],
+          meaning: 'Shri Ram is the supreme ascetic Sovereign over all, yet You gracefully accomplished every one of His missions.',
+          hindi: ['सब पर राम तपस्वी राजा ।', 'तिन के काज सकल तुम साजा ॥'],
+          gujarati: ['સબ પર રામ તપસ્વી રાજા ।', 'તિન કે કાજ સકલ તુમ સાજા ॥']
+        },
+        {
+          english: ['Aur manorath jo koi lavai', 'Soi amit jeevan phal pavai'],
+          meaning: 'And whoever brings any noble aspiration before You obtains boundless, fulfilling fruits in life.',
+          hindi: ['और मनोरथ जो कोई लावै ।', 'सोई अमित जीवन फल पावै ॥'],
+          gujarati: ['ઔર મનોરથ જો કોઈ લાવૈ ।', 'સોઈ અમિત જીવન ફલ પાવૈ ॥']
+        },
+        {
+          english: ['Charon jug partap tumhara', 'Hai parsiddh jagat ujiyara'],
+          meaning: 'Across all four ages Your glory shines, celebrated throughout the world as its radiant light.',
+          hindi: ['चारों जुग परताप तुम्हारा ।', 'है परसिद्ध जगत उजियारा ॥'],
+          gujarati: ['ચારોં જુગ પરતાપ તુમ્હારા ।', 'હૈ પરસિદ્ધ જગત ઉજિયારા ॥']
+        },
+        {
+          english: ['Sadhu sant ke tum rakhware', 'Asur nikandan Ram dulare'],
+          meaning: 'You are the protector of sages and saints, destroyer of evil forces, and dearest beloved of Lord Ram.',
+          hindi: ['साधु सन्त के तुम रखवारे ।', 'असुर निकन्दन राम दुलारे ॥'],
+          gujarati: ['સાધુ સંત કે તુમ રખવારે ।', 'અસુર નિકંદન રામ દુલારે ॥']
+        },
+        {
+          english: ['Asht siddhi nau nidhi ke data', 'As bar deen Janki mata'],
+          meaning: 'Bestower of the eight spiritual powers and nine treasures—such was the blessing granted to You by Mother Janaki.',
+          hindi: ['अष्ट सिद्धि नौ निधि के दाता ।', 'अस बर दीन जानकी माता ॥'],
+          gujarati: ['અષ્ટ સિદ્ધિ નૌ નિધિ કે દાતા ।', 'અસ બર દીન જાનકી માતા ॥']
+        },
+        {
+          english: ['Ram rasayan tumhre pasa', 'Sada raho Raghupati ke dasa'],
+          meaning: 'You hold the sacred elixir of Ram-devotion; may You forever remain the cherished servant of Lord Raghupati.',
+          hindi: ['राम रसायन तुम्हरे पासा ।', 'सदा रहो रघुपति के दासा ॥'],
+          gujarati: ['રામ રસાયન તુમ્હરે પાસા ।', 'સદા રહો રઘુપતિ કે દાસા ॥']
+        },
+        {
+          english: ['Tumhre bhajan Ram ko pavai', 'Janam janam ke dukh bisravai'],
+          meaning: 'Through devotion unto You one attains Lord Shri Ram and forgets the sorrows of countless births.',
+          hindi: ['तुम्हरे भजन राम को पावै ।', 'जनम जनम के दुख बिसरावै ॥'],
+          gujarati: ['તુમ્હરે ભજન રામ કો પાવૈ ।', 'જનમ જનમ કે દુખ બિસરાવૈ ॥']
+        },
+        {
+          english: ['Antakaal Raghuvarpur jaayi', 'Jahan janm Hari-bhakt kahaayi'],
+          meaning: 'At life’s end one reaches the divine abode of Shri Ram, or wherever reborn, is known as a true devotee of Hari.',
+          hindi: ['अन्त काल रघुबर पुर जाई ।', 'जहाँ जन्म हरि-भक्त कहाई ॥'],
+          gujarati: ['અંત કાલ રઘુબર પુર જાઈ ।', 'જહાં જન્મ હરિ-ભક્ત કહાઈ ॥']
+        },
+        {
+          english: ['Aur devta chitt na dharai', 'Hanumat seyi sarv sukh karai'],
+          meaning: 'Even without fixing the mind elsewhere, devoted service to Lord Hanuman alone grants complete happiness.',
+          hindi: ['और देवता चित्त न धरई ।', 'हनुमत सेइ सर्ब सुख करई ॥'],
+          gujarati: ['ઔર દેવતા ચિત્ત ન ધરઈ ।', 'હનુમત સેઇ સર્બ સુખ કરઈ ॥']
+        },
+        {
+          english: ['Sankat katai mitai sab peera', 'Jo sumirai Hanumat balbeera'],
+          meaning: 'Every crisis is severed and all suffering dissolves for one who remembers the mighty, heroic Hanuman.',
+          hindi: ['संकट कटै मिटै सब पीरा ।', 'जो सुमिरै हनुमत बलबीरा ॥'],
+          gujarati: ['સંકટ કટૈ મિટૈ સબ પીરા ।', 'જો સુમિરૈ હનુમત બલબીરા ॥']
+        },
+        {
+          english: ['Jai Jai Jai Hanuman Gosain', 'Kripa karahu Gurudev ki naai'],
+          meaning: 'Victory, victory, victory to Lord Hanuman, Master of the senses; shower Your grace upon me like a compassionate Guru.',
+          hindi: ['जै जै जै हनुमान गोसाईं ।', 'कृपा करहु गुरुदेव की नाईं ॥'],
+          gujarati: ['જૈ જૈ જૈ હનુમાન ગોસાઈં ।', 'કૃપા કરહુ ગુરુદેવ કી નાઈં ॥']
+        },
+        {
+          english: ['Jo sat baar paath kar koi', 'Chhootahin bandhi maha sukh hoi'],
+          meaning: 'Whoever recites this sacred Chalisa one hundred times is freed from every bondage and attains supreme bliss.',
+          hindi: ['जो सत बार पाठ कर कोई ।', 'छूटहि बन्दि महा सुख होई ॥'],
+          gujarati: ['જો સત બાર પાઠ કર કોઈ ।', 'છૂટહિ બંદિ મહા સુખ હોઈ ॥']
+        },
+        {
+          english: ['Jo yah padhe Hanuman Chalisa', 'Hoye siddh saakhi Gaureesa'],
+          meaning: 'Whoever reads this Hanuman Chalisa attains spiritual fulfillment—Lord Shiva Himself stands as witness.',
+          hindi: ['जो यह पढ़ै हनुमान चालीसा ।', 'होय सिद्धि साखी गौरीसा ॥'],
+          gujarati: ['જો યહ પઢૈ હનુમાન ચાલીસા ।', 'હોય સિદ્ધિ સાખી ગૌરીસા ॥']
+        },
+        {
+          english: ['Tulsidas sada hari chera', 'Keejai Naath hridaya mein dera'],
+          meaning: 'Tulsidas is forever the humble servant of Lord Hari; O Lord, make my heart Your eternal dwelling place.',
+          hindi: ['तुलसीदास सदा हरि चेरा ।', 'कीजै नाथ हृदय महँ डेरा ॥'],
+          gujarati: ['તુલસીદાસ સદા હરિ ચેરા ।', 'કીજૈ નાથ હૃદય મહં ડેરા ॥']
+        }
       ],
-      closingDoha: [
-        'Pavan Tanay Sankat Haran, Mangal Murti Roop',
-        'Ram Lakhan Sita Sahit, Hriday Basahu Sur Bhoop'
-      ]
+      closingDoha: {
+        english: [
+          'Pavan Tanay Sankat Haran, Mangal Murti Roop',
+          'Ram Lakhan Sita Sahit, Hriday Basahu Sur Bhoop'
+        ],
+        meaning: 'Son of the Wind God, remover of all distress, embodiment of all auspiciousness—together with Shri Ram, Lakshman, and Mata Sita, dwell forever in my heart, O Sovereign among Celestials.',
+        hindi: [
+          'पवनतनय संकट हरन, मंगल मूरति रूप ।',
+          'राम लखन सीता सहित, हृदय बसहु सुर भूप ॥'
+        ],
+        gujarati: [
+          'પવનતનય સંકટ હરન, મંગલ મૂરતિ રૂપ ।',
+          'રામ લખન સીતા સહિત, હૃદય બસહુ સુર ભૂપ ॥'
+        ]
+      }
     };
 
+    function toLocalizedNumber(num, lang) {
+      const str = String(num);
+      if (lang === 'hindi') {
+        const devanagariDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+        return str.replace(/\d/g, d => devanagariDigits[Number(d)]);
+      }
+      if (lang === 'gujarati') {
+        const gujaratiDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+        return str.replace(/\d/g, d => gujaratiDigits[Number(d)]);
+      }
+      return str;
+    }
+
+    function syncPrayerLangButtons(prefix, activeLang) {
+      ['english', 'hindi', 'gujarati'].forEach(lang => {
+        const btn = document.getElementById(`${prefix}-lang-btn-${lang}`);
+        if (!btn) return;
+        const baseFont = lang === 'hindi' ? 'font-hindi' : (lang === 'gujarati' ? 'font-gujarati' : '');
+        if (lang === activeLang) {
+          btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition active:scale-95 sacred-lang-btn-active bg-gradient-to-r from-saffron-400 via-gold-400 to-saffron-500 text-temple-950 shadow-md shadow-saffron-500/25 ${baseFont}`;
+        } else {
+          btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition active:scale-95 sacred-lang-btn-inactive text-sandalwood-200 hover:bg-white/10 ${baseFont}`;
+        }
+      });
+    }
+
+    function setRamStutiLanguage(lang) {
+      if (!['english', 'hindi', 'gujarati'].includes(lang)) return;
+      settings.ramStutiLang = lang;
+      persistSettings();
+      renderSacredDevotionalTexts();
+    }
+
+    function setHanumanChalisaLanguage(lang) {
+      if (!['english', 'hindi', 'gujarati'].includes(lang)) return;
+      settings.chalisaLang = lang;
+      persistSettings();
+      renderSacredDevotionalTexts();
+    }
+
     function renderSacredDevotionalTexts() {
+      const ramLang = ['english', 'hindi', 'gujarati'].includes(settings.ramStutiLang) ? settings.ramStutiLang : 'english';
+      const chalisaLang = ['english', 'hindi', 'gujarati'].includes(settings.chalisaLang) ? settings.chalisaLang : 'english';
+
+      syncPrayerLangButtons('ram', ramLang);
+      syncPrayerLangButtons('chalisa', chalisaLang);
+
+      const ramScriptClass = ramLang === 'hindi' ? 'font-hindi' : (ramLang === 'gujarati' ? 'font-gujarati' : '');
+      const chalisaScriptClass = chalisaLang === 'hindi' ? 'font-hindi' : (chalisaLang === 'gujarati' ? 'font-gujarati' : '');
+
+      // Update Ram Stuti Header Text
+      const ramMeta = {
+        english: {
+          eyebrow: '॥ Shri Ramachandra Kripalu Bhajumana ॥',
+          title: '॥ Shri Ram Stuti ॥',
+          subtitle: 'Composed by Goswami Tulsidas Ji • Complete Traditional Stuti (English)'
+        },
+        hindi: {
+          eyebrow: '॥ श्री रामचन्द्र कृपालु भजमन ॥',
+          title: '॥ श्री राम स्तुति ॥',
+          subtitle: 'गोस्वामी तुलसीदास जी द्वारा रचित • सम्पूर्ण पारम्परिक स्तुति (हिन्दी)'
+        },
+        gujarati: {
+          eyebrow: '॥ શ્રી રામચંદ્ર કૃપાલુ ભજુમન ॥',
+          title: '॥ શ્રી રામ સ્તુતિ ॥',
+          subtitle: 'ગોસ્વામી તુલસીદાસજી રચિત • સંપૂર્ણ પરંપરાગત સ્તુતિ (ગુજરાતી)'
+        }
+      }[ramLang];
+
+      setText('ram-stuti-eyebrow', ramMeta.eyebrow);
+      setText('ram-stuti-title', ramMeta.title);
+      setText('ram-stuti-subtitle', ramMeta.subtitle);
+
       const ramEl = document.getElementById('ram-stuti-verses');
       if (ramEl) {
-        ramEl.innerHTML = SHRI_RAM_STUTI_DATA.map((item, idx) => `
-          <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-center">
-            <span class="inline-block font-sacred text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-saffron-500/15 border border-gold-400/30 text-gold-300 font-bold mb-2">
-              ${item.label}
-            </span>
-            <p class="sacred-verse-text font-medium text-sandalwood-100 whitespace-pre-line">${item.lines.join('\n')}</p>
-          </div>
-        `).join('');
+        ramEl.innerHTML = SHRI_RAM_STUTI_DATA.map((item) => {
+          const lines = item[ramLang] || item.english;
+          const badgeLabel = item.label[ramLang] || item.label.english;
+          const meaningHtml = ramLang === 'english' && item.meaning
+            ? `<p class="sacred-meaning-text italic text-sandalwood-300 mt-2.5 pt-2.5 border-t border-gold-500/15">${item.meaning}</p>`
+            : '';
+          return `
+            <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-temple-950/80 border border-gold-500/20 text-center">
+              <span class="inline-block font-sacred text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-saffron-500/15 border border-gold-400/30 text-gold-300 font-bold mb-2 ${ramScriptClass}">
+                ${badgeLabel}
+              </span>
+              <p class="sacred-verse-text font-medium text-sandalwood-100 whitespace-pre-line ${ramScriptClass}">${lines.join('\n')}</p>
+              ${meaningHtml}
+            </div>
+          `;
+        }).join('');
       }
+
+      // Update Hanuman Chalisa Header Text
+      const chalisaMeta = {
+        english: {
+          eyebrow: '॥ Jai Bajrangbali • Sankat Mochan ॥',
+          title: '॥ Shri Hanuman Chalisa ॥',
+          subtitle: 'Opening Doha • All 40 Chaupais • Closing Doha (English)',
+          openingBadge: '॥ Doha (Opening) ॥',
+          chaupaisTitle: '॥ Chaupai (1 to 40) ॥',
+          closingBadge: '॥ Doha (Closing) ॥'
+        },
+        hindi: {
+          eyebrow: '॥ जय बजरंगबली • संकट मोचन ॥',
+          title: '॥ श्री हनुमान चालीसा ॥',
+          subtitle: 'प्रारम्भिक दोहा • सम्पूर्ण ४० चौपाइयाँ • समापन दोहा (हिन्दी)',
+          openingBadge: '॥ दोहा (प्रारम्भ) ॥',
+          chaupaisTitle: '॥ चौपाई (१ से ४०) ॥',
+          closingBadge: '॥ दोहा (समापन) ॥'
+        },
+        gujarati: {
+          eyebrow: '॥ જય બજરંગબલી • સંકટ મોચન ॥',
+          title: '॥ શ્રી હનુમાન ચાલીસા ॥',
+          subtitle: 'પ્રારંભિક દોહા • સંપૂર્ણ ૪૦ ચોપાઈ • સમાપન દોહા (ગુજરાતી)',
+          openingBadge: '॥ દોહા (પ્રારંભ) ॥',
+          chaupaisTitle: '॥ ચોપાઈ (૧ થી ૪૦) ॥',
+          closingBadge: '॥ દોહા (સમાપન) ॥'
+        }
+      }[chalisaLang];
+
+      setText('chalisa-eyebrow', chalisaMeta.eyebrow);
+      setText('chalisa-title', chalisaMeta.title);
+      setText('chalisa-subtitle', chalisaMeta.subtitle);
 
       const chalisaEl = document.getElementById('hanuman-chalisa-verses');
       if (chalisaEl) {
+        const openingLines = HANUMAN_CHALISA_DATA.openingDoha[chalisaLang] || HANUMAN_CHALISA_DATA.openingDoha.english;
+        const openingMeaning = chalisaLang === 'english'
+          ? `<p class="sacred-meaning-text italic text-sandalwood-300 mt-3 pt-2.5 border-t border-gold-500/15">${HANUMAN_CHALISA_DATA.openingDoha.meaning}</p>`
+          : '';
+
         const openingHtml = `
           <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-saffron-500/10 to-temple-950/85 border border-gold-400/30 text-center">
-            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5">
-              ॥ Doha (Opening) ॥
+            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5 ${chalisaScriptClass}">
+              ${chalisaMeta.openingBadge}
             </span>
-            <p class="sacred-verse-text font-medium text-sandalwood-100">${HANUMAN_CHALISA_DATA.openingDoha.slice(0, 2).join('<br/>')}</p>
-            <p class="sacred-verse-text font-medium text-sandalwood-100 mt-3">${HANUMAN_CHALISA_DATA.openingDoha.slice(2, 4).join('<br/>')}</p>
+            <p class="sacred-verse-text font-medium text-sandalwood-100 ${chalisaScriptClass}">${openingLines.slice(0, 2).join('<br/>')}</p>
+            <p class="sacred-verse-text font-medium text-sandalwood-100 mt-3 ${chalisaScriptClass}">${openingLines.slice(2, 4).join('<br/>')}</p>
+            ${openingMeaning}
           </div>
         `;
 
         const chaupaisHeading = `
           <div class="text-center pt-2">
-            <span class="font-sacred text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-300 uppercase">
-              ॥ Chaupai (1 to 40) ॥
+            <span class="font-sacred text-xs sm:text-sm font-bold tracking-[0.2em] text-gold-300 uppercase ${chalisaScriptClass}">
+              ${chalisaMeta.chaupaisTitle}
             </span>
           </div>
         `;
 
-        const chaupaisHtml = HANUMAN_CHALISA_DATA.chaupais.map((pair, idx) => `
-          <div class="sacred-verse-box p-4 rounded-2xl bg-temple-950/75 border border-gold-500/15 flex items-start gap-3">
-            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-saffron-500/15 border border-gold-400/25 text-saffron-300 flex-shrink-0 mt-1">
-              ${idx + 1}
-            </span>
-            <p class="sacred-verse-text font-medium text-sandalwood-100 flex-1">${pair[0]}<br/>${pair[1]}</p>
-          </div>
-        `).join('');
+        const chaupaisHtml = HANUMAN_CHALISA_DATA.chaupais.map((item, idx) => {
+          const pair = item[chalisaLang] || item.english;
+          const meaning = chalisaLang === 'english' && item.meaning
+            ? `<p class="sacred-meaning-text italic text-sandalwood-300 mt-1.5">${item.meaning}</p>`
+            : '';
+          return `
+            <div class="sacred-verse-box p-4 rounded-2xl bg-temple-950/75 border border-gold-500/15 flex items-start gap-3">
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-saffron-500/15 border border-gold-400/25 text-saffron-300 flex-shrink-0 mt-1 ${chalisaScriptClass}">
+                ${toLocalizedNumber(idx + 1, chalisaLang)}
+              </span>
+              <div class="flex-1">
+                <p class="sacred-verse-text font-medium text-sandalwood-100 ${chalisaScriptClass}">${pair[0]}<br/>${pair[1]}</p>
+                ${meaning}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const closingLines = HANUMAN_CHALISA_DATA.closingDoha[chalisaLang] || HANUMAN_CHALISA_DATA.closingDoha.english;
+        const closingMeaning = chalisaLang === 'english'
+          ? `<p class="sacred-meaning-text italic text-sandalwood-300 mt-2.5 pt-2.5 border-t border-gold-500/15">${HANUMAN_CHALISA_DATA.closingDoha.meaning}</p>`
+          : '';
 
         const closingHtml = `
           <div class="sacred-verse-box p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-saffron-500/10 to-temple-950/85 border border-gold-400/30 text-center">
-            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5">
-              ॥ Doha (Closing) ॥
+            <span class="inline-block font-sacred text-[11px] uppercase tracking-[0.2em] px-3 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-300 font-bold mb-2.5 ${chalisaScriptClass}">
+              ${chalisaMeta.closingBadge}
             </span>
-            <p class="sacred-verse-text font-medium text-sandalwood-100">${HANUMAN_CHALISA_DATA.closingDoha[0]}<br/>${HANUMAN_CHALISA_DATA.closingDoha[1]}</p>
+            <p class="sacred-verse-text font-medium text-sandalwood-100 ${chalisaScriptClass}">${closingLines[0]}<br/>${closingLines[1]}</p>
+            ${closingMeaning}
           </div>
         `;
 
