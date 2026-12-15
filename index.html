@@ -1042,22 +1042,31 @@
     <!-- 6. SACRED PRAYER (PRARTHANA) & SADHNA START SECTION       -->
     <!-- ========================================================= -->
     <section id="prayer-section" class="temple-card rounded-3xl p-5 sm:p-6 border border-gold-500/30 relative overflow-hidden">
-      <div class="flex items-center justify-between gap-2 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-saffron-500/20 border border-gold-400/30 flex items-center justify-center text-gold-300 flex-shrink-0">
             <i data-lucide="flame" class="w-4 h-4 fill-saffron-500 text-saffron-400"></i>
           </div>
           <div>
-            <h2 class="font-sacred text-sm sm:text-base font-bold text-gold-300 tracking-wide">॥ श्री सीताराम प्रार्थना ॥</h2>
-            <p class="text-[11px] text-sandalwood-300">Sacred Prayer Before Starting Jaap Sadhana</p>
+            <h2 id="prarthana-title" class="font-sacred text-sm sm:text-base font-bold text-gold-300 tracking-wide">॥ श्री सीताराम प्रार्थना ॥</h2>
+            <p id="prarthana-subtitle" class="text-[11px] text-sandalwood-300">Sacred Prayer Before Starting Jaap Sadhana</p>
           </div>
         </div>
-        <span class="font-sacred text-xs font-bold text-saffron-300 bg-saffron-500/10 border border-saffron-500/25 px-2.5 py-1 rounded-full">
+        <span id="prarthana-badge" class="font-sacred text-xs font-bold text-saffron-300 bg-saffron-500/10 border border-saffron-500/25 px-2.5 py-1 rounded-full">
           Jai Siya Ram
         </span>
       </div>
 
-      <div class="p-4 sm:p-5 rounded-2xl bg-temple-950/85 border border-gold-500/20 space-y-3 text-left">
+      <!-- 3-Language Chooser for Sadhna Prarthana: English | हिन्दी | ગુજરાતી -->
+      <div class="mb-4 flex justify-center sm:justify-start">
+        <div class="sacred-lang-pillbar inline-flex items-center p-1 rounded-xl gap-1" role="group" aria-label="Sadhna Prarthana Language">
+          <button type="button" id="prarthana-lang-btn-english" onclick="setPrarthanaLanguage('english')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition active:scale-95">English</button>
+          <button type="button" id="prarthana-lang-btn-hindi" onclick="setPrarthanaLanguage('hindi')" class="px-3 py-1.5 rounded-lg text-xs font-bold font-hindi transition active:scale-95">हिन्दी</button>
+          <button type="button" id="prarthana-lang-btn-gujarati" onclick="setPrarthanaLanguage('gujarati')" class="px-3 py-1.5 rounded-lg text-xs font-bold font-gujarati transition active:scale-95">ગુજરાતી</button>
+        </div>
+      </div>
+
+      <div id="prarthana-text-box" class="p-4 sm:p-5 rounded-2xl bg-temple-950/85 border border-gold-500/20 space-y-3 text-left">
         <p class="text-xs sm:text-sm text-sandalwood-100 leading-relaxed font-medium">
           Jai Siya Ram. We will pray for the offering of the lamp. As directed by Gurudev, light the lamp, bow to Mother Earth, take water in your hand, and pray. O Lord Hanuman, taking Parikshit Bhaiya of Ashaeiynn as witness, I offer this complete lamp at Your holy feet. Please accept it. I pray that You accept my chanting of the <strong class="text-gold-300">Jai Siya Ram</strong> mantra. O Lord, accept the chanting and lamp I have offered and grant me refuge.
         </p>
@@ -1437,7 +1446,8 @@
       darkMode: true,
       readingFontSize: 16,
       ramStutiLang: 'english',
-      chalisaLang: 'english'
+      chalisaLang: 'english',
+      prarthanaLang: 'english'
     };
 
     const SHRI_RAM_QUOTES = [
@@ -1539,6 +1549,7 @@
       await loadState();
       await loadCustomJaapAudioFromIDB();
       applyReadingFontAndTheme();
+      renderSadhnaPrarthana();
       renderSacredDevotionalTexts();
       syncAudioVibeHeaderUI();
       await restoreActiveTimerIfAny();
@@ -4556,6 +4567,83 @@
           btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition active:scale-95 sacred-lang-btn-inactive text-sandalwood-200 hover:bg-white/10 ${baseFont}`;
         }
       });
+    }
+
+    const SADHNA_PRARTHANA_DATA = {
+      english: {
+        title: '॥ श्री सीताराम प्रार्थना ॥',
+        subtitle: 'Sacred Prayer Before Starting Jaap Sadhana',
+        badge: 'Jai Siya Ram',
+        paragraphs: [
+          'Jai Siya Ram. We will pray for the offering of the lamp. As directed by Gurudev, light the lamp, bow to Mother Earth, take water in your hand, and pray. O Lord Hanuman, taking Parikshit Bhaiya of Ashaeiynn as witness, I offer this complete lamp at Your holy feet. Please accept it. I pray that You accept my chanting of the <strong class="text-gold-300">Jai Siya Ram</strong> mantra. O Lord, accept the chanting and lamp I have offered and grant me refuge.',
+          'Bind every kind of negative energy brought upon me through tantra, mantra, or yantra, together with its mal, mail, mool, and sthal, and send it to Kalyan Lok. Lord, distance me from every Pitr and ancestral tattva that has come upon me or entered my aura, and awaken the energy of Your holy feet so that I may feel Your tattva.',
+          'O Gurudev, please bless me. I am in Your refuge. May You always be victorious. Remove every obstacle from my home and workplace. In an awakened form, burn the bonds of the home, family tattvas, and problems, and grant Your energy to this servant. <strong class="text-gold-300">Jai Siya Ram.</strong>'
+        ]
+      },
+      hindi: {
+        title: '॥ श्री सीताराम प्रार्थना ॥',
+        subtitle: 'जाप साधना आरम्भ करने से पूर्व की पावन प्रार्थना',
+        badge: 'जय सिया राम',
+        paragraphs: [
+          'जय सिया राम। अब हम दीप अर्पण की प्रार्थना करेंगे। गुरुदेव के निर्देशानुसार दीप प्रज्वलित करें, धरती माता को नमन करें, हाथ में जल लें और प्रार्थना करें। हे प्रभु श्री हनुमान जी, Ashaeiynn के परीक्षित भैया को साक्षी मानकर मैं यह सम्पूर्ण दीप आपके पावन श्री चरणों में अर्पित करता हूँ। कृपया इसे स्वीकार कीजिए। मेरी प्रार्थना है कि आप मेरे <strong class="text-gold-300">जय सिया राम</strong> मंत्र के जाप को स्वीकार करें। हे प्रभु, मेरे द्वारा अर्पित जाप और दीप को स्वीकार कर मुझे अपनी शरण प्रदान कीजिए।',
+          'मुझ पर तंत्र, मंत्र या यंत्र के द्वारा लाई गई हर प्रकार की नकारात्मक ऊर्जा को उसके मल, मैल, मूल और स्थल सहित बाँधकर कल्याण लोक में भेज दीजिए। हे प्रभु, मेरे ऊपर आए अथवा मेरे आभामंडल (औरा) में प्रविष्ट हुए प्रत्येक पितृ एवं पूर्वज तत्त्व को मुझसे दूर कीजिए, और अपने पावन श्री चरणों की ऊर्जा को जागृत कीजिए ताकि मैं आपके दिव्य तत्त्व का अनुभव कर सकूँ।',
+          'हे गुरुदेव, कृपया मुझ पर अपनी कृपा और आशीर्वाद प्रदान कीजिए। मैं आपकी शरण में हूँ। आपकी सदैव जय हो। मेरे घर और कार्यस्थल से हर विघ्न-बाधा को दूर कीजिए। जागृत स्वरूप में घर के बंधनों, पारिवारिक तत्त्वों और समस्याओं को भस्म कर दीजिए, तथा इस सेवक को अपनी दिव्य ऊर्जा प्रदान कीजिए। <strong class="text-gold-300">जय सिया राम।</strong>'
+        ]
+      },
+      gujarati: {
+        title: '॥ શ્રી સીતારામ પ્રાર્થના ॥',
+        subtitle: 'જાપ સાધના શરૂ કરતાં પહેલાંની પાવન પ્રાર્થના',
+        badge: 'જય સિયા રામ',
+        paragraphs: [
+          'જય સિયા રામ. હવે આપણે દીપ અર્પણ માટે પ્રાર્થના કરીશું. ગુરુદેવના માર્ગદર્શન મુજબ દીવો પ્રગટાવો, ધરતી માતાને નમન કરો, હાથમાં જળ લો અને પ્રાર્થના કરો. હે પ્રભુ શ્રી હનુમાનજી, Ashaeiynn ના પરીક્ષિત ભૈયાને સાક્ષી રાખીને હું આ સંપૂર્ણ દીપ આપના પાવન શ્રી ચરણોમાં અર્પણ કરું છું. કૃપા કરીને તેનો સ્વીકાર કરો. મારી પ્રાર્થના છે કે આપ મારા <strong class="text-gold-300">જય સિયા રામ</strong> મંત્રના જાપનો સ્વીકાર કરો. હે પ્રભુ, મારા દ્વારા અર્પિત જાપ અને દીપ સ્વીકારીને મને આપનું શરણ પ્રદાન કરો.',
+          'મારા પર તંત્ર, મંત્ર કે યંત્ર દ્વારા લાવવામાં આવેલી દરેક પ્રકારની નકારાત્મક ઊર્જાને તેના મલ, મૈલ, મૂળ અને સ્થળ સહિત બાંધીને કલ્યાણ લોકમાં મોકલી દો. હે પ્રભુ, મારા પર આવેલા અથવા મારા આભામંડળ (ઓરા) માં પ્રવેશેલા દરેક પિતૃ અને પૂર્વજ તત્ત્વને મારાથી દૂર કરો, અને આપના પાવન શ્રી ચરણોની ઊર્જાને જાગૃત કરો જેથી હું આપના દિવ્ય તત્ત્વનો અનુભવ કરી શકું.',
+          'હે ગુરુદેવ, કૃપા કરીને મને આશીર્વાદ આપો. હું આપના શરણમાં છું. આપનો સદૈવ જય હો. મારા ઘર અને કાર્યસ્થળમાંથી દરેક અવરોધ દૂર કરો. જાગૃત સ્વરૂપમાં ઘરનાં બંધનો, પારિવારિક તત્ત્વો અને સમસ્યાઓને ભસ્મ કરી દો, અને આ સેવકને આપની દિવ્ય ઊર્જા પ્રદાન કરો. <strong class="text-gold-300">જય સિયા રામ.</strong>'
+        ]
+      }
+    };
+
+    function setPrarthanaLanguage(lang) {
+      if (!['english', 'hindi', 'gujarati'].includes(lang)) return;
+      settings.prarthanaLang = lang;
+      persistSettings();
+      renderSadhnaPrarthana();
+    }
+
+    function renderSadhnaPrarthana() {
+      const lang = ['english', 'hindi', 'gujarati'].includes(settings.prarthanaLang) ? settings.prarthanaLang : 'english';
+      syncPrayerLangButtons('prarthana', lang);
+      const data = SADHNA_PRARTHANA_DATA[lang] || SADHNA_PRARTHANA_DATA.english;
+      const scriptClass = lang === 'hindi' ? 'font-hindi' : (lang === 'gujarati' ? 'font-gujarati' : '');
+
+      const titleEl = document.getElementById('prarthana-title');
+      const subtitleEl = document.getElementById('prarthana-subtitle');
+      const badgeEl = document.getElementById('prarthana-badge');
+      const boxEl = document.getElementById('prarthana-text-box');
+
+      if (titleEl) {
+        titleEl.className = scriptClass
+          ? `${scriptClass} text-base sm:text-lg font-bold text-gold-300`
+          : 'font-sacred text-sm sm:text-base font-bold text-gold-300 tracking-wide';
+        titleEl.textContent = data.title;
+      }
+      if (subtitleEl) {
+        subtitleEl.className = scriptClass
+          ? `${scriptClass} text-xs text-sandalwood-300`
+          : 'text-[11px] text-sandalwood-300';
+        subtitleEl.textContent = data.subtitle;
+      }
+      if (badgeEl) {
+        badgeEl.className = scriptClass
+          ? `${scriptClass} text-xs font-bold text-saffron-300 bg-saffron-500/10 border border-saffron-500/25 px-2.5 py-1 rounded-full`
+          : 'font-sacred text-xs font-bold text-saffron-300 bg-saffron-500/10 border border-saffron-500/25 px-2.5 py-1 rounded-full';
+        badgeEl.textContent = data.badge;
+      }
+      if (boxEl) {
+        const paraCls = scriptClass
+          ? `${scriptClass} text-sm sm:text-[15px] text-sandalwood-100 leading-relaxed font-medium`
+          : 'text-xs sm:text-sm text-sandalwood-100 leading-relaxed font-medium';
+        boxEl.innerHTML = data.paragraphs.map(p => `<p class="${paraCls}">${p}</p>`).join('');
+      }
     }
 
     function setRamStutiLanguage(lang) {
