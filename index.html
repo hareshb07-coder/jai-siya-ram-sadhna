@@ -10,7 +10,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Jai Siya Ram" />
   <meta name="theme-color" content="#120705" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png?v=1" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./app-icon-512.png?v=1" />
+  <link rel="shortcut icon" href="./app-icon-192.png?v=1" />
+  <link rel="manifest" href="./manifest.webmanifest?v=1" />
 
   <!-- Google Fonts: Cinzel, Inter, Noto Sans Devanagari, Noto Sans Gujarati & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -456,14 +460,10 @@
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-temple-950/90 border-b border-saffron-500/15">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- Brand + Vaishnava Tilak Emblem -->
+      <!-- Brand + App Icon -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-saffron-400 via-saffron-500 to-amber-700 flex items-center justify-center shadow-lg shadow-saffron-500/25 border border-gold-300/40 flex-shrink-0">
-          <svg class="w-6 h-6 text-temple-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 3v11a4 4 0 0 0 8 0V3"/>
-            <path d="M12 6v9" stroke="#991B1B" stroke-width="2.4"/>
-            <path d="M6 19c2.5-1 9.5-1 12 0"/>
-          </svg>
+        <div class="w-10 h-10 rounded-xl bg-[#070503] flex items-center justify-center shadow-lg shadow-saffron-500/25 border border-gold-300/50 overflow-hidden flex-shrink-0">
+          <img src="./app-icon-192.png?v=1" alt="Jai Siya Ram App Icon" class="w-full h-full object-cover scale-[1.06]" />
         </div>
         <div class="min-w-0">
           <h1 class="font-sacred text-sm sm:text-base font-extrabold tracking-wide text-gold-300 leading-tight truncate">
@@ -1598,7 +1598,6 @@
     // INITIALIZATION & LIFECYCLE HOOKS
     // ---------------------------------------------------------
     document.addEventListener('DOMContentLoaded', async () => {
-      generateDynamicAppleTouchIcon();
       initDailyRamQuote();
       renderAutoJaapSitaramSpokes();
       renderMalaRingBeads();
@@ -1647,40 +1646,6 @@
         }
       });
     });
-
-    function generateDynamicAppleTouchIcon() {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 180;
-        canvas.height = 180;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const grad = ctx.createLinearGradient(0, 0, 180, 180);
-        grad.addColorStop(0, '#EA580C');
-        grad.addColorStop(0.5, '#7C2D12');
-        grad.addColorStop(1, '#120705');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 180, 180);
-
-        ctx.strokeStyle = '#FACC15';
-        ctx.lineWidth = 6;
-        ctx.strokeRect(10, 10, 160, 160);
-
-        ctx.fillStyle = '#FEF3C7';
-        ctx.font = 'bold 46px serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('॥ ॐ ॥', 90, 72);
-
-        ctx.fillStyle = '#FACC15';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.fillText('JAI SIYA RAM', 90, 125);
-
-        const link = document.getElementById('apple-touch-icon-link');
-        if (link) link.href = canvas.toDataURL('image/png');
-      } catch (e) {}
-    }
 
     async function requestScreenWakeLock() {
       if ('wakeLock' in navigator && !wakeLockSentinel) {
