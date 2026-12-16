@@ -486,8 +486,8 @@
           <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
 
-        <!-- MEDITATION SIT RAM (Apple Music) Audio On/Off Toggle -->
-        <button id="btn-music-toggle" type="button" onclick="toggleSacredMusic()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95" title="Apple Music: MEDITATION SIT RAM (OFF)">
+        <!-- Sacred Spotify / YouTube Audio On/Off Toggle -->
+        <button id="btn-music-toggle" type="button" onclick="toggleSacredMusic()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95" title="Spotify: Sacred Playlist (OFF)">
           <i id="music-icon" data-lucide="music" class="w-4 h-4"></i>
         </button>
 
@@ -539,17 +539,32 @@
     <!-- 0. DAILY SHRI RAM PRERNA (RAMCHARITMANAS QUOTE BANNER)    -->
     <!-- ========================================================= -->
     <section class="temple-card rounded-3xl p-4 sm:p-5 border border-gold-500/25 relative overflow-hidden">
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-sacred font-bold uppercase tracking-wider text-gold-300">
-          <i data-lucide="sun" class="w-3.5 h-3.5 text-saffron-400"></i>
-          Daily Shri Ram Prerna
-        </span>
-        <button type="button" onclick="cycleRamQuote()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 transition active:scale-95">
-          <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-          <span>Next Quote</span>
-        </button>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-sacred font-bold uppercase tracking-wider text-gold-300">
+            <i data-lucide="sun" class="w-3.5 h-3.5 text-saffron-400"></i>
+            Daily Shri Ram Prerna
+          </span>
+          <span id="prerna-quote-counter" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/25 text-gold-300">
+            1 / 15
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="sacred-lang-pillbar inline-flex items-center p-0.5 rounded-lg gap-0.5" role="group" aria-label="Prerna Meaning Language">
+            <button type="button" id="prerna-lang-btn-english" onclick="setPrernaLanguage('english')" class="px-2 py-1 rounded-md text-[10px] font-bold transition">EN</button>
+            <button type="button" id="prerna-lang-btn-hindi" onclick="setPrernaLanguage('hindi')" class="px-2 py-1 rounded-md text-[10px] font-bold font-hindi transition">हिं</button>
+            <button type="button" id="prerna-lang-btn-gujarati" onclick="setPrernaLanguage('gujarati')" class="px-2 py-1 rounded-md text-[10px] font-bold font-gujarati transition">ગુ</button>
+          </div>
+          <button type="button" onclick="cycleRamQuote(-1)" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-saffron-300 transition active:scale-95" title="Previous Quote" aria-label="Previous Quote">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="btn-next-prerna" onclick="cycleRamQuote(1)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/20 text-[11px] font-semibold text-saffron-300 transition active:scale-95">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            <span>Next Quote</span>
+          </button>
+        </div>
       </div>
-      <blockquote id="daily-ram-quote-hindi" class="font-sacred text-sm sm:text-base font-bold text-gold-300 leading-snug">
+      <blockquote id="daily-ram-quote-hindi" class="font-hindi text-sm sm:text-base font-bold text-gold-300 leading-relaxed">
         “कलिजुग केवल नाम अधारा। सुमिरि सुमिरि नर उतरहिं पारा॥”
       </blockquote>
       <p id="daily-ram-quote-meaning" class="text-xs text-sandalwood-200 mt-1.5 leading-relaxed">
@@ -771,15 +786,15 @@
           </div>
         </div>
 
-        <!-- Dhyana Music Control (Apple Music or YouTube Playlist during Pranayama; Stops in Deep Meditation) -->
+        <!-- Dhyana Music Control (Spotify Playlist or YouTube Playlist during Pranayama; Stops in Deep Meditation) -->
         <div class="mt-3.5 pt-3 border-t border-white/10 relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="inline-flex items-center gap-1.5 text-sandalwood-300 min-w-0 flex-1">
             <i data-lucide="music" class="w-3.5 h-3.5 text-dhyana-400 flex-shrink-0"></i>
-            <strong id="dhyana-music-track-name" class="text-gold-300 truncate">Apple Music • MEDITATION SIT RAM</strong>
+            <strong id="dhyana-music-track-name" class="text-gold-300 truncate">Spotify • Sacred Devotional Playlist</strong>
           </span>
           <div class="flex items-center gap-1.5 flex-shrink-0">
             <div class="inline-flex rounded-full bg-black/40 border border-gold-400/25 p-0.5 text-[10px]">
-              <button id="btn-dhyana-src-apple" type="button" onclick="setSacredMusicSource('apple')" class="px-2 py-0.5 rounded-full font-bold bg-gold-400 text-temple-950 transition">Apple</button>
+              <button id="btn-dhyana-src-spotify" type="button" onclick="setSacredMusicSource('spotify')" class="px-2 py-0.5 rounded-full font-bold bg-gold-400 text-temple-950 transition">Spotify</button>
               <button id="btn-dhyana-src-youtube" type="button" onclick="setSacredMusicSource('youtube')" class="px-2 py-0.5 rounded-full font-semibold text-sandalwood-300 hover:text-gold-300 transition">YouTube</button>
             </div>
             <button id="btn-dhyana-music-toggle" type="button" onclick="toggleDhyanaMusic()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dhyana-400/15 border border-dhyana-400/35 text-dhyana-400 font-bold text-[11px] transition active:scale-95">
@@ -866,23 +881,23 @@
         </button>
       </div>
 
-      <!-- Unified MEDITATION SIT RAM Playlist Dock (Apple Music OR YouTube Playlist) -->
-      <div id="apple-music-panel" class="hidden mt-3 p-3 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10 space-y-2.5">
+      <!-- Unified Sacred Playlist Dock (Spotify Playlist OR YouTube Playlist) -->
+      <div id="spotify-music-panel" class="hidden mt-3 p-3 rounded-2xl bg-temple-950/90 border border-gold-400/30 relative z-10 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0 flex-1">
             <span class="w-2 h-2 rounded-full bg-tulsi-400 flex-shrink-0"></span>
             <i data-lucide="music" class="w-3.5 h-3.5 text-gold-300 flex-shrink-0"></i>
-            <span id="apple-track-title" class="text-xs font-bold text-gold-300 truncate">Apple Music • MEDITATION SIT RAM</span>
+            <span id="spotify-track-title" class="text-xs font-bold text-gold-300 truncate">Spotify • Sacred Devotional Playlist</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 flex-shrink-0">
             <div class="inline-flex rounded-lg bg-black/50 border border-gold-500/25 p-0.5 text-[10px]">
-              <button id="btn-src-apple" type="button" onclick="setSacredMusicSource('apple')" class="px-2 py-0.5 rounded-md font-bold bg-gold-400 text-temple-950 transition">Apple</button>
+              <button id="btn-src-spotify" type="button" onclick="setSacredMusicSource('spotify')" class="px-2 py-0.5 rounded-md font-bold bg-gold-400 text-temple-950 transition">Spotify</button>
               <button id="btn-src-youtube" type="button" onclick="setSacredMusicSource('youtube')" class="px-2 py-0.5 rounded-md font-semibold text-sandalwood-300 hover:text-gold-300 transition">YouTube</button>
             </div>
-            <!-- Apple-specific bar buttons -->
-            <div id="apple-controls-row" class="flex items-center gap-1.5">
-              <a href="https://music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition">Open App</a>
-              <button id="btn-apple-collapse" type="button" onclick="toggleAppleMusicCollapse()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-sandalwood-200 transition">Hide</button>
+            <!-- Spotify-specific bar buttons -->
+            <div id="spotify-controls-row" class="flex items-center gap-1.5">
+              <a href="https://open.spotify.com/playlist/6AA69K2EqAl0e8myJcos7T" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-gold-300 transition">Open App</a>
+              <button id="btn-spotify-collapse" type="button" onclick="toggleSpotifyMusicCollapse()" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[10px] font-bold text-sandalwood-200 transition">Hide</button>
             </div>
             <!-- YouTube-specific bar buttons -->
             <div id="yt-controls-row" class="hidden flex items-center gap-1.5">
@@ -893,8 +908,8 @@
             <button type="button" onclick="turnOffActiveMusicBar()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[10px] font-bold text-red-300 transition">Turn Off</button>
           </div>
         </div>
-        <div id="apple-music-iframe-wrap" class="w-full overflow-hidden rounded-xl border border-gold-500/20 bg-black/50">
-          <iframe id="apple-music-iframe" title="Apple Music - MEDITATION SIT RAM" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" class="w-full h-[380px] sm:h-[420px] block mx-auto" style="max-width: 660px; overflow: hidden; border-radius: 10px; background: transparent;"></iframe>
+        <div id="spotify-music-iframe-wrap" class="w-full overflow-hidden rounded-xl border border-gold-500/20 bg-black/50">
+          <iframe id="spotify-music-iframe" title="Spotify - Sacred Devotional Playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" frameborder="0" class="w-full h-[352px] sm:h-[380px] block mx-auto" style="border-radius: 12px; background: transparent;"></iframe>
         </div>
         <!-- YouTube Playlist Container (Hidden Off-Screen by Default when YouTube Selected; Toggleable via Player) -->
         <div id="yt-sacred-player-wrap" aria-hidden="true" class="no-print fixed -left-[9999px] top-0 w-[220px] h-[220px] opacity-0 pointer-events-none overflow-hidden">
@@ -1321,14 +1336,14 @@
 
         <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-gold-300">Sacred Playlist Music (Apple / YouTube / MP3)</span>
-            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">Apple Music: MEDITATION SIT RAM</span>
+            <span class="text-xs font-bold text-gold-300">Sacred Playlist Music (Spotify / YouTube / MP3)</span>
+            <span id="custom-audio-status" class="font-mono text-[10px] text-tulsi-400">Spotify: Sacred Devotional Playlist</span>
           </div>
           <p class="text-[11px] text-sandalwood-300 leading-relaxed">
-            Choose between <strong>Apple Music</strong> (6 tracks) or <strong>YouTube Playlist</strong> (9 tracks shuffled) for <strong>MEDITATION SIT RAM</strong> — or pick an offline MP3/M4A file. Music stops automatically in Deep Meditation.
+            Choose between <strong>Spotify Playlist</strong> or <strong>YouTube Playlist</strong> (9 tracks shuffled) — or pick an offline MP3/M4A file. Music stops automatically in Deep Meditation.
           </p>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-settings-src-apple" type="button" onclick="setSacredMusicSource('apple')" class="px-2.5 py-1.5 rounded-xl bg-gold-400 text-temple-950 text-[11px] font-bold transition">Apple Music</button>
+            <button id="btn-settings-src-spotify" type="button" onclick="setSacredMusicSource('spotify')" class="px-2.5 py-1.5 rounded-xl bg-gold-400 text-temple-950 text-[11px] font-bold transition">Spotify Playlist</button>
             <button id="btn-settings-src-youtube" type="button" onclick="setSacredMusicSource('youtube')" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[11px] font-semibold text-sandalwood-200 transition">YouTube Playlist</button>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-0.5">
@@ -1341,6 +1356,17 @@
               <span>Use Playlist Instead</span>
             </button>
           </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-temple-950/85 border border-gold-500/25 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-gold-300">108 Mala Complete Tone &amp; Haptic</p>
+            <p class="text-[11px] text-sandalwood-300">Golden 4-note Temple Bell arpeggio every 108 Jaap</p>
+          </div>
+          <button id="btn-test-mala-bell" type="button" onclick="testMalaCompleteTone()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-saffron-500/20 hover:bg-saffron-500/30 border border-gold-400/35 text-xs font-bold text-gold-300 transition active:scale-95 flex-shrink-0">
+            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+            <span>Test Tone</span>
+          </button>
         </div>
 
         <button type="button" onclick="saveSettings()" class="w-full py-3 rounded-2xl text-xs font-bold bg-gradient-to-r from-saffron-400 to-amber-600 text-temple-950 shadow-lg shadow-saffron-500/20 transition mt-2">
@@ -1468,6 +1494,9 @@
     </div>
   </div>
 
+  <!-- Hidden Native iOS Safari Haptic Switch Element -->
+  <label id="ios-haptic-label" for="ios-haptic-switch" aria-hidden="true" style="position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden;"><input id="ios-haptic-switch" type="checkbox" switch tabindex="-1" /></label>
+
   <!-- ========================================================= -->
   <!-- COMPLETE SELF-CONTAINED APPLICATION ENGINE                -->
   <!-- ========================================================= -->
@@ -1490,35 +1519,108 @@
       bellEnabled: true,
       musicEnabled: false,
       dhyanaMusicEnabled: true,
-      musicSource: 'apple',
+      musicSource: 'spotify',
       vibrationEnabled: true,
       darkMode: true,
       readingFontSize: 16,
       ramStutiLang: 'english',
       chalisaLang: 'english',
-      prarthanaLang: 'english'
+      prarthanaLang: 'english',
+      prernaLang: 'english',
+      prernaQuoteDate: '',
+      prernaQuoteIdx: null
     };
 
     const SHRI_RAM_QUOTES = [
       {
         hindi: '“कलिजुग केवल नाम अधारा। सुमिरि सुमिरि नर उतरहिं पारा॥”',
-        meaning: 'In this age, the sacred Name “Jai Siya Ram” alone is the supreme refuge; chanting it with devotion carries the soul across every obstacle.'
+        english: 'In this age, the sacred Name “Jai Siya Ram” alone is the supreme refuge; chanting it with devotion carries the soul across every obstacle.',
+        hindiMeaning: 'कलियुग में केवल श्रीराम का पावन नाम ही सबसे बड़ा आधार है; श्रद्धापूर्वक स्मरण करने से मनुष्य भवसागर से पार हो जाता है।',
+        gujaratiMeaning: 'કળિયુગમાં કેવળ શ્રીરામનું પાવન નામ જ સર્વશ્રેષ્ઠ આધાર છે; ભક્તિપૂર્વક સ્મરણ કરવાથી મનુષ્ય ભવસાગર પાર કરી જાય છે.'
       },
       {
         hindi: '“मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजिर बिहारी॥”',
-        meaning: 'O Lord Shri Ram, abode of all auspiciousness and remover of every sorrow, shower Your grace upon this devotee.'
+        english: 'O Lord Shri Ram, abode of all auspiciousness and remover of every sorrow, shower Your grace upon this devotee.',
+        hindiMeaning: 'समस्त मंगलों के धाम और अमंगलों को हरने वाले, राजा दशरथ के आँगन में विहार करने वाले श्रीराम मुझ पर कृपा कीजिए।',
+        gujaratiMeaning: 'સમસ્ત મંગળોના ધામ અને અમંગળ હરનાર, રાજા દશરથના આંગણે બિરાજતા પ્રભુ શ્રીરામ મારા પર કૃપા કરો.'
       },
       {
         hindi: '“राम नाम मनिदीप धरु जीह देहरीं द्वार। तुलसी भीतर बाहेरहुँ जौं चाहसि उजिआर॥”',
-        meaning: 'Place the luminous jewel-lamp of Ram Naam upon the threshold of your tongue if you wish divine light both within and without.'
+        english: 'Place the luminous jewel-lamp of Ram Naam upon the threshold of your tongue if you wish divine light both within and without.',
+        hindiMeaning: 'तुलसीदास जी कहते हैं कि यदि भीतर और बाहर दोनों ओर दिव्य प्रकाश चाहते हो, तो जीभ रूपी देहरी पर राम-नाम रूपी मणिदीप रखो।',
+        gujaratiMeaning: 'તુલસીદાસજી કહે છે કે જો અંદર અને બહાર બંને તરફ દિવ્ય પ્રકાશ ઇચ્છતા હોવ, તો જીભ રૂપી ઉંબરા પર રામ-નામનો મણિદીપક ધરો.'
       },
       {
         hindi: '“सिया राममय सब जग जानी। करउँ प्रनाम जोरि जुग पानी॥”',
-        meaning: 'Beholding the entire creation pervaded by Sita and Ram, I bow with folded hands in pure devotion.'
+        english: 'Beholding the entire creation pervaded by Sita and Ram, I bow with folded hands in pure devotion.',
+        hindiMeaning: 'सम्पूण संसार को श्री सीताराममय जानकर मैं दोनों हाथ जोड़कर श्रद्धापूर्वक प्रणाम करता हूँ।',
+        gujaratiMeaning: 'સમગ્ર જગતને શ્રી સીતારામમય જાણીને હું બંને હાથ જોડીને ભક્તિભાવથી પ્રણામ કરું છું.'
       },
       {
         hindi: '“सब सुख लहहिं तुम्हारी सरना। तुम रच्छक काहू को डर ना॥”',
-        meaning: 'Those who take refuge in You attain every peace and joy; when You are the protector, what fear can ever remain?'
+        english: 'Those who take refuge in You attain every peace and joy; when You are the protector, what fear can ever remain?',
+        hindiMeaning: 'जो आपकी शरण में आते हैं उन्हें समस्त सुख प्राप्त होते हैं; जब आप रक्षक हैं तो फिर किसी का क्या भय!',
+        gujaratiMeaning: 'જે તમારા શરણે આવે છે તેને સર્વ સુખ પ્રાપ્ત થાય છે; જ્યાં આપ રક્ષક છો ત્યાં કોઈનો શો ડર!'
+      },
+      {
+        hindi: '“जा पर कृपा राम की होई। ता पर कृपा करहिं सब कोई॥”',
+        english: 'Upon whomever Lord Shri Ram showers His grace, the entire universe becomes benevolent and supportive.',
+        hindiMeaning: 'जिस पर प्रभु श्रीराम की कृपा होती है, उस पर संसार में सभी की कृपा और सद्भावना बरसती है।',
+        gujaratiMeaning: 'જેના પર પ્રભુ શ્રીરામની કૃપા થાય છે, તેના પર જગતમાં સૌ કોઈની કૃપા અને સહાય વરસે છે.'
+      },
+      {
+        hindi: '“मो सम दीन न दीन हित तुम्ह समान रघुबीर। अस बिचारि रघुबंस मनि हरहु बिषम भव भीर॥”',
+        english: 'None is as humble as I, and none as compassionate to the humble as You, O Raghuvira; knowing this, remove all worldly fear.',
+        hindiMeaning: 'हे रघुवीर! मेरे समान कोई दीन नहीं और आपके समान कोई दीनबंधु नहीं—ऐसा विचार कर जन्म-मरण का कठिन भय हर लीजिए।',
+        gujaratiMeaning: 'હે રઘુવીર! મારા સમાન કોઈ દીન નથી અને આપના સમાન કોઈ દીનદયાળુ નથી—એમ વિચારીને ભવની વિષમ પીડા હરી લો.'
+      },
+      {
+        hindi: '“धीरज धर्म मित्र अरु नारी। आपद काल परिखिअहिं चारी॥”',
+        english: 'Patience, righteousness, true friendship, and steadfast devotion are truly tested and revealed in times of adversity.',
+        hindiMeaning: 'धैर्य, धर्म, मित्र और जीवनसाथी—इन चारों की सच्ची परीक्षा विपत्ति के समय ही होती है।',
+        gujaratiMeaning: 'ધૈર્ય, ધર્મ, મિત્ર અને જીવનસાથી—આ ચારની સાચી પરીક્ષા આપત્તિના સમયે જ થાય છે.'
+      },
+      {
+        hindi: '“होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥”',
+        english: 'Whatever Lord Shri Ram has ordained in His divine wisdom shall surely come to pass; remain peaceful and trust His will.',
+        hindiMeaning: 'वही होगा जो श्रीराम ने रच रखा है; व्यर्थ के तर्क-वितर्क बढ़ाकर मन क्यों अशांत किया जाए? प्रभु पर पूर्ण विश्वास रखें।',
+        gujaratiMeaning: 'તે જ થશે જે શ્રીરામે રચી રાખ્યું છે; વ્યર્થ તર્ક કરીને મનને અશાંત ન કરતાં પ્રભુની ઇચ્છા પર શ્રદ્ધા રાખો.'
+      },
+      {
+        hindi: '“जिमि सरिता सागर महुँ जाहीं। जद्यपि ताहि कामना नाहीं॥”',
+        english: 'Just as rivers naturally flow into the ocean without craving, true peace comes effortlessly to a selfless heart.',
+        hindiMeaning: 'जैसे नदियाँ बिना किसी कामना के स्वतः सागर में समा जाती हैं, वैसे ही निष्काम हृदय में शांति और सिद्धि स्वयं आती है।',
+        gujaratiMeaning: 'જેમ નદીઓ કોઈ કામના વિના સહજ રીતે સાગરમાં સમાય છે, તેમ નિષ્કામ હૃદયમાં શાંતિ સ્વયં પ્રગટે છે.'
+      },
+      {
+        hindi: '“राम नाम कलि कामतरु राम भगति सुरधेनु। सकल सुमंगल मूल यह तुलसीदास मन चैनु॥”',
+        english: 'Ram Naam is the wish-fulfilling tree of this age, and devotion to Shri Ram is the root of all auspiciousness and inner peace.',
+        hindiMeaning: 'कलियुग में श्रीराम नाम कल्पवृक्ष है और राम-भक्ति कामधेनु है; यही समस्त मंगलों का मूल और मन की परम शांति है।',
+        gujaratiMeaning: 'કળિયુગમાં શ્રીરામ નામ કલ્પવૃક્ષ છે અને રામ-ભક્તિ કામધેનુ છે; આ જ સકળ મંગળનું મૂળ અને મનની શાંતિ છે.'
+      },
+      {
+        hindi: '“सुमिरत पवन सुत पावन नामू। अपने बस करि राखे रामू॥”',
+        english: 'Remembering the sacred Name of Shri Ram, Hanuman Ji keeps the Supreme Lord eternally close within His loving heart.',
+        hindiMeaning: 'पवनसुत श्री हनुमान जी श्रीराम के पावन नाम का स्मरण करते हुए स्वयं भगवान श्रीराम को प्रेम से अपने हृदय में बसाए रखते हैं।',
+        gujaratiMeaning: 'પવનસુત શ્રી હનુમાનજી શ્રીરામના પાવન નામનું સ્મરણ કરીને સ્વયં પ્રભુ શ્રીરામને પ્રેમથી હૃદયમાં વસાવી રાખે છે.'
+      },
+      {
+        hindi: '“जहाँ सुमति तहँ संपति नाना। जहाँ कुमति तहँ बिपति निदाना॥”',
+        english: 'Where there is pure wisdom and harmony, every prosperity dwells; keep the mind serene, pure, and anchored in truth.',
+        hindiMeaning: 'जहाँ सद्बुद्धि और प्रेम होता है वहाँ अनेक प्रकार की समृद्धि और शांति रहती है; जहाँ कुमति होती है वहाँ विपत्ति आती है।',
+        gujaratiMeaning: 'જ્યાં સદબુદ્ધિ અને સદ્ભાવ હોય ત્યાં વિવિધ સંપત્તિ અને શાંતિ વસે છે; જ્યાં કુમતિ હોય ત્યાં વિપત્તિ આવે છે.'
+      },
+      {
+        hindi: '“प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥”',
+        english: 'Begin every duty holding the Lord of Ayodhya within your heart, and every endeavor becomes blessed with success.',
+        hindiMeaning: 'अयोध्यापति श्रीराम को हृदय में धारण करके प्रत्येक शुभ कार्य आरम्भ करें, प्रभु की कृपा से सब कार्य सिद्ध होंगे।',
+        gujaratiMeaning: 'કોશલપતિ શ્રીરામને હૃદયમાં ધારણ કરીને દરેક કાર્યની શરૂઆત કરો; પ્રભુ કૃપાથી સૌ કાર્યો સફળ થશે.'
+      },
+      {
+        hindi: '“रघुकुल रीति सदा चलि आई। प्रान जाइ पर बचन न जाई॥”',
+        english: 'Truth and unwavering integrity are the eternal vow of Raghukula; stay steadfast to your sacred Niyama and word.',
+        hindiMeaning: 'रघुकुल की यह सनातन रीति है कि चाहे प्राण चले जाएँ पर दिया हुआ वचन और संकल्प कभी नहीं टूटता।',
+        gujaratiMeaning: 'રઘુકુળની આ સનાતન રીત છે કે પ્રાણ ભલે જાય પણ આપેલું વચન અને સંકલ્પ ક્યારેય તૂટતા નથી.'
       }
     ];
 
@@ -1544,10 +1646,10 @@
     let wakeLockSentinel = null;
     let lastAutoJaapVibeCount = 0;
 
-    // Apple Music & Shuffled YouTube Playlist (MEDITATION SIT RAM) State
-    const APPLE_MUSIC_PLAYLIST_URL = 'https://music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz';
-    const APPLE_MUSIC_EMBED_URL = 'https://embed.music.apple.com/in/playlist/meditation-sit-ram/pl.u-GgA5eNmhRMzDjz?theme=dark';
-    const APPLE_MUSIC_PLAYLIST_NAME = 'MEDITATION SIT RAM';
+    // Spotify & Shuffled YouTube Playlist State
+    const SPOTIFY_PLAYLIST_URL = 'https://open.spotify.com/playlist/6AA69K2EqAl0e8myJcos7T';
+    const SPOTIFY_EMBED_URL = 'https://open.spotify.com/embed/playlist/6AA69K2EqAl0e8myJcos7T?utm_source=generator&theme=0';
+    const SPOTIFY_PLAYLIST_NAME = 'Sacred Devotional Playlist';
     const YT_RAM_PLAYLIST_ID = 'PLFI6OwcLGNvs';
     const YT_PLAYLIST_TRACKS = [
       { id: 'SIT1hxgoeG4', title: 'Shri Ram Naam Jaap (Mystical & Meditative)' },
@@ -1568,7 +1670,7 @@
     let ytInitStarted = false;
     let ytEmbedFailed = false;
     let pendingYtPlay = false;
-    let applePlayerCollapsed = false;
+    let spotifyPlayerCollapsed = false;
     let ramChantTimer = null;
     let isAmbientPlaying = false;
     let customJaapAudioPlayer = null;
@@ -1591,12 +1693,12 @@
     // INITIALIZATION & LIFECYCLE HOOKS
     // ---------------------------------------------------------
     document.addEventListener('DOMContentLoaded', async () => {
-      initDailyRamQuote();
       renderAutoJaapSitaramSpokes();
       renderMalaRingBeads();
       if ('speechSynthesis' in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
       await loadState();
       await loadCustomJaapAudioFromIDB();
+      initDailyRamQuote();
       applyReadingFontAndTheme();
       renderSadhnaPrarthana();
       renderSacredDevotionalTexts();
@@ -1624,6 +1726,7 @@
             autoCommitLiveSession(true);
           }
         } else if (document.visibilityState === 'visible') {
+          checkDailyRamQuoteRollover();
           if (currentMode === 'auto_jaap') ensureAutoJaapVideoLoop();
           if (isRunning) {
             requestScreenWakeLock();
@@ -2271,8 +2374,9 @@
         updateTimerControlsUI();
       }
       manualTapCount += 1;
+      unlockBellAudioCtx();
       triggerMalaTapEffects(manualTapCount);
-      triggerHapticPulse(28);
+      triggerHapticPulse(32, { directTap: true, tactileTone: true });
       updateLiveTelemetry();
       saveActiveTimerSnapshot();
       autoCommitLiveSession(false);
@@ -2569,6 +2673,7 @@
     }
 
     function toggleTimer() {
+      unlockBellAudioCtx();
       if (!isRunning) {
         isRunning = true;
         sessionStartEpochMs = Date.now();
@@ -2813,23 +2918,23 @@
     }
 
     // ---------------------------------------------------------
-    // APPLE MUSIC & YOUTUBE PLAYLIST ENGINE, VIBRATION & BELL
+    // SPOTIFY & YOUTUBE PLAYLIST ENGINE, VIBRATION & BELL
     // ---------------------------------------------------------
     function getActiveMusicSource() {
-      return settings.musicSource === 'youtube' ? 'youtube' : 'apple';
+      return settings.musicSource === 'youtube' ? 'youtube' : 'spotify';
     }
 
-    function ensureAppleMusicLoaded() {
-      const iframe = document.getElementById('apple-music-iframe');
+    function ensureSpotifyMusicLoaded() {
+      const iframe = document.getElementById('spotify-music-iframe');
       if (!iframe) return;
       if (iframe.dataset.loaded !== '1') {
-        iframe.src = APPLE_MUSIC_EMBED_URL;
+        iframe.src = SPOTIFY_EMBED_URL;
         iframe.dataset.loaded = '1';
       }
     }
 
-    function stopAppleMusicEmbed() {
-      const iframe = document.getElementById('apple-music-iframe');
+    function stopSpotifyMusicEmbed() {
+      const iframe = document.getElementById('spotify-music-iframe');
       if (!iframe) return;
       if (iframe.dataset.loaded === '1' || (iframe.src && iframe.src !== 'about:blank')) {
         iframe.src = 'about:blank';
@@ -2837,12 +2942,12 @@
       }
     }
 
-    function toggleAppleMusicCollapse() {
-      const wrap = document.getElementById('apple-music-iframe-wrap');
-      const btn = document.getElementById('btn-apple-collapse');
-      applePlayerCollapsed = !applePlayerCollapsed;
-      if (wrap) wrap.classList.toggle('hidden', applePlayerCollapsed);
-      if (btn) btn.textContent = applePlayerCollapsed ? 'Show' : 'Hide';
+    function toggleSpotifyMusicCollapse() {
+      const wrap = document.getElementById('spotify-music-iframe-wrap');
+      const btn = document.getElementById('btn-spotify-collapse');
+      spotifyPlayerCollapsed = !spotifyPlayerCollapsed;
+      if (wrap) wrap.classList.toggle('hidden', spotifyPlayerCollapsed);
+      if (btn) btn.textContent = spotifyPlayerCollapsed ? 'Show' : 'Hide';
     }
 
     function pickNextShuffledTrackIdx() {
@@ -2865,8 +2970,8 @@
 
     function syncTrackTitleDisplay(trackTitle) {
       if (getActiveMusicSource() !== 'youtube') return;
-      const label = `YouTube • ${trackTitle || APPLE_MUSIC_PLAYLIST_NAME}`;
-      setText('apple-track-title', label);
+      const label = `YouTube • ${trackTitle || 'MEDITATION SIT RAM'}`;
+      setText('spotify-track-title', label);
       setText('dhyana-music-track-name', label);
     }
 
@@ -3001,7 +3106,7 @@
               }
               ytEmbedFailed = true;
               if (isAmbientPlaying && getActiveMusicSource() === 'youtube' && !customJaapAudioUrl) {
-                showToast('YouTube embed blocked — using Apple Music or voice chant.', 'info');
+                showToast('YouTube embed blocked — using Spotify or voice chant.', 'info');
                 speakRamChantCycle();
               }
             }
@@ -3018,7 +3123,7 @@
       initYouTubeMusicPlayer();
       if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
         playRandomShuffledTrack();
-        showToast(`Playing YouTube: ${APPLE_MUSIC_PLAYLIST_NAME} (shuffled)...`, 'success');
+        showToast('Playing YouTube: MEDITATION SIT RAM (shuffled)...', 'success');
       } else {
         pendingYtPlay = true;
         showToast('Loading YouTube MEDITATION SIT RAM playlist...', 'info');
@@ -3034,7 +3139,7 @@
     }
 
     function setSacredMusicSource(source) {
-      const nextSrc = source === 'youtube' ? 'youtube' : 'apple';
+      const nextSrc = source === 'youtube' ? 'youtube' : 'spotify';
       if (getActiveMusicSource() === nextSrc) return;
       settings.musicSource = nextSrc;
       isAmbientPlaying = false;
@@ -3042,7 +3147,7 @@
       persistSettings();
 
       if (nextSrc === 'youtube') {
-        stopAppleMusicEmbed();
+        stopSpotifyMusicEmbed();
         if (currentMode !== 'meditation_only') settings.musicEnabled = true;
         else settings.dhyanaMusicEnabled = true;
         persistSettings();
@@ -3068,10 +3173,10 @@
         syncAudioVibeHeaderUI();
         updateCustomAudioSettingsUI();
         if (currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC) {
-          showToast('Switched to Apple Music (silent during Deep Meditation).', 'info');
+          showToast('Switched to Spotify Playlist (silent during Deep Meditation).', 'info');
         } else {
           startSacredMusicEngine();
-          showToast('Switched to Apple Music: MEDITATION SIT RAM', 'success');
+          showToast(`Switched to Spotify: ${SPOTIFY_PLAYLIST_NAME}`, 'success');
         }
       }
     }
@@ -3086,37 +3191,38 @@
         musicBtn.className = settings.musicEnabled
           ? 'p-2 rounded-xl bg-tulsi-500/20 hover:bg-tulsi-500/30 border border-tulsi-500/45 text-tulsi-400 transition active:scale-95'
           : 'p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/15 text-sandalwood-400 transition active:scale-95';
-        const srcName = src === 'youtube' ? 'YouTube Playlist' : 'Apple Music';
-        musicBtn.title = `${srcName}: ${APPLE_MUSIC_PLAYLIST_NAME} (${settings.musicEnabled ? 'ON' : 'OFF'})`;
+        const srcName = src === 'youtube' ? 'YouTube Playlist' : 'Spotify Playlist';
+        const plTitle = src === 'youtube' ? 'MEDITATION SIT RAM' : SPOTIFY_PLAYLIST_NAME;
+        musicBtn.title = `${srcName}: ${plTitle} (${settings.musicEnabled ? 'ON' : 'OFF'})`;
       }
 
       const activeBtnCls = 'px-2 py-0.5 rounded-md font-bold bg-gold-400 text-temple-950 transition';
       const inactiveBtnCls = 'px-2 py-0.5 rounded-md font-semibold text-sandalwood-300 hover:text-gold-300 transition';
-      const srcAppleBtn = document.getElementById('btn-src-apple');
+      const srcSpotifyBtn = document.getElementById('btn-src-spotify');
       const srcYtBtn = document.getElementById('btn-src-youtube');
-      if (srcAppleBtn) srcAppleBtn.className = src === 'apple' ? activeBtnCls : inactiveBtnCls;
+      if (srcSpotifyBtn) srcSpotifyBtn.className = src === 'spotify' ? activeBtnCls : inactiveBtnCls;
       if (srcYtBtn) srcYtBtn.className = src === 'youtube' ? activeBtnCls : inactiveBtnCls;
 
       const dActiveCls = 'px-2 py-0.5 rounded-full font-bold bg-gold-400 text-temple-950 transition';
       const dInactiveCls = 'px-2 py-0.5 rounded-full font-semibold text-sandalwood-300 hover:text-gold-300 transition';
-      const dSrcApple = document.getElementById('btn-dhyana-src-apple');
+      const dSrcSpotify = document.getElementById('btn-dhyana-src-spotify');
       const dSrcYt = document.getElementById('btn-dhyana-src-youtube');
-      if (dSrcApple) dSrcApple.className = src === 'apple' ? dActiveCls : dInactiveCls;
+      if (dSrcSpotify) dSrcSpotify.className = src === 'spotify' ? dActiveCls : dInactiveCls;
       if (dSrcYt) dSrcYt.className = src === 'youtube' ? dActiveCls : dInactiveCls;
 
       const sActiveCls = 'px-2.5 py-1.5 rounded-xl bg-gold-400 text-temple-950 text-[11px] font-bold transition';
       const sInactiveCls = 'px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-gold-500/25 text-[11px] font-semibold text-sandalwood-200 transition';
-      const sSrcApple = document.getElementById('btn-settings-src-apple');
+      const sSrcSpotify = document.getElementById('btn-settings-src-spotify');
       const sSrcYt = document.getElementById('btn-settings-src-youtube');
-      if (sSrcApple) sSrcApple.className = src === 'apple' ? sActiveCls : sInactiveCls;
+      if (sSrcSpotify) sSrcSpotify.className = src === 'spotify' ? sActiveCls : sInactiveCls;
       if (sSrcYt) sSrcYt.className = src === 'youtube' ? sActiveCls : sInactiveCls;
 
-      const appleControls = document.getElementById('apple-controls-row');
-      const appleWrap = document.getElementById('apple-music-iframe-wrap');
+      const spotifyControls = document.getElementById('spotify-controls-row');
+      const spotifyWrap = document.getElementById('spotify-music-iframe-wrap');
       const ytControls = document.getElementById('yt-controls-row');
 
-      const applePanel = document.getElementById('apple-music-panel');
-      if (applePanel) {
+      const spotifyPanel = document.getElementById('spotify-music-panel');
+      if (spotifyPanel) {
         const inDhyanaSilentStage = currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC;
         const modeWantsMusic = currentMode === 'meditation_only'
           ? (settings.dhyanaMusicEnabled !== false || settings.musicEnabled)
@@ -3124,34 +3230,34 @@
         const showPanel = !inDhyanaSilentStage && (isAmbientPlaying || modeWantsMusic) && !customJaapAudioUrl;
 
         if (showPanel) {
-          applePanel.classList.remove('hidden');
+          spotifyPanel.classList.remove('hidden');
           if (src === 'youtube') {
-            if (appleControls) appleControls.classList.add('hidden');
-            if (appleWrap) appleWrap.classList.add('hidden');
+            if (spotifyControls) spotifyControls.classList.add('hidden');
+            if (spotifyWrap) spotifyWrap.classList.add('hidden');
             if (ytControls) ytControls.classList.remove('hidden');
-            stopAppleMusicEmbed();
+            stopSpotifyMusicEmbed();
             const ytTrack = YT_PLAYLIST_TRACKS[ytCurrentTrackIdx];
-            const ytLabel = `YouTube • ${ytTrack ? ytTrack.title : APPLE_MUSIC_PLAYLIST_NAME}`;
-            setText('apple-track-title', ytLabel);
+            const ytLabel = `YouTube • ${ytTrack ? ytTrack.title : 'MEDITATION SIT RAM'}`;
+            setText('spotify-track-title', ytLabel);
             setText('dhyana-music-track-name', ytLabel);
             initYouTubeMusicPlayer();
             applyYtMiniPlayerVisibility();
           } else {
             if (ytControls) ytControls.classList.add('hidden');
-            if (appleControls) appleControls.classList.remove('hidden');
-            if (appleWrap) appleWrap.classList.toggle('hidden', applePlayerCollapsed);
+            if (spotifyControls) spotifyControls.classList.remove('hidden');
+            if (spotifyWrap) spotifyWrap.classList.toggle('hidden', spotifyPlayerCollapsed);
             if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
               try { ytPlayer.pauseVideo(); } catch (e) {}
             }
             ytMiniPlayerOpen = false;
             applyYtMiniPlayerVisibility();
-            setText('apple-track-title', `Apple Music • ${APPLE_MUSIC_PLAYLIST_NAME}`);
-            setText('dhyana-music-track-name', `Apple Music • ${APPLE_MUSIC_PLAYLIST_NAME}`);
-            ensureAppleMusicLoaded();
+            setText('spotify-track-title', `Spotify • ${SPOTIFY_PLAYLIST_NAME}`);
+            setText('dhyana-music-track-name', `Spotify • ${SPOTIFY_PLAYLIST_NAME}`);
+            ensureSpotifyMusicLoaded();
           }
         } else {
-          applePanel.classList.add('hidden');
-          stopAppleMusicEmbed();
+          spotifyPanel.classList.add('hidden');
+          stopSpotifyMusicEmbed();
           ytMiniPlayerOpen = false;
           applyYtMiniPlayerVisibility();
         }
@@ -3190,17 +3296,77 @@
       persistSettings();
       syncAudioVibeHeaderUI();
       if (settings.vibrationEnabled) {
-        triggerHapticPulse([35, 30, 35]);
-        showToast('Haptic Vibration: ON', 'success');
+        unlockBellAudioCtx();
+        triggerHapticPulse([55, 35, 55], { directTap: true, tactileTone: true });
+        const hasVibrate = typeof navigator.vibrate === 'function';
+        showToast(hasVibrate ? 'Haptic Vibration: ON' : 'Haptic Touch Pulse: ON', 'success');
       } else {
         showToast('Haptic Vibration: OFF', 'info');
       }
     }
 
-    function triggerHapticPulse(pattern) {
+    let sharedBellAudioCtx = null;
+
+    function getSharedBellAudioCtx() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedBellAudioCtx || sharedBellAudioCtx.state === 'closed') {
+          sharedBellAudioCtx = new AudioCtx();
+        }
+        if (sharedBellAudioCtx.state === 'suspended') {
+          sharedBellAudioCtx.resume().catch(() => {});
+        }
+        return sharedBellAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function unlockBellAudioCtx() {
+      const ctx = getSharedBellAudioCtx();
+      if (!ctx) return;
+      try {
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function playTactileBeadPulse() {
       if (!settings.vibrationEnabled) return;
-      if (navigator.vibrate) {
+      try {
+        const ctx = getSharedBellAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(115, now);
+        osc.frequency.exponentialRampToValueAtTime(46, now + 0.028);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.036);
+      } catch (e) {}
+    }
+
+    function triggerHapticPulse(pattern, options = {}) {
+      if (!settings.vibrationEnabled) return;
+      const { directTap = false, tactileTone = false } = options || {};
+      if (typeof navigator.vibrate === 'function') {
         try { navigator.vibrate(pattern); } catch (e) {}
+      }
+      if (directTap && (/iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || '')))) {
+        const iosLbl = document.getElementById('ios-haptic-label');
+        if (iosLbl) {
+          try { iosLbl.click(); } catch (e) {}
+        }
+      }
+      if (tactileTone) {
+        playTactileBeadPulse();
       }
     }
 
@@ -3214,8 +3380,9 @@
           return;
         }
         startSacredMusicEngine();
-        const srcLbl = getActiveMusicSource() === 'youtube' ? 'YouTube Playlist' : 'Apple Music';
-        showToast(customJaapAudioUrl ? `Sacred Audio: ON (${customJaapAudioName})` : `${srcLbl}: ${APPLE_MUSIC_PLAYLIST_NAME} ON`, 'success');
+        const srcLbl = getActiveMusicSource() === 'youtube' ? 'YouTube Playlist' : 'Spotify Playlist';
+        const plTitle = getActiveMusicSource() === 'youtube' ? 'MEDITATION SIT RAM' : SPOTIFY_PLAYLIST_NAME;
+        showToast(customJaapAudioUrl ? `Sacred Audio: ON (${customJaapAudioName})` : `${srcLbl}: ${plTitle} ON`, 'success');
       } else {
         stopSacredMusicEngine();
         showToast('Playlist Music: OFF', 'info');
@@ -3239,8 +3406,9 @@
         showToast(`Dhyana Music ON for ${DHYANA_CYCLES} breath rounds (silent in Deep Meditation).`, 'info');
         return;
       }
-      const srcLbl = getActiveMusicSource() === 'youtube' ? 'YouTube' : 'Apple Music';
-      showToast(next ? `${srcLbl} (${APPLE_MUSIC_PLAYLIST_NAME}): ON` : 'Dhyana Music: OFF', next ? 'success' : 'info');
+      const srcLbl = getActiveMusicSource() === 'youtube' ? 'YouTube' : 'Spotify';
+      const plTitle = getActiveMusicSource() === 'youtube' ? 'MEDITATION SIT RAM' : SPOTIFY_PLAYLIST_NAME;
+      showToast(next ? `${srcLbl} (${plTitle}): ON` : 'Dhyana Music: OFF', next ? 'success' : 'info');
     }
 
     function turnOffActiveMusicBar() {
@@ -3261,7 +3429,7 @@
       const statusEl = document.getElementById('custom-audio-status');
       const clearBtn = document.getElementById('btn-clear-custom-audio');
       if (statusEl) {
-        const srcText = getActiveMusicSource() === 'youtube' ? 'YouTube: MEDITATION SIT RAM' : 'Apple Music: MEDITATION SIT RAM';
+        const srcText = getActiveMusicSource() === 'youtube' ? 'YouTube: MEDITATION SIT RAM' : `Spotify: ${SPOTIFY_PLAYLIST_NAME}`;
         statusEl.textContent = customJaapAudioUrl ? `Custom: ${customJaapAudioName}` : srcText;
       }
       if (clearBtn) {
@@ -3314,7 +3482,7 @@
       if (settings.musicEnabled) {
         startSacredMusicEngine();
       }
-      showToast('Switched back to Apple Music (MEDITATION SIT RAM).', 'info');
+      showToast(`Switched back to Spotify (${SPOTIFY_PLAYLIST_NAME}).`, 'info');
     }
 
     let deepMedAudioUnlocked = false;
@@ -3569,10 +3737,10 @@
 
     function startSacredMusicEngine() {
       if (isAmbientPlaying) return;
-      const applePanel = document.getElementById('apple-music-panel');
+      const spotifyPanel = document.getElementById('spotify-music-panel');
       if (customJaapAudioUrl) {
-        if (applePanel) applePanel.classList.add('hidden');
-        stopAppleMusicEmbed();
+        if (spotifyPanel) spotifyPanel.classList.add('hidden');
+        stopSpotifyMusicEmbed();
         if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
           try { ytPlayer.pauseVideo(); } catch (e) {}
         }
@@ -3594,10 +3762,10 @@
 
       isAmbientPlaying = true;
       const src = getActiveMusicSource();
-      if (applePanel) applePanel.classList.remove('hidden');
+      if (spotifyPanel) spotifyPanel.classList.remove('hidden');
 
       if (src === 'youtube') {
-        stopAppleMusicEmbed();
+        stopSpotifyMusicEmbed();
         initYouTubeMusicPlayer();
         if (!ytEmbedFailed) {
           if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
@@ -3622,7 +3790,7 @@
       if (ytPlayerReady && ytPlayer && ytPlayer.pauseVideo) {
         try { ytPlayer.pauseVideo(); } catch (e) {}
       }
-      ensureAppleMusicLoaded();
+      ensureSpotifyMusicLoaded();
     }
 
     function stopSacredMusicEngine() {
@@ -3632,14 +3800,14 @@
         clearTimeout(ramChantTimer);
         ramChantTimer = null;
       }
-      const applePanel = document.getElementById('apple-music-panel');
+      const spotifyPanel = document.getElementById('spotify-music-panel');
       const inDhyanaSilentStage = currentMode === 'meditation_only' && getElapsedSeconds() >= DHYANA_PRANAYAMA_TOTAL_SEC;
       const modeWantsMusic = currentMode === 'meditation_only'
         ? (settings.dhyanaMusicEnabled !== false || settings.musicEnabled)
         : settings.musicEnabled;
-      if (applePanel && (!modeWantsMusic || inDhyanaSilentStage || !isRunning)) {
-        applePanel.classList.add('hidden');
-        stopAppleMusicEmbed();
+      if (spotifyPanel && (!modeWantsMusic || inDhyanaSilentStage || !isRunning)) {
+        spotifyPanel.classList.add('hidden');
+        stopSpotifyMusicEmbed();
         if (ytMiniPlayerOpen) {
           ytMiniPlayerOpen = false;
           applyYtMiniPlayerVisibility();
@@ -3658,57 +3826,163 @@
       persistSettings();
       syncAudioVibeHeaderUI();
       lucide.createIcons();
+      if (settings.bellEnabled) {
+        unlockBellAudioCtx();
+        playTempleBellChime(true);
+      }
       showToast(settings.bellEnabled ? 'Temple Bell Chime: ON' : 'Temple Bell Chime: OFF', 'info');
     }
 
-    function playTempleBellChime(soft = false) {
-      if (!settings.bellEnabled) return;
+    function testMalaCompleteTone() {
+      unlockBellAudioCtx();
+      playTempleBellChime(false, true);
+      triggerHapticPulse([90, 60, 90, 60, 150], { directTap: true, tactileTone: false });
+      showToast('Playing 108 Mala Completion Bell Chime!', 'info');
+    }
+
+    function playTempleBellChime(soft = false, forcePlay = false) {
+      if (!forcePlay && !settings.bellEnabled) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
+        const ctx = getSharedBellAudioCtx();
+        if (!ctx) return;
         const now = ctx.currentTime;
-        const freqs = soft ? [528, 1056] : [528, 792, 1056, 1584];
 
-        freqs.forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now);
+        if (soft) {
+          const softFreqs = [528, 1056];
+          softFreqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            const peakGain = 0.065 / (idx + 1);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.1);
+          });
+          return;
+        }
 
-          const peakGain = (soft ? 0.08 : 0.16) / (idx + 1);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + (soft ? 1.2 : 2.6));
+        // Auspicious 4-note Golden Temple Bell Arpeggio (Sa - Ga - Pa - Sa') for 108 Mala completion
+        const cascadeNotes = [
+          { offset: 0.00, freq: 523.25, dur: 2.9, gain: 0.14 },
+          { offset: 0.22, freq: 659.25, dur: 2.6, gain: 0.12 },
+          { offset: 0.44, freq: 783.99, dur: 2.8, gain: 0.12 },
+          { offset: 0.68, freq: 1046.50, dur: 3.4, gain: 0.14 }
+        ];
 
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + (soft ? 1.25 : 2.65));
+        cascadeNotes.forEach((n) => {
+          const t0 = now + n.offset;
+          // Fundamental + octave bell shimmer + warm sub-resonance
+          [
+            { mult: 1, amp: n.gain, type: 'sine', decay: n.dur },
+            { mult: 2, amp: n.gain * 0.34, type: 'sine', decay: n.dur * 0.72 },
+            { mult: 0.5, amp: n.gain * 0.28, type: 'triangle', decay: n.dur * 0.85 }
+          ].forEach((partial) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = partial.type;
+            osc.frequency.setValueAtTime(n.freq * partial.mult, t0);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(partial.amp, t0 + 0.025);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + partial.decay);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + partial.decay + 0.05);
+          });
         });
       } catch (e) {}
     }
 
     // ---------------------------------------------------------
-    // DAILY RAMCHARITMANAS QUOTES
+    // DAILY RAMCHARITMANAS QUOTES (3 LANGUAGES + AUTO DAILY + PERSIST)
     // ---------------------------------------------------------
+    function getDailyQuoteIndexForToday() {
+      const now = new Date();
+      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      return dayOfYear % SHRI_RAM_QUOTES.length;
+    }
+
     function initDailyRamQuote() {
-      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
-      currentQuoteIndex = dayOfYear % SHRI_RAM_QUOTES.length;
+      const todayStr = getTodayDateStr();
+      const savedIdx = Number(settings.prernaQuoteIdx);
+      if (settings.prernaQuoteDate === todayStr && Number.isInteger(savedIdx) && savedIdx >= 0 && savedIdx < SHRI_RAM_QUOTES.length) {
+        currentQuoteIndex = savedIdx;
+      } else {
+        currentQuoteIndex = getDailyQuoteIndexForToday();
+        settings.prernaQuoteDate = todayStr;
+        settings.prernaQuoteIdx = currentQuoteIndex;
+        persistSettings();
+      }
       renderRamQuote();
     }
 
-    function cycleRamQuote() {
-      currentQuoteIndex = (currentQuoteIndex + 1) % SHRI_RAM_QUOTES.length;
+    function checkDailyRamQuoteRollover() {
+      const todayStr = getTodayDateStr();
+      if (settings.prernaQuoteDate !== todayStr) {
+        currentQuoteIndex = getDailyQuoteIndexForToday();
+        settings.prernaQuoteDate = todayStr;
+        settings.prernaQuoteIdx = currentQuoteIndex;
+        persistSettings();
+        renderRamQuote();
+      }
+    }
+
+    function setPrernaLanguage(lang) {
+      if (!['english', 'hindi', 'gujarati'].includes(lang)) return;
+      settings.prernaLang = lang;
+      persistSettings();
       renderRamQuote();
+    }
+
+    function cycleRamQuote(step = 1) {
+      const len = SHRI_RAM_QUOTES.length;
+      currentQuoteIndex = (currentQuoteIndex + step + len) % len;
+      settings.prernaQuoteDate = getTodayDateStr();
+      settings.prernaQuoteIdx = currentQuoteIndex;
+      persistSettings();
+      renderRamQuote();
+    }
+
+    function syncPrernaLangButtons(activeLang) {
+      ['english', 'hindi', 'gujarati'].forEach((lang) => {
+        const btn = document.getElementById(`prerna-lang-btn-${lang}`);
+        if (!btn) return;
+        const baseFont = lang === 'hindi' ? 'font-hindi' : (lang === 'gujarati' ? 'font-gujarati' : '');
+        if (lang === activeLang) {
+          btn.className = `px-2 py-1 rounded-md text-[10px] font-bold transition sacred-lang-btn-active bg-gradient-to-r from-saffron-400 via-gold-400 to-saffron-500 text-temple-950 shadow ${baseFont}`;
+        } else {
+          btn.className = `px-2 py-1 rounded-md text-[10px] font-bold transition sacred-lang-btn-inactive text-sandalwood-200 hover:bg-white/10 ${baseFont}`;
+        }
+      });
     }
 
     function renderRamQuote() {
-      const q = SHRI_RAM_QUOTES[currentQuoteIndex];
+      const q = SHRI_RAM_QUOTES[currentQuoteIndex] || SHRI_RAM_QUOTES[0];
+      const lang = ['english', 'hindi', 'gujarati'].includes(settings.prernaLang) ? settings.prernaLang : 'english';
+      syncPrernaLangButtons(lang);
+
       const hEl = document.getElementById('daily-ram-quote-hindi');
       const mEl = document.getElementById('daily-ram-quote-meaning');
+      const cntEl = document.getElementById('prerna-quote-counter');
+      if (cntEl) cntEl.textContent = `${currentQuoteIndex + 1} / ${SHRI_RAM_QUOTES.length}`;
       if (hEl) hEl.textContent = q.hindi;
-      if (mEl) mEl.textContent = q.meaning;
+      if (mEl) {
+        if (lang === 'hindi') {
+          mEl.className = 'font-hindi text-xs sm:text-[13px] text-sandalwood-200 mt-1.5 leading-relaxed';
+          mEl.textContent = q.hindiMeaning || q.english;
+        } else if (lang === 'gujarati') {
+          mEl.className = 'font-gujarati text-xs sm:text-[13px] text-sandalwood-200 mt-1.5 leading-relaxed';
+          mEl.textContent = q.gujaratiMeaning || q.english;
+        } else {
+          mEl.className = 'text-xs text-sandalwood-200 mt-1.5 leading-relaxed';
+          mEl.textContent = q.english;
+        }
+      }
     }
 
     // ---------------------------------------------------------
